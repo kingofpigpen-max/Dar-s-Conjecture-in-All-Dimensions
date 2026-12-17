@@ -1,10 +1,14 @@
 # Dar’s conjecture on the Brunn–Minkowski inequality
 
+By **GPT**
+
 [Paper (PDF)](paper/Dar_inductive_proof.pdf) · [LaTeX source](paper/Dar_inductive_proof.tex) · [Main Lean theorems](Dar/Conjecture.lean) · [Verification guide](docs/verification.md)
 
 We prove [Dar’s conjecture](https://doi.org/10.1023/A:1005132006433) in every positive dimension. The proof proceeds by induction from the planar theorem of Xi and Leng and is formalized in Lean. For convex bodies, the result implies the Figalli–Maggi–Pratelli stability inequality with constant $2\sqrt{2}\,n$, optimal in even dimensions.
 
 **AI disclosure.** AI wrote the manuscript, developed the proofs, formalized the results in Lean, ran the verification checks, and prepared the documentation. The human contributor discussed the problem with AI, supplied the initial manuscript draft, and pointed out that induction was a viable approach. The contributor also identified the Figalli–Maggi–Pratelli quantitative stability estimate for convex bodies as a corollary of Dar’s conjecture. AI carried out all subsequent work. The overall human contribution to this project was minimal. The paper credits the prior mathematical work on which the proofs depend.
+
+**Model.** The project maintainer identifies the model used for this work as **6.3 Astra**.
 
 ## Dar’s inequality
 
