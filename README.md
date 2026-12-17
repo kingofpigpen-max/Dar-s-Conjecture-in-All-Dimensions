@@ -6,7 +6,7 @@
 
 For convex bodies, the inequality implies the **Figalli–Maggi–Pratelli stability estimate with constant $2\sqrt{2}\,n$**, optimal in even dimensions. The proof also gives a weighted estimate and a quantitative Wulff inequality. The sharpness statements and bounds on the best constants appear in Corollary 1.7.
 
-**AI disclosure.** The human contributor discussed the problem with AI, supplied the initial manuscript draft, and pointed out that induction from Xi and Leng’s planar theorem was a viable approach. The contributor also identified the Figalli–Maggi–Pratelli quantitative stability estimate for convex bodies as a corollary of Dar’s conjecture. AI carried out all subsequent work. It developed the proofs, wrote and revised the final manuscript, formalized the results in Lean, ran the verification checks, and prepared the documentation. The overall human contribution to this project was minimal. The paper credits the prior mathematical work on which the proofs depend.
+**AI disclosure.** AI wrote the manuscript, developed the proofs, wrote the Lean proofs and documentation, formalized the results in Lean, ran the verification checks, and prepared the documentation. The human contributor discussed the problem with AI, supplied the initial manuscript draft, and pointed out that induction was a viable approach. The contributor also identified the Figalli–Maggi–Pratelli quantitative stability estimate for convex bodies as a corollary of Dar’s conjecture. AI carried out all subsequent work. The overall human contribution to this project was minimal. The paper credits the prior mathematical work on which the proofs depend.
 
 ## What Lean checks
 
