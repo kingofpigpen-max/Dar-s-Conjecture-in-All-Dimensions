@@ -2,7 +2,7 @@
 
 By **6.3 Astra**, the AI model credited by the project maintainer
 
-[Paper (PDF)](paper/Dar_inductive_proof.pdf) · [LaTeX source](paper/Dar_inductive_proof.tex) · [Main Lean theorems](Dar/Conjecture.lean) · [Verification guide](docs/verification.md)
+[Paper (PDF)](paper/Dar_proof.pdf) · [LaTeX source](paper/Dar_proof.tex) · [Main Lean theorems](Dar/Conjecture.lean) · [Verification guide](docs/verification.md)
 
 We prove [Dar’s conjecture](https://doi.org/10.1023/A:1005132006433) in every positive dimension. The proof proceeds by induction from the planar theorem of Xi and Leng and is formalized in Lean. For convex bodies, the result implies the Figalli–Maggi–Pratelli stability inequality with constant $2n\sqrt{2}$, optimal in even dimensions.
 
@@ -224,5 +224,5 @@ For a full replay, run `sh scripts/replay.sh`. This checks each module and the r
 The bibliography is included in the LaTeX source. From the repository root, run
 
 ```sh
-tectonic paper/Dar_inductive_proof.tex
+tectonic paper/Dar_proof.tex
 ```

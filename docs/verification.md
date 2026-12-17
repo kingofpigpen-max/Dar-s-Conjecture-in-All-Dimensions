@@ -117,7 +117,7 @@ Under a strict drop, [Descent](../Dar/Descent.lean) constructs an actual [config
 
 ### Perturbation and regularity
 
-[Appendix B](../paper/Dar_inductive_proof.tex) uses a positive parameter to select a limiting pair. [PerturbedMinimum](../Dar/PerturbedMinimum.lean) and [PerturbedConvergence](../Dar/PerturbedConvergence.lean) give existence and convergence after separate translations. The reference pair must minimize the unperturbed quotient. [PerturbedArea](../Dar/PerturbedArea.lean) proves the first measure identity in (B.2). Interchange the bodies and the contact measures for the second. [PerturbedComparison](../Dar/PerturbedComparison.lean) gives the resulting estimate for the intersection. [PerturbedFactor](../Dar/PerturbedFactor.lean) controls its limit.
+[Appendix B](../paper/Dar_proof.tex) uses a positive parameter to select a limiting pair. [PerturbedMinimum](../Dar/PerturbedMinimum.lean) and [PerturbedConvergence](../Dar/PerturbedConvergence.lean) give existence and convergence after separate translations. The reference pair must minimize the unperturbed quotient. [PerturbedArea](../Dar/PerturbedArea.lean) proves the first measure identity in (B.2). Interchange the bodies and the contact measures for the second. [PerturbedComparison](../Dar/PerturbedComparison.lean) gives the resulting estimate for the intersection. [PerturbedFactor](../Dar/PerturbedFactor.lean) controls its limit.
 
 The paper uses spherical curvature matrices to obtain a ball summand. The formal proof gives an alternative argument for the existence of a positive radius. It does not assert the particular value of the radius in the paper.
 
