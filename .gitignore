@@ -1,0 +1,26 @@
+# Lean, Lake, and local build products
+/.lake/
+*.olean
+*.ilean
+*.trace
+*.olean.*
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Editors and operating systems
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,3322 @@
+Dar.Bodies.interval_dar : ∀ (P : Dar.Bodies 1), P.Bound
+Dar.planar_dar_for_sets : ∀ (K L : Set (Dar.Space 2)),
+  IsCompact K →
+    IsCompact L →
+      Convex ℝ K →
+        Convex ℝ L →
+          (interior K).Nonempty →
+            (interior L).Nonempty →
+              ∃ z,
+                have M := MeasureTheory.volume.real (K ∩ Dar.shift z L);
+                0 < M ∧
+                  (∀ (y : Dar.Space 2), MeasureTheory.volume.real (K ∩ Dar.shift y L) ≤ M) ∧
+                    M ^ 2⁻¹ + (MeasureTheory.volume.real K * MeasureTheory.volume.real L / M) ^ 2⁻¹ ≤
+                      MeasureTheory.volume.real (K + L) ^ 2⁻¹
+@Dar.best_three : ∀ {w : ℝ}, 1 / 2 < w → w < 1 → (Dar.model.data w).D 3 = 1
+Dar.three_dar_for_sets : ∀ (K L : Set (Dar.Space 3)),
+  IsCompact K →
+    IsCompact L →
+      Convex ℝ K →
+        Convex ℝ L →
+          (interior K).Nonempty →
+            (interior L).Nonempty →
+              ∃ z,
+                have M := MeasureTheory.volume.real (K ∩ Dar.shift z L);
+                0 < M ∧
+                  (∀ (y : Dar.Space 3), MeasureTheory.volume.real (K ∩ Dar.shift y L) ≤ M) ∧
+                    M ^ 3⁻¹ + (MeasureTheory.volume.real K * MeasureTheory.volume.real L / M) ^ 3⁻¹ ≤
+                      MeasureTheory.volume.real (K + L) ^ 3⁻¹
+Dar.Bodies.three_strong_stability : ∀ (P : Dar.Bodies 3), P.StrongStability
+Dar.Bodies.three_weighted_stability : ∀ (P : Dar.Bodies 3) {t ε : ℝ},
+  MeasureTheory.volume.real P.K = MeasureTheory.volume.real P.L →
+    0 < t →
+      t ≤ 1 / 2 →
+        0 ≤ ε →
+          MeasureTheory.volume.real ((1 - t) • P.K + t • P.L) ≤ (1 + ε) * MeasureTheory.volume.real P.K →
+            ∃ z,
+              MeasureTheory.volume.real (symmDiff P.K (Dar.shift z P.L)) ≤
+                2 * √3 * √(ε / t) * MeasureTheory.volume.real P.K
+Dar.Bodies.three_wulff_stability : ∀ (P : Dar.Bodies 3), P.WulffStability
+Dar.Geometry.best_plane : ∀ (G : Dar.Geometry) {w : ℝ}, 1 / 2 < w → w < 1 → (G.data w).D 2 = 1
+@Dar.Boxes.dar : ∀ {n : ℕ} (u v : Dar.Space n) {a b : Dar.Space n},
+  0 < n → ∀ (ha : ∀ (i : Fin n), 0 < a i) (hb : ∀ (i : Fin n), 0 < b i), (Dar.Boxes.pair u v ha hb).Bound
+Dar.Geometry.exists_minimizer : ∀ (G : Dar.Geometry) {w : ℝ},
+  1 / 2 < w → w < 1 → ∀ {n : ℕ}, 1 ≤ n → ∃ P, (G.data w).Minimizer w n P
+@Dar.intersection_has_right_derivative : ∀ {n : ℕ},
+  0 < n →
+    ∀ (K L C : ConvexBody (EuclideanSpace ℝ (Fin n))),
+      ↑C = ↑K ∩ ↑L →
+        (interior ↑C).Nonempty →
+          ∀ (z : EuclideanSpace ℝ (Fin n)),
+            HasDerivWithinAt (fun t => MeasureTheory.volume.real (↑K ∩ Dar.shift (t • z) ↑L))
+              (∫ (u : ↑(Metric.sphere 0 1)) in {u | L.innerSupportFun ↑u < K.innerSupportFun ↑u},
+                  inner ℝ z ↑u ∂ConvexBody.areaMeasure (n - 1) C +
+                ∫ (u : ↑(Metric.sphere 0 1)) in {u | L.innerSupportFun ↑u = K.innerSupportFun ↑u},
+                  min 0 (inner ℝ z ↑u) ∂ConvexBody.areaMeasure (n - 1) C)
+              (Set.Ioi 0) 0
+@Dar.maximum_iff_balanced_area : ∀ {n : ℕ},
+  0 < n →
+    ∀ (K L C : ConvexBody (EuclideanSpace ℝ (Fin n))),
+      ↑C = ↑K ∩ ↑L →
+        (interior ↑C).Nonempty →
+          ((∀ (z : EuclideanSpace ℝ (Fin n)),
+              MeasureTheory.volume.real (↑K ∩ Dar.shift z ↑L) ≤ MeasureTheory.volume.real ↑C) ↔
+            ∃ μ ν,
+              ConvexBody.areaMeasure (n - 1) C = μ + ν ∧
+                ∫ (u : ↑(Metric.sphere 0 1)), ↑u ∂μ = 0 ∧
+                  ∫ (u : ↑(Metric.sphere 0 1)), ↑u ∂ν = 0 ∧
+                    Set.EqOn (fun u => C.innerSupportFun ↑u) (fun u => K.innerSupportFun ↑u) μ.support ∧
+                      Set.EqOn (fun u => C.innerSupportFun ↑u) (fun u => L.innerSupportFun ↑u) ν.support)
+@Dar.Competitor.Position.euler_lagrange : ∀ {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      ∀ (G : Dar.Geometry),
+        1 / 2 < w →
+          w < 1 →
+            (G.data w).Minimizer w n P →
+              Dar.Competitor.Contacts K L C μ ν →
+                Dar.Competitor.Contacts L K C ν μ →
+                  ∀ {f : ↑(Dar.Competitor.U n) → ℝ},
+                    Dar.Test f →
+                      (∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area K) / (MeasureTheory.volume.real P.K / w) -
+                            (2 * w - 1) * ∫ (u : ↑(Dar.Competitor.U n)), f u ∂μ =
+                          (∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area (K + L)) / P.volumes.sumVol ∧
+                        (∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area L) /
+                              (MeasureTheory.volume.real P.L / w) -
+                            (2 * w - 1) * ∫ (u : ↑(Dar.Competitor.U n)), f u ∂ν =
+                          (∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area (K + L)) / P.volumes.sumVol
+@Dar.Competitor.Position.contacts_unique : ∀ {n : ℕ} {P : Dar.Bodies n}
+  {K L C K' L' C' : ConvexBody (Dar.Competitor.E n)} {μ ν μ' ν' : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    Dar.Competitor.Position P K' L' C' →
+      0 < n →
+        ∀ (G : Dar.Geometry),
+          1 / 2 < w →
+            w < 1 →
+              (G.data w).Minimizer w n P →
+                Dar.Competitor.Contacts K L C μ ν → Dar.Competitor.Contacts K' L' C' μ' ν' → μ = μ' ∧ ν = ν'
+@Dar.Competitor.Position.contacts_nonzero : ∀ {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      ∀ (G : Dar.Geometry),
+        1 / 2 < w →
+          w < 1 →
+            (G.data w).Minimizer w n P →
+              (G.data w).D n < 1 → Dar.Competitor.Contacts K L C μ ν → Dar.Competitor.Contacts L K C ν μ → μ ≠ 0 ∧ ν ≠ 0
+@Dar.Competitor.Position.intersection_translate : ∀ {n : ℕ} {P : Dar.Bodies n}
+  {K L C K' L' C' : ConvexBody (Dar.Competitor.E n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    Dar.Competitor.Position P K' L' C' →
+      2 ≤ n → ∀ (G : Dar.Geometry), 1 / 2 < w → w < 1 → (G.data w).Minimizer w n P → ∃ z, z +ᵥ C = C'
+@Dar.Competitor.Position.contactRank_one_iff : ∀ {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      ∀ (G : Dar.Geometry),
+        1 / 2 < w →
+          w < 1 →
+            (G.data w).Minimizer w n P →
+              (G.data w).D n < 1 →
+                Dar.Competitor.Contacts K L C μ ν →
+                  (Dar.contactRank n P = 1 ↔ Dar.OnContactLine μ ∨ Dar.OnContactLine ν)
+@Dar.Competitor.Position.line_atoms : ∀ {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      ∀ (G : Dar.Geometry),
+        1 / 2 < w →
+          w < 1 →
+            (G.data w).Minimizer w n P →
+              (G.data w).D n < 1 →
+                Dar.Competitor.Contacts K L C μ ν →
+                  Dar.model.line n P →
+                    ∃ ρ u,
+                      (ρ = μ ∨ ρ = ν) ∧
+                        ρ.support = {u, -u} ∧
+                          0 < ρ {u} ∧
+                            ρ {u} = ρ {-u} ∧
+                              ρ = ρ {u} • (MeasureTheory.Measure.dirac u + MeasureTheory.Measure.dirac (-u))
+@Dar.projection_bound : ∀ {j : ℕ} {w : ℝ} {P : Dar.Bodies (j + 1)} {K L C : ConvexBody (Dar.Competitor.E (j + 1))},
+  1 / 2 < w →
+    w < 1 →
+      2 ≤ j →
+        (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j →
+          (Dar.model.data w).Minimizer w (j + 1) P →
+            Dar.Competitor.Position P K L C →
+              ∀ (x : Dar.Competitor.E (j + 1)) (hx : ‖x‖ = 1),
+                ∃ Q F,
+                  F x = 0 ∧
+                    Q.K = ⇑F '' ↑K ∧
+                      Q.L = ⇑F '' ↑L ∧
+                        MeasureTheory.volume.real Q.K = K.projVol (ConvexBody.orthHyperplaneProj hx) ∧
+                          MeasureTheory.volume.real Q.L = L.projVol (ConvexBody.orthHyperplaneProj hx) ∧
+                            C.projVol (ConvexBody.orthHyperplaneProj hx) ≤
+                              ((Dar.model.data w).D (j + 1) / (Dar.model.data w).D j) ^ (1 / (2 * w - 1)) * Q.M
+@Dar.atom_pair : ∀ {j : ℕ} {P : Dar.Bodies (j + 1)} {Q : Dar.Bodies j} {K L C : ConvexBody (Dar.Competitor.E (j + 1))},
+  Dar.Competitor.Position P K L C →
+    ∀ (v : ↑(Dar.Competitor.U (j + 1))),
+      MeasureTheory.volume.real Q.K = (Dar.Competitor.area K).real {v} →
+        MeasureTheory.volume.real Q.L = (Dar.Competitor.area L).real {v} →
+          Q.volumes.sumVol = (Dar.Competitor.area (K + L)).real {v} →
+            Dar.AreaPair j P Q ((Dar.Competitor.area C).real {v})
+@Dar.area_slice_bound : ∀ {j : ℕ} {w : ℝ},
+  1 / 2 < w →
+    w < 1 →
+      2 ≤ j →
+        (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j →
+          (Dar.model.data w).SliceBound w j
+            (((Dar.model.data w).D (j + 1) / (Dar.model.data w).D j) ^ (1 / (2 * w - 1)))
+def Dar.model : Dar.Geometry :=
+{ line := fun x P => Dar.HasContactDimension P 1, sectionPair := Dar.AreaPair }
+def Dar.AreaPair : (j : ℕ) → Dar.Bodies (j + 1) → Dar.Bodies j → ℝ → Prop :=
+fun j P Q H =>
+  ∃ K L C f,
+    Dar.Competitor.Position P K L C ∧
+      Dar.Test f ∧
+        MeasureTheory.volume.real Q.K = ∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area K ∧
+          MeasureTheory.volume.real Q.L = ∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area L ∧
+            Q.volumes.sumVol = ∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area (K + L) ∧
+              H = ∫ (u : ↑(Metric.sphere 0 1)), f u ∂Dar.Competitor.area C
+structure Dar.Competitor.Position {n : ℕ} (P : Dar.Bodies n) (K L C : ConvexBody (Dar.Competitor.E n)) : Prop
+number of parameters: 5
+fields:
+  Dar.Competitor.Position.translates : ∃ a b, ↑K = WithLp.toLp 2 '' (a +ᵥ P.K) ∧ ↑L = WithLp.toLp 2 '' (b +ᵥ P.L)
+  Dar.Competitor.Position.left : MeasureTheory.volume.real ↑K = MeasureTheory.volume.real P.K
+  Dar.Competitor.Position.right : MeasureTheory.volume.real ↑L = MeasureTheory.volume.real P.L
+  Dar.Competitor.Position.sum : MeasureTheory.volume.real ↑(K + L) = P.volumes.sumVol
+  Dar.Competitor.Position.inter : ↑C = ↑K ∩ ↑L
+  Dar.Competitor.Position.inside : 0 ∈ interior ↑C
+  Dar.Competitor.Position.unit : MeasureTheory.volume.real ↑C = 1
+  Dar.Competitor.Position.maximum : ∀ (z : Dar.Competitor.E n), MeasureTheory.volume.real (↑K ∩ (z +ᵥ ↑L)) ≤ 1
+constructor:
+  Dar.Competitor.Position.mk {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+    (translates : ∃ a b, ↑K = WithLp.toLp 2 '' (a +ᵥ P.K) ∧ ↑L = WithLp.toLp 2 '' (b +ᵥ P.L))
+    (left : MeasureTheory.volume.real ↑K = MeasureTheory.volume.real P.K)
+    (right : MeasureTheory.volume.real ↑L = MeasureTheory.volume.real P.L)
+    (sum : MeasureTheory.volume.real ↑(K + L) = P.volumes.sumVol) (inter : ↑C = ↑K ∩ ↑L) (inside : 0 ∈ interior ↑C)
+    (unit : MeasureTheory.volume.real ↑C = 1)
+    (maximum : ∀ (z : Dar.Competitor.E n), MeasureTheory.volume.real (↑K ∩ (z +ᵥ ↑L)) ≤ 1) :
+    Dar.Competitor.Position P K L C
+def Dar.HasContactDimension : {n : ℕ} → Dar.Bodies n → ℕ → Prop :=
+fun {n} P r =>
+  ∃ K L C μ ν,
+    Dar.Competitor.Position P K L C ∧
+      Dar.Competitor.Contacts K L C μ ν ∧
+        Dar.Competitor.Contacts L K C ν μ ∧ (Dar.contactDimension μ = r ∨ Dar.contactDimension ν = r)
+def Dar.contactRank : (n : ℕ) → Dar.Bodies n → ℕ :=
+fun n P => Nat.find ⋯
+@Dar.Configuration.small_cap : ∀ {j r : ℕ} {w D : ℝ} (F : Dar.Configuration w j r),
+  0 ≤ D →
+    ∃ b,
+      0 < b ∧
+        ∀ (u : ↑(Dar.Competitor.U (j + 1))) (p : ↑(Set.Ioo 0 1)),
+          ↑u ∈ F.S →
+            ↑p ≤ b →
+              ∀ (A : Dar.CutPiece ⋯ u p) (B : Dar.CutPiece ⋯ (-u) (Dar.Cut.other p)),
+                Dar.Cut.mass F.μ A ≤ D * ↑p →
+                  ∃ x ∈ A.X, ∃ y ∈ A.Y, inner ℝ (Dar.Cut.V ⋯ F.μ u p) (x - y - B.z) < -(b * ↑p)
+@Dar.Configuration.shift_estimate : ∀ {j r : ℕ} {w : ℝ} (F : Dar.Configuration w j r) {ρ : ℝ},
+  0 < ρ →
+    (∀ (v : ↑(Dar.Competitor.U (j + 1))), 4 * ρ ≤ Dar.Competitor.h F.C v) →
+      ∃ b g,
+        0 < b ∧
+          0 < g ∧
+            ∀ (u : ↑(Dar.Competitor.U (j + 1))) (p : ↑(Set.Ioo 0 1)),
+              ↑u ∈ F.S →
+                ↑p ≤ b →
+                  ∀ (γ : ℝ),
+                    0 < γ →
+                      γ ≤ g →
+                        ∀ (a : Dar.Competitor.E (j + 1)),
+                          ‖a‖ ≤ ρ →
+                            ∀ c ∈ F.C,
+                              inner ℝ c ↑u = Dar.capHeight ⋯ u p →
+                                ∀ (A : Dar.CutPiece ⋯ u p) (B : Dar.CutPiece ⋯ (-u) (Dar.Cut.other p)),
+                                  ∃ x ∈ A.X, ∃ y ∈ A.Y, inner ℝ (F.dir u p) (x - y - B.z - γ • (c - a)) ≤ -(γ * ρ)
+@Dar.Configuration.large_mass : ∀ {j r : ℕ} {w : ℝ} (F : Dar.Configuration w j r) {u : ↑(Dar.Competitor.U (j + 1))}
+  {p : ↑(Set.Ioo 0 1)} {ρ γ : ℝ} {a c : Dar.Competitor.E (j + 1)} (A : Dar.CutPiece ⋯ u p),
+  ↑u ∈ F.S →
+    0 < ρ →
+      (∀ (v : ↑(Dar.Competitor.U (j + 1))), 4 * ρ ≤ Dar.Competitor.h F.C v) →
+        ‖a‖ ≤ ρ →
+          c ∈ F.C →
+            inner ℝ c ↑u = Dar.capHeight ⋯ u p →
+              0 < γ →
+                γ ≤ 1 →
+                  ↑(j + 1) / (γ * ρ) * ↑p ≤ Dar.Cut.mass F.μ A →
+                    ∀ x ∈ F.K, inner ℝ (F.dir u p) (x - c - γ • (c - a)) ≤ -(γ * ρ)
+@Dar.Cut.direction_of_mass : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {u : ↑(Dar.Competitor.U n)}
+  {pos : Dar.Competitor.Position P K L C} {v : ℕ → ↑(Dar.Competitor.U n)} {p : ℕ → ↑(Set.Ioo 0 1)} {D : ℝ},
+  2 ≤ n →
+    Dar.Competitor.Contacts K L C μ ν →
+      ∀ (A : (i : ℕ) → Dar.CutPiece pos (v i) (p i)),
+        Filter.Tendsto v Filter.atTop (nhds u) →
+          Filter.Tendsto (fun i => ↑(p i)) Filter.atTop (nhds 0) →
+            (∀ᶠ (i : ℕ) in Filter.atTop, Dar.Cut.mass μ (A i) ≤ D * ↑(p i)) →
+              ↑u ∈ Submodule.span ℝ (Subtype.val '' ν.support) ∧ Dar.Competitor.h L u = Dar.Competitor.h C u
+@Dar.Cut.limit_mem_maxSet : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n}
+  {z : Dar.Competitor.E n} {pos : Dar.Competitor.Position P K L C} {v : ℕ → ↑(Dar.Competitor.U n)}
+  {p : ℕ → ↑(Set.Ioo 0 1)} (B : (i : ℕ) → Dar.CutPiece pos (-v i) (Dar.Cut.other (p i))),
+  Filter.Tendsto (fun i => ↑(p i)) Filter.atTop (nhds 0) →
+    Filter.Tendsto (fun i => (B i).z) Filter.atTop (nhds z) → z ∈ Dar.Cut.maxSet K L
+@Dar.cluster_pieces : ∀ {n : ℕ} {u : ↑(Dar.Competitor.U n)} {v : ℕ → ↑(Dar.Competitor.U n)} {p : ℕ → ↑(Set.Ioo 0 1)}
+  {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n} {pos : Dar.Competitor.Position P K L C},
+  Filter.Tendsto v Filter.atTop (nhds u) →
+    Filter.Tendsto (fun i => ↑(p i)) Filter.atTop (nhds 0) →
+      ∀ (A : (i : ℕ) → Dar.CutPiece pos (v i) (p i)) (B : (i : ℕ) → Dar.CutPiece pos (-v i) (Dar.Cut.other (p i)))
+        {x y : ℕ → Dar.Competitor.E n},
+        (∀ (i : ℕ), x i ∈ (A i).X) →
+          (∀ (i : ℕ), y i ∈ (A i).Y) →
+            ∃ a b z φ,
+              a ∈ Dar.exposed K u ∧
+                b ∈ Dar.exposed L u ∧
+                  StrictMono φ ∧
+                    Filter.Tendsto (x ∘ φ) Filter.atTop (nhds a) ∧
+                      Filter.Tendsto (y ∘ φ) Filter.atTop (nhds b) ∧
+                        z ∈ Dar.Cut.maxSet K L ∧ Filter.Tendsto (fun i => (B (φ i)).z) Filter.atTop (nhds z)
+@Dar.Configuration.G_estimate : ∀ {j r : ℕ} {w : ℝ} (F : Dar.Configuration w j r) {u : ↑(Metric.sphere 0 1)}
+  {p : ↑(Set.Ioo 0 1)} {b : ℝ} {d : Dar.Competitor.E (j + 1)},
+  0 < b → inner ℝ (F.dir (Dar.Cut.capDirection u) p) d ≤ -b → b ≤ inner ℝ (↑↑((F.G p) u)) d
+@Dar.Vanishing.singular_sphere_top : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {A : Set ↑(Metric.sphere 0 1)} {k : ℕ},
+  IsOpen A →
+    IsConnected Aᶜ → Module.finrank ℝ E - 2 ≤ k → Subsingleton ((Dar.Vanishing.singular ↑(Metric.sphere 0 1)).group k A)
+@Dar.Vanishing.singular_shift_image : ∀ {E F : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  (j : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) {A B D : Set ↑(Metric.sphere 0 1)},
+  Topology.IsEmbedding ⇑j →
+    Set.range ⇑j = D →
+      ∀ (i : A ⊆ B),
+        IsOpen A →
+          IsOpen B →
+            ¬D ⊆ B →
+              Dar.Vanishing.NearRetract j Aᶜ →
+                Dar.Vanishing.NearRetract j Bᶜ →
+                  Module.finrank ℝ F ≤ Module.finrank ℝ E →
+                    ∀ k < Module.finrank ℝ F - 1,
+                      ∃ u v,
+                        ∀ (x : (Dar.Vanishing.singular ↑(Metric.sphere 0 1)).group k (A ∩ D)),
+                          v (((Dar.Vanishing.singular ↑(Metric.sphere 0 1)).induced k ⋯) x) =
+                            ((Dar.Vanishing.singular ↑(Metric.sphere 0 1)).induced
+                                (k + (Module.finrank ℝ E - Module.finrank ℝ F)) i)
+                              (u x)
+@Dar.Schwarz.near_compl : ∀ {n : ℕ} {W : Submodule ℝ (Dar.Competitor.E n)} {K C : ConvexBody (Dar.Competitor.E n)}
+  {a b β : ℝ} (ℓ : ↥Wᗮ),
+  (Dar.Schwarz.HasRoundFibers W K fun x => a + inner ℝ ℓ x) →
+    (Dar.Schwarz.HasRoundFibers W C fun x => b + inner ℝ ℓ x) →
+      0 < a - β * b → Dar.Vanishing.NearRetract (Dar.Schwarz.horizontalInclusion W) (Dar.Schwarz.level K C β)ᶜ
+@Dar.Configuration.limiting_direction : ∀ {j r : ℕ} {w : ℝ} (F : Dar.Configuration w j r),
+  ∃ ρ g,
+    0 < ρ ∧
+      0 < g ∧
+        ∀ (γ : ℝ),
+          0 < γ →
+            γ ≤ g →
+              ∀ (a : Dar.Competitor.E (j + 1)),
+                ‖a‖ ≤ ρ →
+                  ∀ (v : ℕ → ↑(Metric.sphere 0 1)) (p : ℕ → ↑(Set.Ioo 0 1)) (u : ↑(Metric.sphere 0 1))
+                    (ω : Dar.Competitor.E (j + 1)),
+                    Filter.Tendsto v Filter.atTop (nhds u) →
+                      Filter.Tendsto (fun i => ↑(p i)) Filter.atTop (nhds 0) →
+                        Filter.Tendsto (fun i => ↑↑((F.G (p i)) (v i))) Filter.atTop (nhds ω) →
+                          F.Separated (Dar.Cut.capDirection u) ω a γ ρ
+@Dar.exceptional_measure_zero : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [inst_4 : BorelSpace V] (P Q : ConvexBody V),
+  MeasureTheory.volume
+      {z |
+        ∃ u x y,
+          x ∈ P ∧ y ∈ Q ∧ inner ℝ x ↑u = P.innerSupportFun ↑u ∧ inner ℝ y ↑u = Q.innerSupportFun ↑u ∧ z = x - y} =
+    0
+@Dar.Configuration.level_test : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r),
+  ∃ ρ g,
+    0 < ρ ∧
+      0 < g ∧
+        ∀ (γ : ℝ),
+          0 < γ →
+            γ ≤ g →
+              ∀ (a : ↥A.S),
+                ‖a‖ ≤ ρ →
+                  ∀ (W : C(↑(Metric.sphere 0 1), ↥A.S)),
+                    (∀ (u : ↑(Metric.sphere 0 1)),
+                        A.height γ a u = 0 → ∀ z ∈ A.displacements γ a u, 0 < inner ℝ (W u) z) →
+                      ∀ (s : ℝ), 0 < s → ∃ p, ↑p ≤ s ∧ Dar.IndexTest (A.height γ a) (A.G p) W ↑p
+@Dar.IndexTest.global_map : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  {f : ↑(Metric.sphere 0 1) → ℝ} {G : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))} {W : C(↑(Metric.sphere 0 1), V)}
+  {t : ℝ} [FiniteDimensional ℝ V],
+  Dar.IndexTest f G W t →
+    Continuous f →
+      ∀ (ht : ∀ (u : ↑(Metric.sphere 0 1)), inner ℝ (↑u) (W u) = 0),
+        ∃ H,
+          G.Homotopic H ∧
+            (∀ (u : ↑(Metric.sphere 0 1)), 0 ≤ f u → H u = Dar.Difference.step W ht t u) ∧
+              ∀ (u : ↑(Metric.sphere 0 1)), f u ≤ 0 → H u ≠ u
+@Dar.Vanishing.degree_zero_of_acyclic : ∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : Nontrivial V],
+  2 ≤ Module.finrank ℝ V →
+    ∀ {U : Set ↑(Metric.sphere 0 1)},
+      IsOpen U →
+        U.Nonempty →
+          (∀ (k : ℕ), Subsingleton ((Dar.Vanishing.singular ↑(Metric.sphere 0 1)).group k U)) →
+            ∀ (H : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))),
+              Set.MapsTo (⇑H) (closure U) U → (∀ x ∉ U, H x ≠ x) → H.sphereDegree = 0
+def Dar.Configuration.Estimates : {j r : ℕ} → {w : ℝ} → Dar.Configuration w j r → Prop :=
+fun {j r} {w} A =>
+  ∃ b,
+    1 < b ∧
+      ∀ (a : ↥A.S),
+        ↑a ∈ interior ↑A.C →
+          ∃ P,
+            P.K = Dar.Competitor.h (-↑a +ᵥ A.K) ∧
+              P.C = Dar.Competitor.h (-↑a +ᵥ A.C) ∧
+                Nonempty ((Dar.Vanishing.singular ↑(Dar.Competitor.U (j + 1))).Regularization P (j + 1) b)
+@Dar.Configuration.impossible : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r),
+  A.Affine → (4 ≤ j + 1 → A.Estimates) → False
+@Dar.step_of_estimates : ∀ {j : ℕ} {w : ℝ},
+  1 / 2 < w →
+    w < 1 →
+      2 ≤ j →
+        (∀ {r : ℕ} (A : Dar.Configuration w j r), A.Affine → 4 ≤ j + 1 → A.Estimates) →
+          (Dar.model.data w).D (j + 1) = (Dar.model.data w).D j
+structure Dar.Remaining : Prop
+number of parameters: 0
+fields:
+  Dar.Remaining.forms : ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ} {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ}
+      (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+      4 ≤ n →
+        1 / 2 < w →
+          w < 1 →
+            0 < ε →
+              0 < s →
+                P.K = A + s • ConvexBody.unitBall n →
+                  0 < t → P.L = B + t • ConvexBody.unitBall n → P.LocalMonotonicity A B
+constructor:
+  Dar.Remaining.mk
+    (forms :
+      ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ} {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ}
+        (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+        4 ≤ n →
+          1 / 2 < w →
+            w < 1 →
+              0 < ε →
+                0 < s →
+                  P.K = A + s • ConvexBody.unitBall n →
+                    0 < t → P.L = B + t • ConvexBody.unitBall n → P.LocalMonotonicity A B) :
+    Dar.Remaining
+@Dar.Prism.window : ∀ {j : ℕ} {P : Dar.Bodies (j + 1)} {w : ℝ},
+  1 / 2 < w →
+    w < 1 →
+      (Dar.model.data w).Minimizer w (j + 1) P →
+        (Dar.model.data w).D (j + 1) < 1 → Dar.model.line (j + 1) P → Nonempty (Dar.Prism.Window P)
+structure Dar.Prism.Window {j : ℕ} (P : Dar.Bodies (j + 1)) : Type
+number of parameters: 2
+fields:
+  Dar.Prism.Window.X : Set (ℝ × Dar.Space j)
+  Dar.Prism.Window.Y : Set (ℝ × Dar.Space j)
+  Dar.Prism.Window.l : ℝ
+  Dar.Prism.Window.r : ℝ
+  Dar.Prism.Window.lt : self.l < self.r
+  Dar.Prism.Window.hx : IsCompact self.X
+  Dar.Prism.Window.hy : IsCompact self.Y
+  Dar.Prism.Window.cx : Convex ℝ self.X
+  Dar.Prism.Window.cy : Convex ℝ self.Y
+  Dar.Prism.Window.ix : 0 ∈ interior self.X
+  Dar.Prism.Window.iy : 0 ∈ interior self.Y
+  Dar.Prism.Window.volumes : MeasureTheory.volume.real self.X = MeasureTheory.volume.real P.K ∧
+        MeasureTheory.volume.real self.Y = MeasureTheory.volume.real P.L ∨
+      MeasureTheory.volume.real self.X = MeasureTheory.volume.real P.L ∧
+        MeasureTheory.volume.real self.Y = MeasureTheory.volume.real P.K
+  Dar.Prism.Window.sum : MeasureTheory.volume.real (self.X + self.Y) = P.volumes.sumVol
+  Dar.Prism.Window.heights : ∀ p ∈ self.X, p.1 ∈ Set.Icc self.l self.r
+  Dar.Prism.Window.inter : self.X ∩ self.Y = Dar.Division.W self.Y self.l self.r
+  Dar.Prism.Window.unit : MeasureTheory.volume.real (Dar.Division.W self.Y self.l self.r) = 1
+  Dar.Prism.Window.bound : ∀ (t : ℝ), MeasureTheory.volume.real (Dar.Division.W self.Y t (t + (self.r - self.l))) ≤ 1
+constructor:
+  Dar.Prism.Window.mk {j : ℕ} {P : Dar.Bodies (j + 1)} (X Y : Set (ℝ × Dar.Space j)) (l r : ℝ) (lt : l < r)
+    (hx : IsCompact X) (hy : IsCompact Y) (cx : Convex ℝ X) (cy : Convex ℝ Y) (ix : 0 ∈ interior X)
+    (iy : 0 ∈ interior Y)
+    (volumes :
+      MeasureTheory.volume.real X = MeasureTheory.volume.real P.K ∧
+          MeasureTheory.volume.real Y = MeasureTheory.volume.real P.L ∨
+        MeasureTheory.volume.real X = MeasureTheory.volume.real P.L ∧
+          MeasureTheory.volume.real Y = MeasureTheory.volume.real P.K)
+    (sum : MeasureTheory.volume.real (X + Y) = P.volumes.sumVol) (heights : ∀ p ∈ X, p.1 ∈ Set.Icc l r)
+    (inter : X ∩ Y = Dar.Division.W Y l r) (unit : MeasureTheory.volume.real (Dar.Division.W Y l r) = 1)
+    (bound : ∀ (t : ℝ), MeasureTheory.volume.real (Dar.Division.W Y t (t + (r - l))) ≤ 1) : Dar.Prism.Window P
+@Dar.Division.thin_strips : ∀ {j : ℕ} {P : Dar.Bodies (j + 1)} {G : Dar.Geometry} {w : ℝ},
+  2 ≤ j →
+    1 / 2 < w → w < 1 → (G.data w).Minimizer w (j + 1) P → ∀ (V : Dar.Prism.Window P), Dar.Division.ThinStrips V.X V.Y
+def Dar.Division.ThinStrips : {j : ℕ} → Set (ℝ × Dar.Space j) → Set (ℝ × Dar.Space j) → Prop :=
+fun {j} X Y =>
+  ∃ a c,
+    (∃ x, (a, x) ∈ interior X) ∧
+      (∃ y, (c, y) ∈ interior Y) ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ b d t,
+              a < b ∧
+                b < a + ε ∧
+                  c < d ∧
+                    d < c + ε ∧
+                      0 < t ∧
+                        MeasureTheory.volume.real (Dar.Division.W X a b) = t * MeasureTheory.volume.real X ∧
+                          MeasureTheory.volume.real (Dar.Division.W Y c d) = t * MeasureTheory.volume.real Y ∧
+                            MeasureTheory.volume.real (Dar.Division.W X a b + Dar.Division.W Y c d) ≤
+                                t * MeasureTheory.volume.real (X + Y) ∧
+                              ∀ (z : ℝ × Dar.Space j),
+                                MeasureTheory.volume.real (Dar.Division.W X a b ∩ Dar.shift z (Dar.Division.W Y c d)) ≤
+                                  t
+@Dar.Division.ThinStrips.lower : ∀ {j : ℕ} {X Y : Set (ℝ × Dar.Space j)} {w : ℝ},
+  Dar.Division.ThinStrips X Y →
+    ∀ (G : Dar.Geometry),
+      1 ≤ j →
+        1 / 2 < w →
+          w < 1 →
+            IsCompact X →
+              IsCompact Y →
+                Convex ℝ X →
+                  Convex ℝ Y →
+                    (G.data w).D j * (MeasureTheory.volume.real X * MeasureTheory.volume.real Y) ^ w ≤
+                      (w ^ w * (1 - w) ^ (1 - w)) ^ (j + 1) * MeasureTheory.volume.real (X + Y)
+@Dar.no_line_of_drop : ∀ {j : ℕ} {w : ℝ} {P : Dar.Bodies (j + 1)},
+  2 ≤ j →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j →
+          (Dar.model.data w).Minimizer w (j + 1) P → ¬Dar.model.line (j + 1) P
+@Dar.high_of_drop : ∀ {j : ℕ} {w : ℝ},
+  2 ≤ j →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j →
+          ∃ P, (Dar.model.data w).HighMinimizer w Dar.contactRank j P
+@Dar.Prism.no_deletion : ∀ {j : ℕ} {P : Dar.Bodies (j + 1)} {w : ℝ} {X Y : Set (ℝ × Dar.Space j)},
+  1 / 2 < w →
+    w < 1 →
+      (Dar.model.data w).Minimizer w (j + 1) P →
+        IsCompact X →
+          IsCompact Y →
+            Convex ℝ X →
+              Convex ℝ Y →
+                (interior X).Nonempty →
+                  (interior Y).Nonempty →
+                    MeasureTheory.volume.real X * MeasureTheory.volume.real Y = P.volumes.prodVol →
+                      MeasureTheory.volume.real (X + Y) = P.volumes.sumVol →
+                        1 < MeasureTheory.volume.real Y →
+                          ∀ {c t : ℝ},
+                            0 < t →
+                              t < 1 →
+                                Dar.Division.F Y c = MeasureTheory.volume.real Y - t →
+                                  (∀ (z : ℝ × Dar.Space j),
+                                      MeasureTheory.volume.real (X ∩ (z +ᵥ Dar.Division.below Y c)) ≤ 1 - t) →
+                                    False
+@Dar.Prism.all_faces_contact : ∀ {n : ℕ} {w : ℝ} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {P : Dar.Bodies n},
+  0 < n →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).Minimizer w n P →
+          (Dar.model.data w).D n < 1 →
+            Dar.Competitor.Position P K L C →
+              Dar.Competitor.Contacts K L C μ ν →
+                ∀ (u : ↑(Dar.Competitor.U n)), Dar.Prism.FaceContact C K μ u ∧ Dar.Prism.FaceContact C L ν u
+@Dar.Competitor.Position.not_strict : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      1 / 2 < w →
+        w < 1 →
+          (Dar.model.data w).Minimizer w n P →
+            (Dar.model.data w).D n < 1 → ¬StrictConvex ℝ ↑K ∧ ¬StrictConvex ℝ ↑L ∧ ¬StrictConvex ℝ ↑C
+@Dar.Prism.join_support : ∀ {n : ℕ} {w β : ℝ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {u : ↑(Dar.Competitor.U n)},
+  0 < n →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).Minimizer w n P →
+          (Dar.model.data w).D n < 1 →
+            Dar.Competitor.Position P K L C →
+              Dar.Competitor.Contacts K L C μ ν →
+                1 ≤ β → u ∈ Dar.Prism.sublevel K C β → ∃ v ∈ μ.support, JoinedIn (Dar.Prism.sublevel K C β) u v
+@Dar.FacetDensity.polytope : ∀ {j : ℕ} {K L : ConvexBody (Dar.Competitor.E (j + 1))},
+  1 ≤ j →
+    Convex.IsPolytope ↑K →
+      Convex.IsPolytope ↑L →
+        ∀ (u : ↑(Dar.Competitor.U (j + 1))),
+          (ConvexBody.areaMeasure j K).real {u} ^ (↑j)⁻¹ + (ConvexBody.areaMeasure j L).real {u} ^ (↑j)⁻¹ ≤
+            (ConvexBody.areaMeasure j (K + L)).real {u} ^ (↑j)⁻¹
+@Dar.areaApprox : ∀ {n : ℕ} {K : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      ∀ (σ : ℕ → MeasureTheory.Measure ↑(Dar.Competitor.U n)) [∀ (i : ℕ), MeasureTheory.IsFiniteMeasure (σ i)],
+        (∀ (i : ℕ), (σ i).support.Finite) →
+          (∀ (i : ℕ), ∫ (u : ↑(Dar.Competitor.U n)), ↑u ∂σ i = 0) →
+            (∀ (i : ℕ) (v : ↑(Dar.Competitor.U n)), (σ i) {u | inner ℝ ↑u ↑v ≠ 0} ≠ 0) →
+              (∀ (f : ↑(Dar.Competitor.U n) → ℝ),
+                  Continuous f →
+                    Filter.Tendsto (fun i => ∫ (u : ↑(Dar.Competitor.U n)), f u ∂σ i) Filter.atTop
+                      (nhds (∫ (u : ↑(Metric.sphere 0 1)), f u ∂ConvexBody.areaMeasure (n - 1) K))) →
+                ∃ P,
+                  Filter.Tendsto P Filter.atTop (nhds K) ∧
+                    ∀ (i : ℕ),
+                      (interior ↑(P i)).Nonempty ∧ Convex.IsPolytope ↑(P i) ∧ ConvexBody.areaMeasure (n - 1) (P i) = σ i
+@Dar.surface_density : ∀ {j : ℕ} {K L : ConvexBody (Dar.Competitor.E (j + 1))},
+  1 ≤ j →
+    0 ∈ interior ↑K →
+      0 ∈ interior ↑L →
+        ∀ (Z : MeasureTheory.Measure ↑(Dar.Competitor.U (j + 1))) [MeasureTheory.IsFiniteMeasure Z],
+          (Dar.Competitor.area K).AbsolutelyContinuous Z →
+            (Dar.Competitor.area L).AbsolutelyContinuous Z →
+              (Dar.Competitor.area (K + L)).AbsolutelyContinuous Z →
+                ∀ᵐ (u : ↑(Metric.sphere 0 1)) ∂Z,
+                  (((Dar.Competitor.area K).rnDeriv Z u).toReal ^ (↑j)⁻¹ +
+                        ((Dar.Competitor.area L).rnDeriv Z u).toReal ^ (↑j)⁻¹) ^
+                      j ≤
+                    ((Dar.Competitor.area (K + L)).rnDeriv Z u).toReal
+@Dar.Competitor.Position.euler_densities : ∀ {n : ℕ} {P : Dar.Bodies n} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    0 < n →
+      ∀ (G : Dar.Geometry),
+        1 / 2 < w →
+          w < 1 →
+            (G.data w).Minimizer w n P →
+              Dar.Competitor.Contacts K L C μ ν →
+                Dar.Competitor.Contacts L K C ν μ →
+                  ∃ W,
+                    MeasureTheory.IsFiniteMeasure W ∧
+                      (Dar.Competitor.area K).AbsolutelyContinuous W ∧
+                        (Dar.Competitor.area L).AbsolutelyContinuous W ∧
+                          (Dar.Competitor.area (K + L)).AbsolutelyContinuous W ∧
+                            (Dar.Competitor.area C).AbsolutelyContinuous W ∧
+                              μ.AbsolutelyContinuous W ∧
+                                ν.AbsolutelyContinuous W ∧
+                                  ∀ᵐ (u : ↑(Metric.sphere 0 1)) ∂W,
+                                    have X := ((Dar.Competitor.area K).rnDeriv W u).toReal;
+                                    have Y := ((Dar.Competitor.area L).rnDeriv W u).toReal;
+                                    have T := ((Dar.Competitor.area (K + L)).rnDeriv W u).toReal;
+                                    have H := ((Dar.Competitor.area C).rnDeriv W u).toReal;
+                                    have m := (μ.rnDeriv W u).toReal;
+                                    have p := (ν.rnDeriv W u).toReal;
+                                    X / (MeasureTheory.volume.real P.K / w) - (2 * w - 1) * m = T / P.volumes.sumVol ∧
+                                      Y / (MeasureTheory.volume.real P.L / w) - (2 * w - 1) * p = T / P.volumes.sumVol ∧
+                                        H = m + p ∧ ((0 < X + Y → 0 < T) → 0 < H → 0 < X ∧ 0 < Y ∧ 0 < T)
+@Dar.Competitor.Position.area_comparison : ∀ {j : ℕ} {w : ℝ} {P : Dar.Bodies (j + 1)}
+  {K L C : ConvexBody (Dar.Competitor.E (j + 1))},
+  Dar.Competitor.Position P K L C →
+    1 ≤ j →
+      1 / 2 < w →
+        w < 1 →
+          (Dar.model.data w).Minimizer w (j + 1) P →
+            have c := ENNReal.ofReal ((Dar.model.data w).D (j + 1) ^ (1 / (2 * w - 1)));
+            Dar.Competitor.area C ≤ c • Dar.Competitor.area K ∧ Dar.Competitor.area C ≤ c • Dar.Competitor.area L
+def Dar.Dual.ProductEstimate : ℕ → Prop :=
+fun n =>
+  ∀ (σ μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)),
+    MeasureTheory.IsFiniteMeasure σ →
+      MeasureTheory.IsFiniteMeasure μ →
+        MeasureTheory.IsFiniteMeasure ν →
+          Dar.Dual.Balanced σ →
+            Dar.Dual.Balanced μ →
+              Dar.Dual.Balanced ν →
+                Dar.Dual.polar σ * (Dar.Dual.polar σ + Dar.Dual.polar (μ + ν)) ≤
+                  Dar.Dual.polar (σ + μ) * Dar.Dual.polar (σ + ν)
+@Dar.Dual.product_iff : ∀ {n : ℕ}, 0 < n → (Dar.Dual.ProductEstimate n ↔ ∀ (Q : Dar.Bodies n), Q.Bound)
+Dar.Dual.plane : Dar.Dual.ProductEstimate 2
+@Dar.Competitor.Position.connected_normals : ∀ {j : ℕ} {P : Dar.Bodies (j + 1)}
+  {K L C : ConvexBody (Dar.Competitor.E (j + 1))} {w : ℝ},
+  Dar.Competitor.Position P K L C →
+    1 ≤ j →
+      1 / 2 < w →
+        w < 1 →
+          (Dar.model.data w).Minimizer w (j + 1) P →
+            (Dar.model.data w).D (j + 1) < 1 →
+              ∃ r,
+                1 < r ∧
+                  ∀ β ∈ Set.Ico 1 r,
+                    IsConnected {u | β * Dar.Competitor.h C u < Dar.Competitor.h K u} ∧
+                      IsConnected {u | Dar.Competitor.h K u ≤ β * Dar.Competitor.h C u} ∧
+                        IsConnected {u | β * Dar.Competitor.h C u < Dar.Competitor.h L u} ∧
+                          IsConnected {u | Dar.Competitor.h L u ≤ β * Dar.Competitor.h C u}
+@Dar.Cut.continuous_V : ∀ {n : ℕ} {C : ConvexBody (Dar.Competitor.E n)} (hC : (interior ↑C).Nonempty)
+  (μ : MeasureTheory.Measure ↑(Dar.Competitor.U n)) [MeasureTheory.IsFiniteMeasure μ],
+  Continuous fun z => Dar.Cut.V hC μ z.1 z.2
+@Dar.Cut.pure_cut : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n} {w : ℝ}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {u : ↑(Dar.Competitor.U n)} {p : ↑(Set.Ioo 0 1)}
+  {pos : Dar.Competitor.Position P K L C},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).Minimizer w n P →
+          Dar.Competitor.Contacts K L C μ ν →
+            Dar.Competitor.Contacts L K C ν μ →
+              ∀ (A : Dar.CutPiece pos u p) (B : Dar.CutPiece pos (-u) (Dar.Cut.other p)),
+                Dar.Cut.V ⋯ μ u p = 0 → Dar.Cut.OptimalPiece w A μ ν ∧ Dar.Cut.OptimalPiece w B μ ν
+@Dar.Selection.exists_selected : ∀ {j r : ℕ} {w : ℝ} {P : Dar.Bodies (j + 1)},
+  1 / 2 < w →
+    w < 1 →
+      (Dar.model.data w).HighMinimizer w Dar.contactRank j P →
+        r = Dar.contactRank (j + 1) P → ∃ R K L C T, Dar.Selection.Selected w R K L C T
+@Dar.Selection.Selected.images : ∀ {n r : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n} {w : ℝ}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {T : Dar.Competitor.E n →L[ℝ] Dar.Competitor.E r}
+  (sel : Dar.Selection.Selected w P K L C T),
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).D n < 1 →
+          Dar.Competitor.Contacts K L C μ ν →
+            ∀ (u : ↑(Dar.Competitor.U n)) (p : ↑(Set.Ioo 0 1)),
+              Dar.Cut.V ⋯ μ u p = 0 →
+                ⇑T '' ↑(Dar.capBody ⋯ u p) = ⇑T '' ↑K ∧
+                  ⇑T '' ↑(Dar.capBody ⋯ u p) = ⇑T '' ↑L ∧ ⇑T '' ↑(Dar.capBody ⋯ u p) = ⇑T '' ↑C
+@Dar.Selection.Selected.nonzero : ∀ {n r : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {P : Dar.Bodies n} {w : ℝ}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {T : Dar.Competitor.E n →L[ℝ] Dar.Competitor.E r}
+  (sel : Dar.Selection.Selected w P K L C T),
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        (Dar.model.data w).D n < 1 →
+          Dar.Competitor.Contacts K L C μ ν →
+            ∀ (u : ↑(Dar.Competitor.U n)), ↑u ∈ (↑T).kerᗮ → ∀ (p : ↑(Set.Ioo 0 1)), Dar.Cut.V ⋯ μ u p ≠ 0
+@Dar.Cut.hemisphere_zero_pos : ∀ {n : ℕ} {C : ConvexBody (Dar.Competitor.E n)} {S : Submodule ℝ (Dar.Competitor.E n)}
+  (hC : (interior ↑C).Nonempty) {μ : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure μ]
+  [Nontrivial ↥S],
+  μ ≤ ConvexBody.areaMeasure (n - 1) C →
+    Submodule.span ℝ (Subtype.val '' μ.support) = S →
+      (∀ (u : ↑(Dar.Competitor.U n)), ↑u ∈ S → ∀ (p : ↑(Set.Ioo 0 1)), Dar.Cut.V hC μ u p ≠ 0) →
+        ∫ (v : ↑(Dar.Competitor.U n)), ↑v ∂μ = 0 →
+          ∀ e ∈ Sᗮ, ‖e‖ = 1 → ∀ (p : ↑(Set.Ioo 0 1)), ∃ u, Dar.Cut.V hC μ u p = 0 ∧ ∃ t ∈ Set.Ioc 0 1, ↑u - t • e ∈ S
+structure Dar.Configuration (w : ℝ) (j r : ℕ) : Type
+number of parameters: 3
+fields:
+  Dar.Configuration.P : Dar.Bodies (j + 1)
+  Dar.Configuration.K : ConvexBody (Dar.Competitor.E (j + 1))
+  Dar.Configuration.L : ConvexBody (Dar.Competitor.E (j + 1))
+  Dar.Configuration.C : ConvexBody (Dar.Competitor.E (j + 1))
+  Dar.Configuration.T : Dar.Competitor.E (j + 1) →L[ℝ] Dar.Competitor.E r
+  Dar.Configuration.μ : MeasureTheory.Measure ↑(Dar.Competitor.U (j + 1))
+  Dar.Configuration.ν : MeasureTheory.Measure ↑(Dar.Competitor.U (j + 1))
+  Dar.Configuration.selected : Dar.Selection.Selected w self.P self.K self.L self.C self.T
+  Dar.Configuration.contacts : Dar.Competitor.Contacts self.K self.L self.C self.μ self.ν
+  Dar.Configuration.span : Submodule.span ℝ (Subtype.val '' self.μ.support) = (↑self.T).kerᗮ
+  Dar.Configuration.rank : Module.finrank ℝ ↥(↑self.T).kerᗮ = r
+  Dar.Configuration.large : 2 ≤ r
+  Dar.Configuration.dim : 2 ≤ j
+  Dar.Configuration.lower : 1 / 2 < w
+  Dar.Configuration.upper : w < 1
+  Dar.Configuration.drop : (Dar.model.data w).D (j + 1) < 1
+  Dar.Configuration.least : ∀ (Q : Dar.Bodies (j + 1)),
+      (Dar.model.data w).Minimizer w (j + 1) Q → r ≤ Dar.contactRank (j + 1) Q
+constructor:
+  Dar.Configuration.mk {w : ℝ} {j r : ℕ} (P : Dar.Bodies (j + 1)) (K L C : ConvexBody (Dar.Competitor.E (j + 1)))
+    (T : Dar.Competitor.E (j + 1) →L[ℝ] Dar.Competitor.E r) (μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U (j + 1)))
+    (selected : Dar.Selection.Selected w P K L C T) (contacts : Dar.Competitor.Contacts K L C μ ν)
+    (span : Submodule.span ℝ (Subtype.val '' μ.support) = (↑T).kerᗮ) (rank : Module.finrank ℝ ↥(↑T).kerᗮ = r)
+    (large : 2 ≤ r) (dim : 2 ≤ j) (lower : 1 / 2 < w) (upper : w < 1) (drop : (Dar.model.data w).D (j + 1) < 1)
+    (least : ∀ (Q : Dar.Bodies (j + 1)), (Dar.model.data w).Minimizer w (j + 1) Q → r ≤ Dar.contactRank (j + 1) Q) :
+    Dar.Configuration w j r
+@Dar.configuration_of_drop : ∀ {j : ℕ} {w : ℝ},
+  2 ≤ j →
+    1 / 2 < w → w < 1 → (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j → ∃ r, Nonempty (Dar.Configuration w j r)
+@Dar.Configuration.degree_odd : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r) (p : ↑(Set.Ioo 0 1)),
+  Odd (A.G p).sphereDegree
+@Dar.Configuration.degree_eq : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r) (p q : ↑(Set.Ioo 0 1)),
+  (A.G p).sphereDegree = (A.G q).sphereDegree
+def Dar.Configuration.Affine : {j r : ℕ} → {w : ℝ} → Dar.Configuration w j r → Prop :=
+fun {j r} {w} A =>
+  0 < Module.finrank ℝ ↥A.vertical →
+    ∃ ℓ a,
+      ∃ b ≤ a,
+        0 < b ∧
+          (Dar.Schwarz.HasRoundFibers A.vertical A.K fun x => a + inner ℝ ℓ x) ∧
+            (Dar.Schwarz.HasRoundFibers A.vertical A.L fun x => b + inner ℝ ℓ x) ∧
+              Dar.Schwarz.HasRoundFibers A.vertical A.C fun x => b + inner ℝ ℓ x
+@Dar.affine_of_drop : ∀ {j : ℕ} {w : ℝ},
+  2 ≤ j → 1 / 2 < w → w < 1 → (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j → ∃ r A, A.Affine
+def Dar.DimData.HighMinimizer.{u_1} : {W : ℕ → Type u_1} →
+  Dar.DimData W → ℝ → ((n : ℕ) → W n → ℕ) → (j : ℕ) → W (j + 1) → Prop :=
+fun {W} F a rank j w =>
+  2 ≤ j ∧
+    F.D (j + 1) < 1 ∧
+      F.Minimizer a (j + 1) w ∧
+        (∀ (v : W (j + 1)), F.Minimizer a (j + 1) v → rank (j + 1) w ≤ rank (j + 1) v) ∧ 2 ≤ rank (j + 1) w
+structure Dar.Vanishing.Levels : Type 1
+number of parameters: 0
+fields:
+  Dar.Vanishing.Levels.S : Type
+  Dar.Vanishing.Levels.topology : TopologicalSpace self.S
+  Dar.Vanishing.Levels.compact : CompactSpace self.S
+  Dar.Vanishing.Levels.inhabited : Nonempty self.S
+  Dar.Vanishing.Levels.P : Dar.Vanishing.Supports self.S
+  Dar.Vanishing.Levels.A : Dar.Vanishing.Homology self.S
+  Dar.Vanishing.Levels.E : Set self.S
+  Dar.Vanishing.Levels.low : ℝ
+  Dar.Vanishing.Levels.high : ℝ
+  Dar.Vanishing.Levels.positive : 0 < self.low
+  Dar.Vanishing.Levels.gap : self.low < self.high
+constructor:
+  Dar.Vanishing.Levels.mk (S : Type) [topology : TopologicalSpace S] [compact : CompactSpace S] [inhabited : Nonempty S]
+    (P : Dar.Vanishing.Supports S) (A : Dar.Vanishing.Homology S) (E : Set S) (low high : ℝ) (positive : 0 < low)
+    (gap : low < high) : Dar.Vanishing.Levels
+structure Dar.Vanishing.Levels.Facts (D : Dar.Vanishing.Levels) (n r : ℕ) : Prop
+number of parameters: 3
+fields:
+  Dar.Vanishing.Levels.Facts.rank_le : r ≤ n
+  Dar.Vanishing.Levels.Facts.bottom : Subsingleton (D.A.group 0 (D.P.level D.low))
+  Dar.Vanishing.Levels.Facts.top : ∀ (k : ℕ), n - 2 ≤ k → Subsingleton (D.A.group k (D.P.level D.low))
+  Dar.Vanishing.Levels.Facts.middle : 4 ≤ n →
+      ∃ b, 1 < b ∧ D.high < Dar.Vanishing.cutoff (n - 1) b ∧ Nonempty (D.A.Regularization D.P n b)
+  Dar.Vanishing.Levels.Facts.alternative : (D.restricted D.low).Nonempty ∨ D.CommonSphere n r
+  Dar.Vanishing.Levels.Facts.restriction : D.Retracts ∨ D.Shifted n r
+  Dar.Vanishing.Levels.Facts.upper : ∀ (k : ℕ), r - 1 ≤ k → Subsingleton (D.A.group k (D.restricted D.low))
+  Dar.Vanishing.Levels.Facts.close : ∀ (k : ℕ), Function.Surjective ⇑(D.restrictedMap k)
+constructor:
+  Dar.Vanishing.Levels.Facts.mk {D : Dar.Vanishing.Levels} {n r : ℕ} (rank_le : r ≤ n)
+    (bottom : Subsingleton (D.A.group 0 (D.P.level D.low)))
+    (top : ∀ (k : ℕ), n - 2 ≤ k → Subsingleton (D.A.group k (D.P.level D.low)))
+    (middle : 4 ≤ n → ∃ b, 1 < b ∧ D.high < Dar.Vanishing.cutoff (n - 1) b ∧ Nonempty (D.A.Regularization D.P n b))
+    (alternative : (D.restricted D.low).Nonempty ∨ D.CommonSphere n r) (restriction : D.Retracts ∨ D.Shifted n r)
+    (upper : ∀ (k : ℕ), r - 1 ≤ k → Subsingleton (D.A.group k (D.restricted D.low)))
+    (close : ∀ (k : ℕ), Function.Surjective ⇑(D.restrictedMap k)) : D.Facts n r
+structure Dar.Vanishing.Homology.{u_1, u_2} (S : Type u_1) : Type (max u_1 (u_2 + 1))
+number of parameters: 1
+fields:
+  Dar.Vanishing.Homology.group : ℕ → Set S → Type u_2
+  Dar.Vanishing.Homology.add : (k : ℕ) → (U : Set S) → AddCommGroup (self.group k U)
+  Dar.Vanishing.Homology.mod : (k : ℕ) → (U : Set S) → Module ℝ (self.group k U)
+  Dar.Vanishing.Homology.induced : (k : ℕ) → {U V : Set S} → U ⊆ V → self.group k U →ₗ[ℝ] self.group k V
+  Dar.Vanishing.Homology.identity : ∀ (k : ℕ) (U : Set S), self.induced k ⋯ = LinearMap.id
+  Dar.Vanishing.Homology.comp : ∀ (k : ℕ) {U V W : Set S} (i : U ⊆ V) (j : V ⊆ W) (x : self.group k U),
+      (self.induced k j) ((self.induced k i) x) = (self.induced k ⋯) x
+constructor:
+  Dar.Vanishing.Homology.mk.{u_1, u_2} {S : Type u_1} (group : ℕ → Set S → Type u_2)
+    [add : (k : ℕ) → (U : Set S) → AddCommGroup (group k U)] [mod : (k : ℕ) → (U : Set S) → Module ℝ (group k U)]
+    (induced : (k : ℕ) → {U V : Set S} → U ⊆ V → group k U →ₗ[ℝ] group k V)
+    (identity : ∀ (k : ℕ) (U : Set S), induced k ⋯ = LinearMap.id)
+    (comp :
+      ∀ (k : ℕ) {U V W : Set S} (i : U ⊆ V) (j : V ⊆ W) (x : group k U),
+        (induced k j) ((induced k i) x) = (induced k ⋯) x) :
+    Dar.Vanishing.Homology S
+structure Dar.Vanishing.Homology.Regularization.{u_1, u_2} {S : Type u_1} (A : Dar.Vanishing.Homology S)
+  [TopologicalSpace S] (P : Dar.Vanishing.Supports S) (n : ℕ) (b : ℝ) : Type u_2
+number of parameters: 6
+fields:
+  Dar.Vanishing.Homology.Regularization.energy : (k : ℕ) →
+      (γ : ℝ) → (i : ℕ) → Dar.Vanishing.Energies (A.group k (P.regular i γ))
+  Dar.Vanishing.Homology.Regularization.estimates : ∀ (k : ℕ),
+      1 ≤ k →
+        k ≤ n - 3 →
+          ∀ (γ : ℝ),
+            0 < γ →
+              γ < Dar.Vanishing.cutoff (n - 1) b →
+                ∀ᶠ (i : ℕ) in Filter.atTop, (self.energy k γ i).Estimates (1 + γ) b (n - 1 - k)
+  Dar.Vanishing.Homology.Regularization.tests : ∀ (k : ℕ),
+      1 ≤ k →
+        k ≤ n - 3 →
+          ∀ (γ : ℝ),
+            0 < γ →
+              γ < Dar.Vanishing.cutoff (n - 1) b →
+                ∀ᶠ (i : ℕ) in Filter.atTop, A.TestsNear k (P.regular i γ) (self.energy k γ i)
+constructor:
+  Dar.Vanishing.Homology.Regularization.mk.{u_1, u_2} {S : Type u_1} {A : Dar.Vanishing.Homology S} [TopologicalSpace S]
+    {P : Dar.Vanishing.Supports S} {n : ℕ} {b : ℝ}
+    (energy : (k : ℕ) → (γ : ℝ) → (i : ℕ) → Dar.Vanishing.Energies (A.group k (P.regular i γ)))
+    (estimates :
+      ∀ (k : ℕ),
+        1 ≤ k →
+          k ≤ n - 3 →
+            ∀ (γ : ℝ),
+              0 < γ →
+                γ < Dar.Vanishing.cutoff (n - 1) b →
+                  ∀ᶠ (i : ℕ) in Filter.atTop, (energy k γ i).Estimates (1 + γ) b (n - 1 - k))
+    (tests :
+      ∀ (k : ℕ),
+        1 ≤ k →
+          k ≤ n - 3 →
+            ∀ (γ : ℝ),
+              0 < γ →
+                γ < Dar.Vanishing.cutoff (n - 1) b →
+                  ∀ᶠ (i : ℕ) in Filter.atTop, A.TestsNear k (P.regular i γ) (energy k γ i)) :
+    A.Regularization P n b
+structure Dar.Vanishing.Energies.Estimates.{u_1} {H : Type u_1} [AddCommGroup H] [Module ℝ H]
+  (E : Dar.Vanishing.Energies H) (β b : ℝ) (p : ℕ) : Prop
+number of parameters: 7
+fields:
+  Dar.Vanishing.Energies.Estimates.period : ∀ (φ : Module.Dual ℝ H) (z : H),
+      ∃ C < ⊤, ∀ x ∈ E.K φ, ENNReal.ofReal (φ z ^ 2) ≤ C * x
+  Dar.Vanishing.Energies.Estimates.monotonicity : ∀ (φ : Module.Dual ℝ H),
+      sInf (E.K φ) ≤ ENNReal.ofReal (β ^ p) * sInf (E.L φ)
+  Dar.Vanishing.Energies.Estimates.approximation : ∀ (φ : Module.Dual ℝ H),
+      ∀ x ∈ E.K φ, x < ⊤ → ∃ y ∈ E.L φ, Dar.Vanishing.Exhaustion b x y
+constructor:
+  Dar.Vanishing.Energies.Estimates.mk.{u_1} {H : Type u_1} [AddCommGroup H] [Module ℝ H] {E : Dar.Vanishing.Energies H}
+    {β b : ℝ} {p : ℕ} (period : ∀ (φ : Module.Dual ℝ H) (z : H), ∃ C < ⊤, ∀ x ∈ E.K φ, ENNReal.ofReal (φ z ^ 2) ≤ C * x)
+    (monotonicity : ∀ (φ : Module.Dual ℝ H), sInf (E.K φ) ≤ ENNReal.ofReal (β ^ p) * sInf (E.L φ))
+    (approximation : ∀ (φ : Module.Dual ℝ H), ∀ x ∈ E.K φ, x < ⊤ → ∃ y ∈ E.L φ, Dar.Vanishing.Exhaustion b x y) :
+    E.Estimates β b p
+@Dar.Remaining.step : ∀ {j : ℕ} {w : ℝ},
+  Dar.Remaining → 1 / 2 < w → w < 1 → 2 ≤ j → (Dar.model.data w).D (j + 1) = (Dar.model.data w).D j
+@Dar.dar_conditional : ∀ {n : ℕ},
+  Dar.Remaining →
+    2 ≤ n →
+      ∀ (K L : Set (Dar.Space n)),
+        IsCompact K →
+          IsCompact L →
+            Convex ℝ K →
+              Convex ℝ L →
+                (interior K).Nonempty →
+                  (interior L).Nonempty →
+                    ∃ z,
+                      have M := MeasureTheory.volume.real (K ∩ Dar.shift z L);
+                      0 < M ∧
+                        (∀ (y : Dar.Space n), MeasureTheory.volume.real (K ∩ Dar.shift y L) ≤ M) ∧
+                          M ^ (↑n)⁻¹ + (MeasureTheory.volume.real K * MeasureTheory.volume.real L / M) ^ (↑n)⁻¹ ≤
+                            MeasureTheory.volume.real (K + L) ^ (↑n)⁻¹
+Dar.all_dimensions : Dar.Remaining → ∀ {n : ℕ}, 1 ≤ n → ∀ (P : Dar.Bodies n), P.Bound
+def Dar.Bodies.StrongStability : {n : ℕ} → Dar.Bodies n → Prop :=
+fun {n} P =>
+  have a := Dar.radius MeasureTheory.volume n P.K;
+  have b := Dar.radius MeasureTheory.volume n P.L;
+  have β := Dar.radius MeasureTheory.volume n (P.K + P.L) / (a + b) - 1;
+  have σ :=
+    max (MeasureTheory.volume.real P.K / MeasureTheory.volume.real P.L)
+      (MeasureTheory.volume.real P.L / MeasureTheory.volume.real P.K);
+  ∃ A,
+    IsLeast
+        (Set.range fun z =>
+          MeasureTheory.volume.real (symmDiff P.K (Dar.shift z ((a / b) • P.L))) / MeasureTheory.volume.real P.K)
+        A ∧
+      have s := (1 - A / 2) ^ (↑n)⁻¹;
+      (1 - s) ^ 2 / (s * (1 + σ ^ (↑n)⁻¹)) ≤ β ∧
+        A ^ 2 / (4 * ↑n ^ 2 * (1 + σ ^ (↑n)⁻¹)) ≤ (1 - s) ^ 2 / (s * (1 + σ ^ (↑n)⁻¹)) ∧
+          A ≤ 2 * √2 * ↑n * √(β * σ ^ (↑n)⁻¹)
+@Dar.Bodies.strong_stability : ∀ {n : ℕ} (P : Dar.Bodies n), 0 < n → (∀ (Q : Dar.Bodies n), Q.Bound) → P.StrongStability
+Dar.Bodies.planar_strong_stability : ∀ (P : Dar.Bodies 2), P.StrongStability
+@Dar.Bodies.weighted_stability : ∀ {n : ℕ} {t ε : ℝ} (P : Dar.Bodies n),
+  0 < n →
+    (∀ (Q : Dar.Bodies n), Q.Bound) →
+      MeasureTheory.volume.real P.K = MeasureTheory.volume.real P.L →
+        0 < t →
+          t ≤ 1 / 2 →
+            0 ≤ ε →
+              MeasureTheory.volume.real ((1 - t) • P.K + t • P.L) ≤ (1 + ε) * MeasureTheory.volume.real P.K →
+                ∃ z,
+                  MeasureTheory.volume.real (symmDiff P.K (Dar.shift z P.L)) ≤
+                    2 * √↑n * √(ε / t) * MeasureTheory.volume.real P.K
+@Dar.Bodies.planar_weighted_stability : ∀ {t ε : ℝ} (P : Dar.Bodies 2),
+  MeasureTheory.volume.real P.K = MeasureTheory.volume.real P.L →
+    0 < t →
+      t ≤ 1 / 2 →
+        0 ≤ ε →
+          MeasureTheory.volume.real ((1 - t) • P.K + t • P.L) ≤ (1 + ε) * MeasureTheory.volume.real P.K →
+            ∃ z,
+              MeasureTheory.volume.real (symmDiff P.K (Dar.shift z P.L)) ≤
+                2 * √2 * √(ε / t) * MeasureTheory.volume.real P.K
+def Dar.Bodies.WulffStability : {n : ℕ} → Dar.Bodies n → Prop :=
+fun {n} P =>
+  have a := Dar.radius MeasureTheory.volume n P.K;
+  have b := Dar.radius MeasureTheory.volume n P.L;
+  have q := Dar.Bodies.firstMixed (a⁻¹ • P.K) (b⁻¹ • P.L);
+  have c := 1 - 1 / 2 ^ (n - 1);
+  ∃ A,
+    IsLeast
+        (Set.range fun z =>
+          MeasureTheory.volume.real (symmDiff P.K (Dar.shift z ((a / b) • P.L))) / MeasureTheory.volume.real P.K)
+        A ∧
+      have s := (1 - A / 2) ^ (↑n)⁻¹;
+      (1 - s) ^ 2 / (s * c) ≤ q - 1 ∧ A ^ 2 / (4 * ↑n ^ 2 * c) ≤ (1 - s) ^ 2 / (s * c)
+def Dar.Bodies.firstMixed : {n : ℕ} → Set (Dar.Space n) → Set (Dar.Space n) → ℝ :=
+fun {n} X Y => Convex.mixedVolumePair 1 (WithLp.toLp 2 '' Y) (WithLp.toLp 2 '' X)
+@Dar.Bodies.wulff_stability : ∀ {n : ℕ} (P : Dar.Bodies n), 2 ≤ n → (∀ (Q : Dar.Bodies n), Q.Bound) → P.WulffStability
+Dar.Bodies.planar_wulff_stability : ∀ (P : Dar.Bodies 2), P.WulffStability
+@Dar.Perturbed.exists_minimizer : ∀ {n : ℕ} {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} {w ε : ℝ},
+  2 ≤ n → 1 / 2 < w → w < 1 → Dar.Perturbed.Normalized K₀ L₀ → 0 < ε → ∃ K L, Dar.Perturbed.Minimizer w ε K₀ L₀ K L
+@Dar.Perturbed.converge : ∀ {n : ℕ} {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} {w : ℝ}
+  {K L : ℕ → ConvexBody (Dar.Competitor.E n)} {ε : ℕ → ℝ},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        Dar.Perturbed.Minimizer w 0 K₀ L₀ K₀ L₀ →
+          (∀ (i : ℕ), 0 < ε i) →
+            Filter.Tendsto ε Filter.atTop (nhds 0) →
+              (∀ (i : ℕ), Dar.Perturbed.Minimizer w (ε i) K₀ L₀ (K i) (L i)) →
+                ∃ x y,
+                  Filter.Tendsto (fun i => x i +ᵥ K i) Filter.atTop (nhds K₀) ∧
+                    Filter.Tendsto (fun i => y i +ᵥ L i) Filter.atTop (nhds L₀)
+@Dar.Perturbed.Minimizer.area_identity : ∀ {n : ℕ} {K L K₀ L₀ C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {ε w : ℝ},
+  Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+    2 ≤ n →
+      1 / 2 < w →
+        w < 1 →
+          0 ≤ ε →
+            Dar.Competitor.Contacts K L C μ ν →
+              0 ∈ interior ↑K →
+                Dar.Perturbed.charged (Dar.Perturbed.prefactor w ε K L / MeasureTheory.volume.real ↑K) K =
+                  Dar.Perturbed.charged (Dar.Perturbed.ratio w ε K₀ L₀ K L) (Dar.Perturbed.Z ε (K + L)) +
+                        Dar.Perturbed.charged (Dar.Perturbed.ratio w ε K₀ L₀ K L * Dar.Perturbed.ballFactor ε (K + L))
+                          (ConvexBody.unitBall n) +
+                      ENNReal.ofReal ((2 * w - 1) * (Dar.Perturbed.v K * Dar.Perturbed.v L) ^ w) • μ +
+                    Dar.Perturbed.charged (ε * Dar.Perturbed.weight K₀ L₀ / Dar.Perturbed.v K₀ ^ (n - 1)) K₀
+@Dar.Perturbed.Minimizer.area_comparison : ∀ {j : ℕ} {ε w : ℝ} {K₀ L₀ K L C : ConvexBody (Dar.Competitor.E (j + 1))}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U (j + 1))},
+  Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+    1 ≤ j →
+      1 / 2 < w →
+        w < 1 →
+          0 ≤ ε →
+            Dar.Competitor.Contacts K L C μ ν →
+              ↑C = ↑K ∩ ↑L →
+                Dar.Perturbed.surface C ≤ Dar.Perturbed.charged (Dar.Perturbed.factor w ε K₀ L₀ K L) K ∧
+                  Dar.Perturbed.surface C ≤ Dar.Perturbed.charged (Dar.Perturbed.factor w ε K₀ L₀ K L) L
+@Dar.Perturbed.factor_bound : ∀ {n : ℕ} {w : ℝ} {P : Dar.Bodies n} {K₀ L₀ C₀ : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        Dar.Competitor.Position P K₀ L₀ C₀ →
+          (Dar.model.data w).Minimizer w n P →
+            (Dar.model.data w).D n < 1 →
+              ∃ b δ,
+                1 < b ∧
+                  0 < δ ∧
+                    ∀ ε ∈ Set.Ioo 0 δ,
+                      ∀ (K L : ConvexBody (Dar.Competitor.E n)),
+                        Dar.Perturbed.Minimizer w ε K₀ L₀ K L → Dar.Perturbed.factor w ε K₀ L₀ K L < b⁻¹
+@Dar.Rolling.compare_MA : ∀ {n : ℕ} {K Z : ConvexBody (Dar.Competitor.E n)} {c : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 ∈ interior ↑Z →
+        0 < c →
+          ENNReal.ofReal c • ConvexBody.areaMeasure (n - 1) Z ≤ ConvexBody.areaMeasure (n - 1) K →
+            ∃ d,
+              0 < d ∧
+                (ENNReal.ofReal d • TauCeti.mongeAmpereMeasure MeasureTheory.volume fun x => ↑(Dar.Rolling.F Z x)) ≤
+                  TauCeti.mongeAmpereMeasure MeasureTheory.volume fun x => ↑(Dar.Rolling.F K x)
+@Dar.Rolling.summand : ∀ {n : ℕ} {K L : ConvexBody (Dar.Competitor.E n)} {σ c : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 ∈ interior ↑L →
+        0 < σ →
+          0 < c →
+            ENNReal.ofReal c • ConvexBody.areaMeasure (n - 1) (K + L + σ • ConvexBody.unitBall n) ≤
+                ConvexBody.areaMeasure (n - 1) K →
+              ∃ s Y, 0 < s ∧ K = Y + s • ConvexBody.unitBall n
+@Dar.Perturbed.Minimizer.ball_summands : ∀ {j : ℕ} {ε w : ℝ} {K₀ L₀ K L : ConvexBody (Dar.Competitor.E (j + 1))},
+  Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+    1 ≤ j →
+      1 / 2 < w →
+        w < 1 →
+          0 < ε →
+            (∃ s Y, 0 < s ∧ K = Y + s • ConvexBody.unitBall (j + 1)) ∧
+              ∃ s Y, 0 < s ∧ L = Y + s • ConvexBody.unitBall (j + 1)
+@Dar.Boundary.area_map_origin : ∀ {n : ℕ} {K : ConvexBody (Dar.Competitor.E n)} [inst : NeZero n],
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      MeasureTheory.Measure.map (Dar.Boundary.normal K) (Dar.Boundary.surf K) = ConvexBody.areaMeasure (n - 1) K
+@Dar.Vanishing.RadialEnergy.period : ∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [BorelSpace V] {m : ℕ}
+  [inst_5 : Fact (Module.finrank ℝ V = m + 1)] {k : ℕ} {K : Set V}
+  {N : C(Dar.Vanishing.RadialSphere V, Dar.Vanishing.RadialSphere V)}
+  {A : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere V)} {hk : 1 ≤ k} {hkm : k ≤ m}
+  {μ : MeasureTheory.Measure ↥(Dar.Vanishing.gaussDomain N A)} [MeasureTheory.IsFiniteMeasureOnCompacts μ]
+  {E₀ : Dar.Vanishing.Energies (Dar.Vanishing.singularGroup k ↥A)} (R : Dar.Vanishing.RadialEnergy N A hk hkm μ E₀),
+  Dar.Vanishing.IsRadialGauss K N →
+    IsCompact K →
+      Convex ℝ K →
+        0 ∈ interior K →
+          ∀ (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)) (z : Dar.Vanishing.singularGroup k ↥A),
+            ∃ C < ⊤, ∀ x ∈ E₀.K φ, ENNReal.ofReal (φ z ^ 2) ≤ C * x
+@Dar.Forms.FluxForm.estimate : ∀ {n k : ℕ} [NeZero n] {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) M] [T2Space M] [inst_4 : CompactSpace M]
+  [inst_5 : MeasurableSpace M] [inst_6 : BorelSpace M]
+  [inst_7 : Bundle.RiemannianBundle fun x => TangentSpace (modelWithCornersEuclideanHalfSpace (n + 1)) x]
+  [inst_8 :
+    IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin (n + 1))) fun x =>
+      TangentSpace (modelWithCornersEuclideanHalfSpace (n + 1)) x]
+  {o : TauCeti.Manifold.Orientation (modelWithCornersEuclideanHalfSpace (n + 1)) M (Fin (n + 1))} {w : M → ℝ}
+  {α : TauCeti.RoughForm (modelWithCornersEuclideanHalfSpace (n + 1)) M ℝ (k + 1)} (F : Dar.Forms.FluxForm o w α),
+  (↑k + 1) * F.slopeIntegral ≤ F.errorIntegral - F.gradientIntegral
+@Dar.Forms.antitone_of_flux : ∀ {A : Type u_1} (J : ℝ → A → ℝ) {n : ℕ} [NeZero n] {M : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) M] [T2Space M] [inst_4 : CompactSpace M]
+  [inst_5 : MeasurableSpace M] [inst_6 : BorelSpace M]
+  (o : TauCeti.Manifold.Orientation (modelWithCornersEuclideanHalfSpace (n + 1)) M (Fin (n + 1))) (k : ℕ),
+  Dar.Forms.UniformComparison J →
+    (∀ t ∈ Set.Icc 0 1,
+        ∃ a, (∀ (d : A), J t a ≤ J t d) ∧ ∃ I, HasDerivAt (fun s => J s a) I t ∧ Nonempty (Dar.Forms.FluxLimit o k I)) →
+      AntitoneOn (Dar.Forms.leastEnergy J) (Set.Icc 0 1)
+@Dar.Perturbed.Minimizer.contacts_unique : ∀ {n : ℕ} {w ε : ℝ} {K₀ L₀ K L C C' : ConvexBody (Dar.Competitor.E n)}
+  {μ ν μ' ν' : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {x y : Dar.Competitor.E n},
+  Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+    2 ≤ n →
+      1 / 2 < w →
+        w < 1 →
+          0 ≤ ε →
+            Dar.Perturbed.Minimizer w ε K₀ L₀ (x +ᵥ K) (y +ᵥ L) →
+              ↑C = ↑K ∩ ↑L →
+                ↑C' = ↑(x +ᵥ K) ∩ ↑(y +ᵥ L) →
+                  Dar.Competitor.Contacts K L C μ ν →
+                    Dar.Competitor.Contacts (x +ᵥ K) (y +ᵥ L) C' μ' ν' → μ = μ' ∧ ν = ν'
+@Dar.Boundary.joint_fst : ∀ {n : ℕ} [inst : NeZero n] {K : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    (interior ↑K).Nonempty →
+      MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint K) = ConvexBody.areaMeasure (n - 1) K
+@Dar.Boundary.unit_transport : ∀ {n : ℕ} [inst : NeZero n] {K : ConvexBody (Dar.Competitor.E n)} {δ : ℝ},
+  2 ≤ n →
+    0 < δ →
+      (interior ↑K).Nonempty →
+        MeasureTheory.volume.real ↑K = 1 →
+          ∀ {Y : ℕ → ConvexBody (Dar.Competitor.E n)},
+            (∀ (i : ℕ), (interior ↑(Y i)).Nonempty) →
+              Filter.Tendsto Y Filter.atTop (nhds K) →
+                ∀ᶠ (i : ℕ) in Filter.atTop,
+                  ∀ (g : ↑(Dar.Competitor.U n) × Dar.Competitor.E n → ℝ),
+                    MeasureTheory.Integrable g (Dar.Boundary.joint K) →
+                      Dar.Boundary.Major K (Y i) δ g →
+                        ↑n * (Dar.Perturbed.v (Y i) - 1) ≤
+                          ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n), g z ∂Dar.Boundary.joint K
+@Dar.Boundary.hasDeriv_vary : ∀ {n : ℕ} {K : ConvexBody (Dar.Competitor.E n)}
+  {F : ↑(Dar.Competitor.U n) × Dar.Competitor.E n → ℝ} [inst : NeZero n],
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      Dar.Boundary.Test F →
+        HasDerivWithinAt (fun t => MeasureTheory.volume.real ↑(Dar.Boundary.vary K F t))
+          (-∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n), F z ∂Dar.Boundary.joint K) (Set.Ici 0) 0
+@Dar.Boundary.exists_shares : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [inst : NeZero n],
+  2 ≤ n →
+    Dar.Competitor.Contacts K L C μ ν →
+      ∃ ρ ξ,
+        Dar.Boundary.joint C = ρ + ξ ∧
+          MeasureTheory.Measure.map Prod.fst ρ = μ ∧ MeasureTheory.Measure.map Prod.fst ξ = ν
+def Dar.Boundary.BoundaryBound : {n : ℕ} →
+  [NeZero n] →
+    ℝ →
+      ℝ →
+        ConvexBody (Dar.Competitor.E n) →
+          ConvexBody (Dar.Competitor.E n) →
+            ConvexBody (Dar.Competitor.E n) →
+              ConvexBody (Dar.Competitor.E n) →
+                MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n) →
+                  MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n) →
+                    Dar.Competitor.E n × Dar.Competitor.E n → Prop :=
+fun {n} [NeZero n] w ε K₀ L₀ K L ρ ξ p =>
+  ∀ (F G H : ↑(Dar.Competitor.U n) × Dar.Competitor.E n → ℝ),
+    Dar.Boundary.Test F →
+      Dar.Boundary.Test G →
+        Dar.Boundary.Test H →
+          (∀ (u : ↑(Dar.Competitor.U n)) (x y : Dar.Competitor.E n), H (u, x + y) ≤ F (u, x) + G (u, y)) →
+            Dar.Perturbed.ratio w ε K₀ L₀ K L *
+                  ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n),
+                    H (z.1, z.2 - Dar.Perturbed.σ ε (K + L) • ↑z.1) ∂Dar.Boundary.joint (Dar.Perturbed.Z ε (K + L)) +
+                (2 * w - 1) * (Dar.Perturbed.v K * Dar.Perturbed.v L) ^ w * Dar.Boundary.cost ρ ξ F G p ≤
+              Dar.Perturbed.prefactor w ε K L / MeasureTheory.volume.real ↑K *
+                  ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n), F z ∂Dar.Boundary.joint K +
+                Dar.Perturbed.prefactor w ε K L / MeasureTheory.volume.real ↑L *
+                  ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n), G z ∂Dar.Boundary.joint L
+@Dar.Boundary.boundary_inequality : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)}
+  {μ ν : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [inst : NeZero n]
+  {ρ ξ : MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n)} {w ε : ℝ}
+  {K₀ L₀ : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        0 ≤ ε →
+          Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+            ↑C = ↑K ∩ ↑L →
+              Dar.Competitor.Contacts K L C μ ν →
+                Dar.Boundary.joint C = ρ + ξ →
+                  MeasureTheory.Measure.map Prod.fst ρ = μ →
+                    MeasureTheory.Measure.map Prod.fst ξ = ν →
+                      ∃ p ∈ Dar.Boundary.positions K L C,
+                        Dar.Perturbed.Minimizer w ε K₀ L₀ (-p.1 +ᵥ K) (-p.2 +ᵥ L) ∧
+                          ↑C = ↑(-p.1 +ᵥ K) ∩ ↑(-p.2 +ᵥ L) ∧
+                            Dar.Boundary.BoundaryBound w ε K₀ L₀ (-p.1 +ᵥ K) (-p.2 +ᵥ L) ρ ξ 0
+structure Dar.Boundary.RegularPair {n : ℕ} [NeZero n] (w ε : ℝ) (K₀ L₀ : ConvexBody (Dar.Competitor.E n)) : Type
+number of parameters: 6
+fields:
+  Dar.Boundary.RegularPair.K : ConvexBody (Dar.Competitor.E n)
+  Dar.Boundary.RegularPair.L : ConvexBody (Dar.Competitor.E n)
+  Dar.Boundary.RegularPair.C : ConvexBody (Dar.Competitor.E n)
+  Dar.Boundary.RegularPair.ρ : MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n)
+  Dar.Boundary.RegularPair.ξ : MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n)
+  Dar.Boundary.RegularPair.minimum : Dar.Perturbed.Minimizer w ε K₀ L₀ self.K self.L
+  Dar.Boundary.RegularPair.inter : ↑self.C = ↑self.K ∩ ↑self.L
+  Dar.Boundary.RegularPair.contacts : Dar.Competitor.Contacts self.K self.L self.C
+      (MeasureTheory.Measure.map Prod.fst self.ρ) (MeasureTheory.Measure.map Prod.fst self.ξ)
+  Dar.Boundary.RegularPair.split : Dar.Boundary.joint self.C = self.ρ + self.ξ
+  Dar.Boundary.RegularPair.test : Dar.Boundary.BoundaryBound w ε K₀ L₀ self.K self.L self.ρ self.ξ 0
+constructor:
+  Dar.Boundary.RegularPair.mk {n : ℕ} [NeZero n] {w ε : ℝ} {K₀ L₀ : ConvexBody (Dar.Competitor.E n)}
+    (K L C : ConvexBody (Dar.Competitor.E n)) (ρ ξ : MeasureTheory.Measure (↑(Dar.Competitor.U n) × Dar.Competitor.E n))
+    (minimum : Dar.Perturbed.Minimizer w ε K₀ L₀ K L) (inter : ↑C = ↑K ∩ ↑L)
+    (contacts :
+      Dar.Competitor.Contacts K L C (MeasureTheory.Measure.map Prod.fst ρ) (MeasureTheory.Measure.map Prod.fst ξ))
+    (split : Dar.Boundary.joint C = ρ + ξ) (test : Dar.Boundary.BoundaryBound w ε K₀ L₀ K L ρ ξ 0) :
+    Dar.Boundary.RegularPair w ε K₀ L₀
+@Dar.Boundary.regular_exists : ∀ {n : ℕ} [inst : NeZero n] {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} {w ε : ℝ},
+  2 ≤ n → 1 / 2 < w → w < 1 → Dar.Perturbed.Normalized K₀ L₀ → 0 < ε → Nonempty (Dar.Boundary.RegularPair w ε K₀ L₀)
+@Dar.Forms.antitone_of_smooth_system : ∀ {H : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : NormedAddCommGroup G] [inst_3 : InnerProductSpace ℝ G] (S : Submodule ℝ H)
+  (u : H) (L : ℝ → H ≃L[ℝ] H) {n : ℕ} [NeZero n] {M : Type u_3} [inst_5 : TopologicalSpace M]
+  [inst_6 : ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+  [inst_7 : IsManifold (modelWithCornersEuclideanHalfSpace (n + 1)) (↑⊤) M] [T2Space M] [inst_9 : CompactSpace M]
+  [inst_10 : MeasurableSpace M] [inst_11 : BorelSpace M]
+  (o : TauCeti.Manifold.Orientation (modelWithCornersEuclideanHalfSpace (n + 1)) M (Fin (n + 1))) (k : ℕ)
+  [CompleteSpace H] [CompleteSpace G],
+  (∀ t ∈ Set.Icc 0 1, ContDiffAt ℝ 1 (fun s => ↑(L s)) t) →
+    (∀ t ∈ Set.Icc 0 1, Nonempty (Dar.Forms.SmoothSystem S u L o k t G)) →
+      AntitoneOn (Dar.Forms.leastEnergy (Dar.Forms.metricEnergy S u L)) (Set.Icc 0 1)
+@Dar.Forms.Kernel.paired_commutator : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {g y f : E → ℝ} {K : NNReal} [inst_6 : HasContDiffBump E] (φ : ContDiffBump 0) {r : ℝ} (hr : 0 < r) (v : E),
+  LipschitzWith K f →
+    MeasureTheory.MemLp g 2 μ →
+      MeasureTheory.MemLp y 2 μ →
+        MeasureTheory.Integrable g μ →
+          MeasureTheory.Integrable y μ →
+            MeasureTheory.Integrable (fun x => f x * g x) μ →
+              MeasureTheory.Integrable (fun x => f x * y x) μ →
+                |∫ (x : E), Dar.Forms.Kernel.diffSmooth μ φ hr v g x * (f x * y x) ∂μ +
+                      ∫ (x : E), Dar.Forms.Kernel.diffSmooth μ φ hr v y x * (f x * g x) ∂μ| ≤
+                  ↑K * (Dar.Forms.Kernel.moment μ (φ.normed μ) v).toReal * (MeasureTheory.eLpNorm g 2 μ).toReal *
+                    (MeasureTheory.eLpNorm y 2 μ).toReal
+@Dar.Configuration.aligned_subseq : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r),
+  A.Affine →
+    ∀ {e : ℕ → ℝ} (P : (i : ℕ) → Dar.Boundary.RegularPair w (e i) A.K A.L),
+      (∀ (i : ℕ), 0 < e i) →
+        Filter.Tendsto e Filter.atTop (nhds 0) →
+          ∃ φ x z,
+            StrictMono φ ∧
+              z ∈ Dar.Cut.maxSet A.K A.L ∧
+                Filter.Tendsto (fun i => x i +ᵥ (P (φ i)).K) Filter.atTop (nhds A.K) ∧
+                  Filter.Tendsto (fun i => x i +ᵥ (P (φ i)).L) Filter.atTop (nhds (z +ᵥ A.L)) ∧
+                    Filter.Tendsto (fun i => x i +ᵥ (P (φ i)).C) Filter.atTop (nhds A.C)
+@Dar.Configuration.estimates_of_comparison : ∀ {j r : ℕ} {w : ℝ} (A : Dar.Configuration w j r),
+  A.Affine → A.UniformComparison → A.Estimates
+def Dar.Configuration.UniformComparison : {j r : ℕ} → {w : ℝ} → Dar.Configuration w j r → Prop :=
+fun {j r} {w} A =>
+  ∃ b δ, 1 < b ∧ 0 < δ ∧ ∀ ε ∈ Set.Ioo 0 δ, ∀ (P : Dar.Boundary.RegularPair w ε A.K A.L), P.Comparison b
+def Dar.Boundary.RegularPair.Comparison : {n : ℕ} →
+  [inst : NeZero n] →
+    {w ε : ℝ} → {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} → Dar.Boundary.RegularPair w ε K₀ L₀ → ℝ → Prop :=
+fun {n} [NeZero n] {w ε} {K₀ L₀} P b =>
+  ∀ o ∈ interior ↑P.C,
+    ∀ (k : ℕ),
+      1 ≤ k →
+        k ≤ n - 3 →
+          ∀ (γ : ℝ),
+            0 < γ →
+              γ < Dar.Vanishing.cutoff (n - 1) b →
+                ∃ F,
+                  F.Estimates (1 + γ) b (n - 1 - k) ∧
+                    (Dar.Vanishing.singular ↑(Dar.Competitor.U n)).TestsNear k (P.level o γ) F
+@Dar.Boundary.RegularPair.decomposition : ∀ {n : ℕ} [inst : NeZero n] {K₀ L₀ : ConvexBody (Dar.Competitor.E n)}
+  {w ε : ℝ} (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+  2 ≤ n → 1 / 2 < w → 0 ≤ ε → Nonempty (Dar.Coupling.Decomposition P.label P.ΛK P.ΛL P.ΛD P.τK P.τL)
+@Dar.PowerGap.estimate : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {A B : V →ₗ[ℝ] V} {p r q : ℝ} (hA : A.IsPositive) (hB : B.IsPositive),
+  0 < r →
+    r < p →
+      p + r = 1 →
+        0 < q →
+          (∀ (x : V), inner ℝ (B x) x ≤ inner ℝ (A x) x) →
+            (∀ (x : V), Dar.PowerGap.power hA p x ≤ q * Dar.PowerGap.power hB r x) →
+              ∀ (x : V), inner ℝ (A x) x - inner ℝ (B x) x ≤ (p - r) * (q * r ^ r / p ^ p) ^ (1 / (p - r)) * ‖x‖ ^ 2
+@Dar.Boundary.gauss_ae_surf : ∀ {n : ℕ} {Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ} [NeZero n],
+  2 ≤ n →
+    0 < s →
+      (interior (↑Y + s • ↑(ConvexBody.unitBall n))).Nonempty →
+        ∀ᵐ (x : Dar.Competitor.E n) ∂Dar.Boundary.surf (Y + s • ConvexBody.unitBall n),
+          DifferentiableAt ℝ (Dar.Boundary.gauss Y) x
+@Dar.Boundary.cone_integral : ∀ {n : ℕ} {K : ConvexBody (Dar.Competitor.E n)} [inst : NeZero n],
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      ∀ (f : Dar.Competitor.E n → ℝ),
+        Measurable f →
+          (∃ C, ∀ x ∈ frontier ↑K, ‖f x‖ ≤ C) →
+            ∫ (a : Dar.Competitor.E n) in ↑K, f (Dar.Boundary.radial K a) =
+              (↑n)⁻¹ * ∫ (x : Dar.Competitor.E n), inner ℝ (↑(Dar.Boundary.normal K x)) x * f x ∂Dar.Boundary.surf K
+@Dar.Boundary.RegularPair.contact_full : ∀ {n : ℕ} [inst : NeZero n] {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} {w ε : ℝ}
+  (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        0 < ε →
+          P.ξ.restrict (Prod.fst ⁻¹' Dar.Boundary.sectorL P.K P.L P.C) =
+            (Dar.Boundary.joint P.L).restrict (Prod.snd ⁻¹' interior ↑P.K)
+@Dar.Boundary.RegularPair.curvature_right : ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ} (P : Dar.Boundary.RegularPair w ε K₀ L₀)
+  (D : Dar.Coupling.Decomposition P.label P.ΛK P.ΛL P.ΛD P.τK P.τL),
+  2 ≤ n →
+    0 < s →
+      P.L = Y + s • ConvexBody.unitBall n →
+        ∀ (k : ℕ),
+          ∀ᵐ (i : P.Index) ∂P.ΛL,
+            ∀ (v : Dar.Boundary.Blade n k),
+              inner ℝ ((Dar.Boundary.curvature Y k (P.label i).2) v) v ≤
+                ∫ (j : P.Index), inner ℝ ((Dar.Boundary.curvature Y k (P.label j).2) v) v ∂D.right i
+@Dar.Boundary.RegularPair.curvature_sum_bound : ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ K L : ConvexBody (Dar.Competitor.E n)} {s t : ℝ} (P : Dar.Boundary.RegularPair w ε K₀ L₀)
+  (D : Dar.Coupling.Decomposition P.label P.ΛK P.ΛL P.ΛD P.τK P.τL),
+  2 ≤ n →
+    w ∈ Set.Ioo 0 1 →
+      0 < ε →
+        0 < s →
+          P.K = K + s • ConvexBody.unitBall n →
+            0 < t →
+              P.L = L + t • ConvexBody.unitBall n →
+                ∀ (k : ℕ),
+                  ∀ᵐ (i : P.Index) ∂P.ΛD,
+                    ∀ (v : Dar.Boundary.Blade n k),
+                      have a := fun z =>
+                        ∫ (j : P.Index), inner ℝ ((Dar.Boundary.curvature K k (P.label j).2) z) z ∂D.sumLeft i;
+                      have b := fun z =>
+                        ∫ (j : P.Index), inner ℝ ((Dar.Boundary.curvature L k (P.label j).2) z) z ∂D.sumRight i;
+                      have q :=
+                        inner ℝ
+                          ((Dar.Boundary.curvature (P.K + P.L) k
+                              ((P.label i).2 + Dar.Perturbed.σ ε (P.K + P.L) • ↑(P.label i).1))
+                            v)
+                          v;
+                      q ≤ a v ∧ q ≤ b v ∧ q ≤ Dar.Perturbed.c w ^ k * Dar.GeometricMean.mean (1 - w) a b v
+@Dar.Wedge.binary : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {A B : V →ₗ[ℝ] V} {s t : ℝ},
+  0 < s →
+    0 < t →
+      A.IsPositive →
+        B.IsPositive →
+          ∃ M,
+            M.IsPositive ∧
+              Dar.Wedge.Attained s t A B M ∧
+                ∀ p ∈ Set.Ioo 0 1,
+                  ∀ (k : ℕ) (x : ↥(⋀[ℝ]^k V)),
+                    Dar.Wedge.value k M x ≤
+                      (((1 - p) / s) ^ (1 - p) * (p / t) ^ p) ^ k *
+                        Dar.GeometricMean.mean p (Dar.Wedge.value k A) (Dar.Wedge.value k B) x
+@Dar.GeometricMean.eventual_comparison : ∀ {n : ℕ} {w b : ℝ} {K₀ L₀ : ConvexBody (Dar.Competitor.E n)}
+  {P : Dar.Bodies n} {C₀ : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        Dar.Competitor.Position P K₀ L₀ C₀ →
+          (Dar.model.data w).Minimizer w n P →
+            1 < b →
+              (Dar.model.data w).D n ^ (1 / (2 * w - 1)) < b⁻¹ →
+                ∃ t,
+                  0 < t ∧
+                    ∀ ε ∈ Set.Ioo 0 t,
+                      ∀ (K L : ConvexBody (Dar.Competitor.E n)),
+                        Dar.Perturbed.Minimizer w ε K₀ L₀ K L →
+                          ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+                            [FiniteDimensional ℝ V] {X Y U : V →ₗ[ℝ] V} {H : V → ℝ} {k r : ℕ},
+                            k + r + 1 = n →
+                              X.IsPositive →
+                                Y.IsPositive →
+                                  U.IsPositive →
+                                    Dar.GeometricMean.Original w ε K₀ L₀ K L k r X Y U H →
+                                      ∀ (x : V), b * inner ℝ (U x) x ≤ inner ℝ (X x) x
+@Dar.Forms.Projective.chartFlux_extDeriv : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] {n k : ℕ} (b : OrthonormalBasis (Fin (n + 1)) ℝ V)
+  {x : V} {F H : V → ℝ} {α : V → Dar.Forms.Form V (k + 1)} [NeZero n],
+  ContDiffAt ℝ 2 F x →
+    F x ≠ 0 →
+      ContDiffAt ℝ 3 H x →
+        (∀ (v w : V), Dar.Forms.Projective.metric F H x v w = inner ℝ v w) →
+          ContDiffAt ℝ 2 α x →
+            Dar.Forms.Projective.density (n + 1) F x * (extDeriv (Dar.Forms.Projective.chartFlux b F H α) x) ⇑b =
+              ∑ i, Dar.Forms.square (Dar.Forms.covariant (Dar.Forms.Projective.gamma F) α (b i) x) -
+                  (Dar.Forms.square (extDeriv α x) +
+                    Dar.Forms.square
+                      (Dar.Forms.cotrace b fun i => Dar.Forms.covariant (Dar.Forms.Projective.gamma F) α (b i) x)) +
+                (↑k + 1) * Dar.Forms.variation b (fun j => Dar.Forms.Projective.dualHessian F F x (b j)) (α x)
+@Dar.Forms.Projective.level_boundary : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {x : V} {f : V → ℝ} {k m : ℕ} {F H : V → ℝ} {α : V → Dar.Forms.Form V (k + 1)}
+  {N : V → V} (b : OrthonormalBasis (Fin m) ℝ V) (hF : ContDiffAt ℝ 2 F x) (hx : 0 < F x) (hH : ContDiffAt ℝ 3 H x)
+  (hg : ∀ (v w : V), Dar.Forms.Projective.metric F H x v w = inner ℝ v w) (hα : ContDiffAt ℝ 2 α x) (n : Fin m),
+  DifferentiableAt ℝ N x →
+    ∀ {s : ℝ},
+      0 ≤ s →
+        b n = s • F x • N x →
+          ContDiffAt ℝ 1 f x →
+            (fderiv ℝ f x) (b n) ≠ 0 →
+              (∀ (i : Fin m), i ≠ n → (fderiv ℝ f x) (b i) = 0) →
+                (∀ᶠ (y : V) in nhds x, f y = f x → (ContinuousAlternatingMap.curryLeft (α y)) (N y) = 0) →
+                  F x * ‖fderiv ℝ N x‖ ≤ -(fderiv ℝ F x) (N x) →
+                    ∀ {q : ℝ},
+                      0 ≤ q →
+                        (Dar.Forms.Projective.frame b hF ⋯ hH hg hα).BoundaryValue
+                          (q *
+                            Dar.Forms.flux b (α x)
+                              (fun i => Dar.Forms.covariant (Dar.Forms.Projective.gamma F) α (b i) x) n)
+def Dar.Boundary.SumLower : (n : ℕ) → [NeZero n] → ℝ → Prop :=
+fun n [NeZero n] w =>
+  ∀ {K L A B : ConvexBody (Dar.Competitor.E n)} {s t d : ℝ},
+    (interior ↑K).Nonempty →
+      (interior ↑L).Nonempty →
+        0 < s →
+          K = A + s • ConvexBody.unitBall n →
+            0 < t →
+              L = B + t • ConvexBody.unitBall n →
+                0 < d →
+                  Dar.Boundary.Controls K L A B d →
+                    ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                      (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint K)).AbsolutelyContinuous η →
+                        (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint L)).AbsolutelyContinuous η →
+                          (MeasureTheory.Measure.map Prod.fst
+                                  (Dar.Boundary.joint (K + L + d • ConvexBody.unitBall n))).AbsolutelyContinuous
+                              η →
+                            ∀ {k r : ℕ},
+                              k + r + 1 = n →
+                                0 < r →
+                                  ∀ {X Y H : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                                    Dar.Boundary.CurvatureDensity η K A k X →
+                                      Dar.Boundary.CurvatureDensity η L B k Y →
+                                        Dar.Boundary.CurvatureDensity η (K + L + d • ConvexBody.unitBall n) (K + L) k
+                                            H →
+                                          ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                                            ∀ (x : Dar.Boundary.Blade n k),
+                                              inner ℝ ((Y u) x) x ≤ inner ℝ ((H u) x) x ∧
+                                                Dar.GeometricMean.mean w (fun y => inner ℝ ((X u) y) y)
+                                                    (fun y => inner ℝ ((Y u) y) y) x ≤
+                                                  Dar.Perturbed.c w ^ r * inner ℝ ((H u) x) x
+def Dar.Boundary.Controls : {n : ℕ} →
+  [NeZero n] →
+    ConvexBody (Dar.Competitor.E n) →
+      ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → ℝ → Prop :=
+fun {n} [NeZero n] K L A B d =>
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η]
+          {X Y H : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n (n - 2)},
+          Dar.Boundary.CurvatureDensity η K A (n - 2) X →
+            Dar.Boundary.CurvatureDensity η L B (n - 2) Y →
+              Dar.Boundary.CurvatureDensity η (K + L + d • ConvexBody.unitBall n) (K + L) (n - 2) H →
+                ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                  ∀ (x : Dar.Boundary.Blade n (n - 2)),
+                    (MeasureTheory.volume.real ↑(K + L + d • ConvexBody.unitBall n))⁻¹ * inner ℝ ((H u) x) x ≤
+                        a * inner ℝ ((X u) x) x ∧
+                      (MeasureTheory.volume.real ↑(K + L + d • ConvexBody.unitBall n))⁻¹ * inner ℝ ((H u) x) x ≤
+                        b * inner ℝ ((Y u) x) x
+def Dar.Boundary.RegularPair.AnalyticData : {n : ℕ} →
+  [inst : NeZero n] →
+    {w ε : ℝ} →
+      {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} →
+        Dar.Boundary.RegularPair w ε K₀ L₀ → ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → Prop :=
+fun {n} [NeZero n] {w ε} {K₀ L₀} P A B =>
+  ∀ (N : C(↑(Dar.Competitor.U n), ↑(Dar.Competitor.U n))),
+    Dar.Vanishing.IsRadialGauss (↑P.K) N →
+      ∀ o ∈ interior ↑P.C,
+        ∀ (k : ℕ) (hk : 1 ≤ k) (hkm : k ≤ n - 1),
+          k ≤ n - 3 →
+            (∃ C, P.ControlsLeft C A B k) →
+              ∀ (γ : ℝ),
+                0 < γ →
+                  ∃ F,
+                    (Dar.Vanishing.singular ↑(Dar.Competitor.U n)).TestsNear k (P.level o γ) F ∧
+                      (∃ μ,
+                          MeasureTheory.IsFiniteMeasureOnCompacts μ ∧
+                            Nonempty (Dar.Vanishing.RadialEnergy N (P.normalDomain o γ) hk hkm μ F)) ∧
+                        (∀ (φ : Module.Dual ℝ ((Dar.Vanishing.singular ↑(Dar.Competitor.U n)).group k (P.level o γ))),
+                            sInf (F.K φ) ≤ ENNReal.ofReal ((1 + γ) ^ (n - 1 - k)) * sInf (F.L φ)) ∧
+                          P.Approximation A B o γ k F
+def Dar.Boundary.RegularPair.Approximation : {n : ℕ} →
+  [inst : NeZero n] →
+    {w ε : ℝ} →
+      {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} →
+        (P : Dar.Boundary.RegularPair w ε K₀ L₀) →
+          ConvexBody (Dar.Competitor.E n) →
+            ConvexBody (Dar.Competitor.E n) →
+              (o : Dar.Competitor.E n) →
+                (γ : ℝ) →
+                  (k : ℕ) →
+                    Dar.Vanishing.Energies ((Dar.Vanishing.singular ↑(Dar.Competitor.U n)).group k (P.level o γ)) →
+                      Prop :=
+fun {n} [NeZero n] {w ε} {K₀ L₀} P A B o γ k F =>
+  ∀ (φ : Module.Dual ℝ ((Dar.Vanishing.singular ↑(Dar.Competitor.U n)).group k (P.level o γ))),
+    ∀ x ∈ F.K φ,
+      x < ⊤ →
+        ∃ y ∈ F.L φ,
+          ∃ u v,
+            Filter.Tendsto u Filter.atTop (nhds x) ∧
+              Filter.Tendsto v Filter.atTop (nhds y) ∧
+                ∀ (i : ℕ),
+                  ∃ S,
+                    IsCompact S ∧
+                      S ⊆ P.level o γ ∧
+                        ∃ ω,
+                          (∀ᶠ (l : ℕ) in Filter.atTop, ContinuousOn (ω l) S) ∧
+                            Filter.Tendsto (fun l => P.localEnergy o γ A (Dar.Boundary.joint P.K) S (ω l)) Filter.atTop
+                                (nhds (u i)) ∧
+                              Filter.Tendsto (fun l => P.localEnergy o γ B P.interiorArea S (ω l)) Filter.atTop
+                                (nhds (v i))
+@Dar.Boundary.RegularPair.AnalyticData.comparison : ∀ {n : ℕ} [inst : NeZero n] {w ε b : ℝ}
+  {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ} {P : Dar.Boundary.RegularPair w ε K₀ L₀},
+  P.AnalyticData A B →
+    4 ≤ n →
+      1 / 2 < w →
+        w < 1 →
+          0 < ε →
+            Dar.Boundary.SumLower n w →
+              0 < s →
+                P.K = A + s • ConvexBody.unitBall n →
+                  0 < t →
+                    P.L = B + t • ConvexBody.unitBall n → 1 < b → (∀ k < n - 1, P.Dominates b A B k) → P.Comparison b
+@Dar.Boundary.contact_comparison : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ} {K₀ L₀ C₀ : ConvexBody (Dar.Competitor.E n)}
+  {Q : Dar.Bodies n},
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        Dar.Competitor.Position Q K₀ L₀ C₀ →
+          (Dar.model.data w).Minimizer w n Q →
+            (Dar.model.data w).D n < 1 →
+              Dar.Boundary.SumLower n w →
+                ∃ b δ,
+                  1 < b ∧
+                    0 < δ ∧
+                      ∀ ε ∈ Set.Ioo 0 δ,
+                        ∀ (P : Dar.Boundary.RegularPair w ε K₀ L₀) {A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ},
+                          0 < s →
+                            P.K = A + s • ConvexBody.unitBall n →
+                              0 < t → P.L = B + t • ConvexBody.unitBall n → ∀ k < n - 1, P.Dominates b A B k
+@Dar.Boundary.RegularPair.curvature_control : ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ} (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+  2 ≤ n →
+    1 / 2 < w →
+      w < 1 →
+        0 < ε →
+          Dar.Boundary.SumLower n w →
+            0 < s →
+              P.K = A + s • ConvexBody.unitBall n →
+                0 < t → P.L = B + t • ConvexBody.unitBall n → ∃ C, 0 < C ∧ ∀ k < n - 1, P.ControlsLeft C A B k
+@Dar.Boundary.RegularPair.Dominates.compact_energy : ∀ {n k : ℕ} [inst : NeZero n] {w ε b : ℝ}
+  {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t γ : ℝ} {o : Dar.Competitor.E n} {S : Set ↑(Dar.Competitor.U n)}
+  {ω : ↑(Dar.Competitor.U n) → Dar.Boundary.Blade n k} {P : Dar.Boundary.RegularPair w ε K₀ L₀},
+  P.Dominates b A B k →
+    2 ≤ n →
+      0 < s →
+        P.K = A + s • ConvexBody.unitBall n →
+          0 < t →
+            P.L = B + t • ConvexBody.unitBall n →
+              IsCompact S →
+                S ⊆ P.level o γ →
+                  ContinuousOn ω S →
+                    b *
+                        ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' S,
+                          P.levelGap o γ z.1 ^ (k + 1) *
+                            inner ℝ ((Dar.Boundary.curvature B k z.2) (ω z.1)) (ω z.1) ∂P.interiorArea ≤
+                      ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' S,
+                        P.levelGap o γ z.1 ^ (k + 1) *
+                          inner ℝ ((Dar.Boundary.curvature A k z.2) (ω z.1)) (ω z.1) ∂Dar.Boundary.joint P.K
+@Dar.Boundary.radial_normal : ∀ {n : ℕ} [NeZero n] {K : ConvexBody (Dar.Competitor.E n)},
+  0 ∈ interior ↑K → (∃ s Y, 0 < s ∧ K = Y + s • ConvexBody.unitBall n) → ∃ N, Dar.Vanishing.IsRadialGauss (↑K) N
+@Dar.Boundary.tendsto_curvature_patch : ∀ {n k : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ}
+  [inst : NeZero n],
+  2 ≤ n →
+    ↑C = ↑K ∩ ↑L →
+      0 ∈ interior ↑C →
+        0 < s →
+          L = Y + s • ConvexBody.unitBall n →
+            ∀ (f : ↑(Dar.Competitor.U n) → ℝ),
+              Measurable f →
+                (∃ b, ∀ (u : ↑(Dar.Competitor.U n)), ‖f u‖ ≤ b) →
+                  ∀ (v : Dar.Boundary.Blade n k),
+                    Filter.Tendsto
+                      (fun t =>
+                        ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' Dar.Boundary.sectorL K L C,
+                          f z.1 *
+                            inner ℝ ((Dar.Boundary.curvature C k z.2) v)
+                              v ∂Dar.Boundary.joint (C + t • ConvexBody.unitBall n))
+                      (nhdsWithin 0 (Set.Ioi 0))
+                      (nhds
+                        (∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.snd ⁻¹' interior ↑K,
+                          f z.1 * inner ℝ ((Dar.Boundary.curvature Y k z.2) v) v ∂Dar.Boundary.joint L))
+@Dar.Boundary.Ellipsoid.polynomial : ∀ {n : ℕ} {T : Dar.Competitor.E n →L[ℝ] Dar.Competitor.E n} [inst : NeZero n]
+  {K Y : ConvexBody (Dar.Competitor.E n)} {s t : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Function.Injective ⇑T →
+            0 ≤ t →
+              ∀ {f : ↑(Dar.Competitor.U n) → ℝ},
+                Continuous f →
+                  ∫ (u : ↑(Metric.sphere 0 1)),
+                      f u ∂ConvexBody.areaMeasure (n - 1) (K + t • Dar.Boundary.Ellipsoid.body T) =
+                    ∑ k ∈ Finset.range (n + 1), t ^ k * Dar.Boundary.Ellipsoid.coefficient T K Y f k
+@Dar.Remaining.comparison : ∀ {j : ℕ} {w : ℝ},
+  Dar.Remaining → ∀ {r : ℕ} (A : Dar.Configuration w j r), A.Affine → 4 ≤ j + 1 → A.UniformComparison
+def Dar.Boundary.CommonMean : (n : ℕ) → [NeZero n] → ℝ → Prop :=
+fun n [NeZero n] w =>
+  ∀ {K L A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ},
+    (interior ↑K).Nonempty →
+      (interior ↑L).Nonempty →
+        0 < s →
+          K = A + s • ConvexBody.unitBall n →
+            0 < t →
+              L = B + t • ConvexBody.unitBall n →
+                Dar.Boundary.HasPart L K →
+                  Dar.Boundary.HasPart K L →
+                    ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                      (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint K)).AbsolutelyContinuous η →
+                        (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint L)).AbsolutelyContinuous η →
+                          (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint (K + L))).AbsolutelyContinuous η →
+                            ∀ {k r : ℕ},
+                              k + r + 1 = n →
+                                0 < r →
+                                  ∀ {X Y D : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                                    Dar.Boundary.CurvatureDensity η K A k X →
+                                      Dar.Boundary.CurvatureDensity η L B k Y →
+                                        Dar.Boundary.CurvatureDensity η (K + L) (A + L) k D →
+                                          ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                                            ∀ (x : Dar.Boundary.Blade n k),
+                                              Dar.GeometricMean.mean w (fun y => inner ℝ ((X u) y) y)
+                                                  (fun y => inner ℝ ((Y u) y) y) x ≤
+                                                Dar.Perturbed.c w ^ r * inner ℝ ((D u) x) x
+def Dar.Boundary.HasPart : {n : ℕ} → ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → Prop :=
+fun {n} Z K => ∃ a, 0 < a ∧ ∃ Y, K = Y + a • Z
+@Dar.Boundary.CommonMean.lower : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ},
+  Dar.Boundary.CommonMean n w → 2 ≤ n → 1 / 2 < w → w < 1 → Dar.Boundary.SumLower n w
+@Dar.Boundary.summand_order : ∀ {n k : ℕ} [inst : NeZero n] {K L B : ConvexBody (Dar.Competitor.E n)} {t d : ℝ},
+  2 ≤ n →
+    k ≤ n →
+      (interior ↑K).Nonempty →
+        (interior ↑L).Nonempty →
+          0 < t →
+            L = B + t • ConvexBody.unitBall n →
+              0 < d →
+                ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                  (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint L)).AbsolutelyContinuous η →
+                    (MeasureTheory.Measure.map Prod.fst
+                            (Dar.Boundary.joint (K + L + d • ConvexBody.unitBall n))).AbsolutelyContinuous
+                        η →
+                      ∀ {Y H : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                        Dar.Boundary.CurvatureDensity η L B k Y →
+                          Dar.Boundary.CurvatureDensity η (K + L + d • ConvexBody.unitBall n) (K + L) k H →
+                            ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                              ∀ (x : Dar.Boundary.Blade n k), inner ℝ ((Y u) x) x ≤ inner ℝ ((H u) x) x
+@Dar.Boundary.parallel_order : ∀ {n k : ℕ} [inst : NeZero n] {K A : ConvexBody (Dar.Competitor.E n)} {s d : ℝ},
+  2 ≤ n →
+    k ≤ n →
+      (interior ↑K).Nonempty →
+        0 < s →
+          K = A + s • ConvexBody.unitBall n →
+            0 < d →
+              ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                (MeasureTheory.Measure.map Prod.fst
+                        (Dar.Boundary.joint (K + d • ConvexBody.unitBall n))).AbsolutelyContinuous
+                    η →
+                  ∀ {X H : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                    Dar.Boundary.CurvatureDensity η K A k X →
+                      Dar.Boundary.CurvatureDensity η (K + d • ConvexBody.unitBall n) K k H →
+                        ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                          ∀ (x : Dar.Boundary.Blade n k), inner ℝ ((X u) x) x ≤ inner ℝ ((H u) x) x
+@Dar.Boundary.Controls.parts : ∀ {n : ℕ} [inst : NeZero n] {K L A B : ConvexBody (Dar.Competitor.E n)} {s t d : ℝ},
+  Dar.Boundary.Controls K L A B d →
+    2 ≤ n →
+      (interior ↑K).Nonempty →
+        (interior ↑L).Nonempty →
+          0 < s →
+            K = A + s • ConvexBody.unitBall n →
+              0 < t →
+                L = B + t • ConvexBody.unitBall n →
+                  0 < d →
+                    Dar.Boundary.HasPart (K + L + d • ConvexBody.unitBall n) K ∧
+                      Dar.Boundary.HasPart (K + L + d • ConvexBody.unitBall n) L
+@Dar.Boundary.Controls.mutual : ∀ {n : ℕ} [inst : NeZero n] {K L A B : ConvexBody (Dar.Competitor.E n)} {s t d : ℝ},
+  Dar.Boundary.Controls K L A B d →
+    2 ≤ n →
+      (interior ↑K).Nonempty →
+        (interior ↑L).Nonempty →
+          0 < s →
+            K = A + s • ConvexBody.unitBall n →
+              0 < t → L = B + t • ConvexBody.unitBall n → 0 < d → Dar.Boundary.HasPart L K ∧ Dar.Boundary.HasPart K L
+@Dar.Boundary.Ellipsoid.tendsto_coefficient : ∀ {n : ℕ} {T : Dar.Competitor.E n →L[ℝ] Dar.Competitor.E n}
+  [inst : NeZero n] {K Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Function.Injective ⇑T →
+            ∀ {f : ↑(Dar.Competitor.U n) → ℝ},
+              Continuous f →
+                ∀ k ≤ n,
+                  ∀ {ι : Type u_1} {l : Filter ι} {M : ι → ConvexBody (Dar.Competitor.E n)},
+                    Filter.Tendsto M l (nhds Y) →
+                      Filter.Tendsto
+                        (fun i => Dar.Boundary.Ellipsoid.coefficient T (M i + s • ConvexBody.unitBall n) (M i) f k) l
+                        (nhds (Dar.Boundary.Ellipsoid.coefficient T K Y f k))
+@Dar.Boundary.Ellipsoid.TestOrder.perimeter : ∀ {k : ℕ} (V : Submodule ℝ (Dar.Competitor.E (k + 2)))
+  (e : ↥Vᗮ ≃ₗᵢ[ℝ] Dar.Competitor.E 2) {K Z : ConvexBody (Dar.Competitor.E (k + 2))} {a : ℝ},
+  Dar.Boundary.Ellipsoid.TestOrder a Z K →
+    0 ≤ a →
+      Module.finrank ℝ ↥V = k →
+        ENNReal.ofReal a • ConvexBody.areaMeasure 1 (ConvexBody.map (Dar.Boundary.Ellipsoid.planeMap V e) Z) ≤
+          ConvexBody.areaMeasure 1 (ConvexBody.map (Dar.Boundary.Ellipsoid.planeMap V e) K)
+@Dar.Boundary.Ellipsoid.TestOrder.summand : ∀ {k : ℕ} {a : ℝ} {K Z : ConvexBody (Dar.Competitor.E (k + 2))},
+  Dar.Boundary.Ellipsoid.TestOrder a Z K → 0 < a → 0 ∈ interior ↑K → ∃ Y, K = Y + (a / 2) • Z
+@Dar.Forms.sphere_superlevel_stokes : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [inst_4 : BorelSpace V] {n : ℕ}
+  [inst_5 : Fact (Module.finrank ℝ V = n + 1 + 1)] (o : Orientation ℝ V (Fin (n + 1 + 1)))
+  {f : ↑(Metric.sphere 0 1) → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (modelWithCornersSelf ℝ ℝ) 2 f →
+    ∀ {φ : TauCeti.RoughForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) ↑(Metric.sphere 0 1) ℝ n},
+      TauCeti.IsSmoothForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) 1 φ →
+        ∀ {t : ℝ},
+          (∀ (x : ↑(Metric.sphere 0 1)), f x = t → mfderiv% f x ≠ 0) →
+            (∀ (x : ↑(Metric.sphere 0 1)), f x = t → 0 ≤ Dar.Forms.inwardCoefficient o.sphereOrientation f φ x) →
+              ∫ (x : ↑(Metric.sphere 0 1)) in {x | t < f x},
+                  Dar.Forms.exteriorCoefficient o.sphereOrientation φ
+                    x ∂TauCeti.riemannianVolume (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1))))
+                    ↑(Metric.sphere 0 1) ≤
+                0
+@Dar.Forms.Projective.sphere_estimate : ∀ {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : InnerProductSpace ℝ W]
+  [inst_2 : FiniteDimensional ℝ W] [inst_3 : MeasurableSpace W] [inst_4 : BorelSpace W] {n k : ℕ} [NeZero n]
+  [inst_6 : Fact (Module.finrank ℝ W = n + 1 + 1)] (o : Orientation ℝ W (Fin (n + 1 + 1)))
+  {f D R : ↑(Metric.sphere 0 1) → ℝ} {t : ℝ}
+  {α : TauCeti.RoughForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) ↑(Metric.sphere 0 1) ℝ (k + 1)}
+  {φ : TauCeti.RoughForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) ↑(Metric.sphere 0 1) ℝ n},
+  ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (modelWithCornersSelf ℝ ℝ) 2 f →
+    TauCeti.IsSmoothForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) 2 α →
+      TauCeti.IsSmoothForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) 1 φ →
+        MeasureTheory.IntegrableOn D {u | t < f u} (Dar.Forms.Projective.roundMeasure W n) →
+          MeasureTheory.IntegrableOn R {u | t < f u} (Dar.Forms.Projective.roundMeasure W n) →
+            (∀ (u : ↑(Metric.sphere 0 1)),
+                t < f u →
+                  ∃ P x A,
+                    P.ψ x = u ∧
+                      Dar.Forms.Projective.Patch.Valid P o.sphereOrientation α φ x ∧
+                        (∀ (v w : EuclideanSpace ℝ (Fin (n + 1))),
+                            Dar.Forms.Projective.metric P.F P.B x (A v) (A w) = inner ℝ v w) ∧
+                          D u = Dar.Forms.Projective.Patch.slope P o.sphereOrientation α x ∧
+                            R u = Dar.Forms.Projective.Patch.error P o.sphereOrientation α x A) →
+              (∀ (u : ↑(Metric.sphere 0 1)),
+                  f u = t →
+                    ∃ P x,
+                      P.ψ x = u ∧
+                        Dar.Forms.Projective.Patch.Valid P o.sphereOrientation α φ x ∧
+                          Dar.Forms.Projective.Patch.Boundary P f α x) →
+                (↑k + 1) * ∫ (u : ↑(Metric.sphere 0 1)) in {u | t < f u}, D u ∂Dar.Forms.Projective.roundMeasure W n ≤
+                  ∫ (u : ↑(Metric.sphere 0 1)) in {u | t < f u}, R u ∂Dar.Forms.Projective.roundMeasure W n
+@Dar.Prekopa.PositivePath.segment : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] {J J' J'' : ℝ → V →L[ℝ] V},
+  Dar.Prekopa.PositivePath J J' J'' →
+    ∀ {p : ℝ},
+      p ∈ Set.Ioo 0 1 →
+        ∀ (x : V),
+          Dar.GeometricMean.mean p (fun y => inner ℝ ((J 0) y) y) (fun y => inner ℝ ((J 1) y) y) x ≤ inner ℝ ((J p) x) x
+@Dar.Prekopa.line_estimate : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {g g' g'' : ℝ → E →L[ℝ] E} {V V' : ℝ → E} {H : ℝ → ℝ} {a b : ℝ},
+  a ≤ b →
+    Continuous g →
+      Continuous V →
+        Continuous H →
+          (∀ y ∈ Set.Icc a b, Dar.Prekopa.Along g g' g'' V V' H y) →
+            ∀ {w : E},
+              (∫ (t : ℝ) in a..b, g t) w = ∫ (t : ℝ) in a..b, V t →
+                ∫ (t : ℝ) in a..b, H t ≤ inner ℝ ((∫ (t : ℝ) in a..b, g t) w) w
+@Dar.Prekopa.slice_estimate : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {g g' g'' : ℝ → E →L[ℝ] E} {V V' : ℝ → E} {H : ℝ → ℝ} {a b : ℝ},
+  a < b →
+    Continuous g →
+      Continuous V →
+        Continuous H →
+          (∀ y ∈ Set.Ioo a b, Dar.Prekopa.Along g g' g'' V V' H y) →
+            (∀ y ∉ Set.Ioo a b, g y = 0 ∧ V y = 0 ∧ H y = 0) →
+              Dar.Prekopa.Definite (∫ (t : ℝ), g t) ∧
+                ∀ (w : E), (∫ (t : ℝ), g t) w = ∫ (t : ℝ), V t → ∫ (t : ℝ), H t ≤ inner ℝ ((∫ (t : ℝ), g t) w) w
+@Dar.Boundary.intrinsic_exposed_ae_joint : ∀ {n : ℕ} {Y K : ConvexBody (Dar.Competitor.E n)} {s : ℝ} [inst : NeZero n],
+  2 ≤ n →
+    (interior ↑K).Nonempty →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          ∀ᵐ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) ∂Dar.Boundary.joint K,
+            z.2 ∈ intrinsicInterior ℝ (Dar.exposed K z.1)
+@Dar.Prekopa.Interior.prekopa : ∀ {E : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ X] [inst_6 : NormedAddCommGroup Y] [inst_7 : InnerProductSpace ℝ Y]
+  [inst_8 : FiniteDimensional ℝ Y] [inst_9 : MeasurableSpace Y] [inst_10 : BorelSpace Y] {O : Set (X × Y)}
+  {g : X × Y → Dar.Prekopa.Operator E} {D : X × Y → Dar.Prekopa.First (X × Y) E}
+  {H : X × Y → Dar.Prekopa.Second (X × Y) E},
+  Dar.Prekopa.Interior O O g D H →
+    ∀ {x y : X},
+      x ∈ Prod.fst '' O →
+        y ∈ Prod.fst '' O →
+          ∀ {p : ℝ},
+            p ∈ Set.Ioo 0 1 →
+              MeasureTheory.IntegrableOn (fun t => g (x, t)) (Dar.Prekopa.fiber O x) MeasureTheory.volume →
+                MeasureTheory.IntegrableOn (fun t => g (y, t)) (Dar.Prekopa.fiber O y) MeasureTheory.volume →
+                  MeasureTheory.IntegrableOn (fun t => g ((1 - p) • x + p • y, t))
+                      (Dar.Prekopa.fiber O ((1 - p) • x + p • y)) MeasureTheory.volume →
+                    ∀ (v : E),
+                      Dar.GeometricMean.mean p (fun z => inner ℝ ((Dar.Prekopa.marginal O g x) z) z)
+                          (fun z => inner ℝ ((Dar.Prekopa.marginal O g y) z) z) v ≤
+                        inner ℝ ((Dar.Prekopa.marginal O g ((1 - p) • x + p • y)) v) v
+@Dar.Vanishing.CompactCosts.estimates : ∀ {H : Type} [inst : AddCommGroup H] [inst_1 : Module ℝ H] {I W : Type}
+  {b β : ℝ} {p : ℕ} {P : Dar.Vanishing.CompactCosts H I W},
+  P.PeriodBound →
+    P.LocalBound β p →
+      0 < β →
+        (∀ (i : I) (φ : Module.Dual ℝ H), ∀ ω ∈ P.fields φ, ENNReal.ofReal b * P.L i ω ≤ P.K i ω) →
+          P.energies.Estimates β b p
+@Dar.Boundary.RegularPair.Fields.estimates : ∀ {n k : ℕ} [inst : NeZero n] {w ε b : ℝ}
+  {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t γ : ℝ} {o : Dar.Competitor.E n}
+  {P : Dar.Boundary.RegularPair w ε K₀ L₀} (F : P.Fields o γ k),
+  2 ≤ n →
+    0 < s →
+      P.K = A + s • ConvexBody.unitBall n →
+        0 < t →
+          P.L = B + t • ConvexBody.unitBall n →
+            1 < b →
+              P.Dominates b A B k →
+                0 < γ →
+                  (F.costs A B).PeriodBound →
+                    (F.costs A B).LocalBound (1 + γ) (n - 1 - k) →
+                      (F.costs A B).energies.Estimates (1 + γ) b (n - 1 - k)
+@Dar.Boundary.RegularPair.Fields.finite_of_bounded : ∀ {n k : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ A : ConvexBody (Dar.Competitor.E n)} {s γ : ℝ} {o : Dar.Competitor.E n}
+  {P : Dar.Boundary.RegularPair w ε K₀ L₀} (F : P.Fields o γ k),
+  2 ≤ n →
+    0 < s →
+      P.K = A + s • ConvexBody.unitBall n →
+        ∀ (B : ConvexBody (Dar.Competitor.E n)) {φ : Module.Dual ℝ (P.LevelGroup o γ k)}
+          {ω : ↑(Dar.Competitor.U n) → Dar.Boundary.Blade n k},
+          ω ∈ F.reps φ → ∀ {R : ℝ}, (∀ u ∈ P.level o γ, ‖ω u‖ ≤ R) → (F.costs A B).energies.HasTest φ
+def Dar.Boundary.RegularPair.LocalMonotonicity : {n : ℕ} →
+  [inst : NeZero n] →
+    {w ε : ℝ} →
+      {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} →
+        Dar.Boundary.RegularPair w ε K₀ L₀ → ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → Prop :=
+fun {n} [NeZero n] {w ε} {K₀ L₀} P A B =>
+  ∀ o ∈ interior ↑P.C,
+    ∀ (k : ℕ) (hk : 1 ≤ k),
+      k ≤ n - 3 →
+        (∃ C, P.ControlsLeft C A B k) → ∀ (γ : ℝ), 0 < γ → (P.smoothCosts A B o γ hk).LocalBound (1 + γ) (n - 1 - k)
+def Dar.Boundary.RegularPair.smoothFields : {n k : ℕ} →
+  [inst : NeZero n] →
+    {w ε : ℝ} →
+      {K₀ L₀ : ConvexBody (Dar.Competitor.E n)} →
+        [hdim : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] →
+          (P : Dar.Boundary.RegularPair w ε K₀ L₀) → (o : Dar.Competitor.E n) → (γ : ℝ) → 1 ≤ k → P.Fields o γ k :=
+fun {n k} [NeZero n] {w ε} {K₀ L₀} [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] P o γ hk =>
+  {
+    reps := fun φ =>
+      {v |
+        ∃ η,
+          (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥(P.normalDomain o γ)) hk)
+                η =
+              φ ∧
+            v = Dar.Vanishing.normalVector η},
+    exists_rep := ⋯, cont := ⋯ }
+def Dar.Vanishing.CompactCosts.LocalBound : {H : Type} →
+  [inst : AddCommGroup H] → [inst_1 : Module ℝ H] → {I W : Type} → Dar.Vanishing.CompactCosts H I W → ℝ → ℕ → Prop :=
+fun {H} [AddCommGroup H] [Module ℝ H] {I W} P β p =>
+  ∀ (φ : Module.Dual ℝ H) (i : I) (ε : ℝ),
+    0 < ε → ∃ j, ∀ ω ∈ P.fields φ, P.infimum P.K φ i ≤ ENNReal.ofReal (β ^ p + ε) * P.L j ω
+@Dar.Boundary.RegularPair.smoothFields_tests : ∀ {n k : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ A : ConvexBody (Dar.Competitor.E n)} {s : ℝ} {P : Dar.Boundary.RegularPair w ε K₀ L₀}
+  [hdim : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)],
+  2 ≤ n →
+    0 < s →
+      P.K = A + s • ConvexBody.unitBall n →
+        ∀ (B : ConvexBody (Dar.Competitor.E n)) (o : Dar.Competitor.E n) (γ : ℝ) (hk : 1 ≤ k),
+          (Dar.Vanishing.singular ↑(Dar.Competitor.U n)).TestsNear k (P.level o γ)
+            ((P.smoothFields o γ hk).costs A B).energies
+@Dar.Vanishing.normal_period : ∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {m k l : ℕ} [inst_3 : Fact (Module.finrank ℝ V = m + 1)]
+  {A : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere V)}
+  (o : TauCeti.Manifold.Orientation (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥A) (Fin (k + l)))
+  [inst_4 : MeasurableSpace V] [inst_5 : BorelSpace V] (hk : 1 ≤ k)
+  (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)) (z : Dar.Vanishing.singularGroup k ↥A)
+  {q : Dar.Vanishing.RadialSphere V → ℝ},
+  Continuous q →
+    (∀ u ∈ A, 0 < q u) →
+      ∃ S,
+        IsCompact S ∧
+          S ⊆ ↑A ∧
+            ∃ C < ⊤,
+              ∀ (η : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥A) k)),
+                (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥A) hk) η = φ →
+                  ENNReal.ofReal (φ z ^ 2) ≤
+                    C *
+                      ENNReal.ofReal
+                        (∫ (u : ↑(Metric.sphere 0 1)) in S,
+                          q u * ‖Dar.Vanishing.normalVector η u‖ ^ 2 ∂MeasureTheory.volume.toSphere)
+@Dar.Boundary.ball_compact_order : ∀ {n k : ℕ} [inst : NeZero n] {s : ℝ} {K A : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    k ≤ n →
+      (interior ↑K).Nonempty →
+        0 < s →
+          K = A + s • ConvexBody.unitBall n →
+            ∀ {S : Set ↑(Dar.Competitor.U n)},
+              IsCompact S →
+                ∀ {q : ↑(Dar.Competitor.U n) → ℝ},
+                  Continuous q →
+                    (∀ u ∈ S, 0 ≤ q u) →
+                      ∀ {v : ↑(Dar.Competitor.U n) → Dar.Boundary.Blade n k},
+                        ContinuousOn v S →
+                          ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' S,
+                              q z.1 *
+                                inner ℝ ((Dar.Boundary.curvature 0 k z.2) (v z.1))
+                                  (v z.1) ∂Dar.Boundary.joint ((s / 2) • ConvexBody.unitBall n) ≤
+                            ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' S,
+                              q z.1 * inner ℝ ((Dar.Boundary.curvature A k z.2) (v z.1)) (v z.1) ∂Dar.Boundary.joint K
+@Dar.Boundary.RegularPair.smooth_period : ∀ {n k : ℕ} [inst : NeZero n] {w ε : ℝ}
+  {K₀ L₀ A : ConvexBody (Dar.Competitor.E n)} {s : ℝ} {P : Dar.Boundary.RegularPair w ε K₀ L₀}
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)],
+  2 ≤ n →
+    0 < s →
+      P.K = A + s • ConvexBody.unitBall n →
+        ∀ (B : ConvexBody (Dar.Competitor.E n)) (o : Dar.Competitor.E n) (γ : ℝ) (hk : 1 ≤ k),
+          k ≤ n - 1 → (P.smoothCosts A B o γ hk).PeriodBound
+@Dar.Boundary.RegularPair.LocalMonotonicity.comparison : ∀ {n : ℕ} [inst : NeZero n] {w ε b : ℝ}
+  {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ} {P : Dar.Boundary.RegularPair w ε K₀ L₀},
+  P.LocalMonotonicity A B →
+    4 ≤ n →
+      1 / 2 < w →
+        w < 1 →
+          0 < ε →
+            Dar.Boundary.SumLower n w →
+              0 < s →
+                P.K = A + s • ConvexBody.unitBall n →
+                  0 < t →
+                    P.L = B + t • ConvexBody.unitBall n → 1 < b → (∀ k < n - 1, P.Dominates b A B k) → P.Comparison b
+@Dar.Prekopa.affine_prekopa : ∀ {V : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup X]
+  [inst_4 : NormedSpace ℝ X] [inst_5 : NormedAddCommGroup Y] [inst_6 : InnerProductSpace ℝ Y]
+  [inst_7 : FiniteDimensional ℝ Y] [inst_8 : MeasurableSpace Y] [inst_9 : BorelSpace Y] {O : Set (X × Y)}
+  {R : X × Y →ᴬ[ℝ] Dar.Prekopa.Operator V} {Q : X × Y → ℝ} [FiniteDimensional ℝ X] (k : ℕ),
+  IsOpen O →
+    Convex ℝ O →
+      IsCompact (closure O) →
+        (∀ z ∈ O, ContinuousLinearMap.IsPositive (R z)) →
+          (∀ z ∈ O, Dar.Prekopa.Definite (R z)) →
+            ContDiffOn ℝ 2 Q O →
+              (∀ z ∈ O, 0 < Q z) →
+                ConcaveOn ℝ O (Real.log ∘ Q) →
+                  ∀ {x y : X},
+                    x ∈ Prod.fst '' O →
+                      y ∈ Prod.fst '' O →
+                        ∀ {p : ℝ},
+                          p ∈ Set.Ioo 0 1 →
+                            ∀ (v : ↥(⋀[ℝ]^k V)),
+                              Dar.GeometricMean.mean p
+                                  (fun z => inner ℝ ((Dar.Prekopa.marginal O (Dar.Prekopa.weighted k Q R) x) z) z)
+                                  (fun z => inner ℝ ((Dar.Prekopa.marginal O (Dar.Prekopa.weighted k Q R) y) z) z) v ≤
+                                inner ℝ ((Dar.Prekopa.marginal O (Dar.Prekopa.weighted k Q R) ((1 - p) • x + p • y)) v)
+                                  v
+@Dar.Forms.Projective.Pole.least_action_antitone : ∀ {W : Type u_1} [inst : NormedAddCommGroup W]
+  [inst_1 : InnerProductSpace ℝ W] [inst_2 : FiniteDimensional ℝ W] [inst_3 : MeasurableSpace W] [inst_4 : BorelSpace W]
+  {n k : ℕ} [NeZero n] [inst_6 : Fact (Module.finrank ℝ W = n + 1 + 1)] (o : Orientation ℝ W (Fin (n + 1 + 1)))
+  {H Z : W → ℝ},
+  Dar.Forms.Projective.Support H →
+    Dar.Forms.Projective.Support Z →
+      (∀ (u : ↑(Metric.sphere 0 1)),
+          Dar.Forms.Projective.onSphere (Z - H) u = 0 → mfderiv% (Dar.Forms.Projective.onSphere (Z - H)) u ≠ 0) →
+        ∀ᶠ (t : ℝ) in nhds 0,
+          0 < t →
+            ∀ (A : Type u_2)
+              (α :
+                A →
+                  TauCeti.RoughForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) ↑(Metric.sphere 0 1) ℝ
+                    (k + 1)),
+              (∀ (a : A), TauCeti.IsSmoothForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) 2 (α a)) →
+                Dar.Forms.Projective.Pole.HarmonicMinima o H Z t α →
+                  AntitoneOn (Dar.Forms.leastEnergy fun p a => Dar.Forms.Projective.Pole.actionIntegral o H Z t (α a) p)
+                    (Set.Icc 0 1)
+@Dar.Boundary.Chart.Frame.Active.weighted_area : ∀ {n j : ℕ} {K L : ConvexBody (Dar.Competitor.E n)}
+  {F : Dar.Boundary.Chart.Frame n j} {t q : ↥F.Vᗮ} {a b : ℝ} [NeZero j] {D : Set ↑(Dar.Competitor.U j)},
+  F.Active K t →
+    F.Active L q →
+      2 ≤ j →
+        0 < a →
+          0 < b →
+            MeasurableSet D →
+              (∀ v ∈ D,
+                  ∃ u,
+                    F.direction u = v ∧
+                      u ∈ F.reaches K t ∧ u ∈ F.reaches L q ∧ Set.InjOn (⇑F.index) (Dar.exposed (a • K + b • L) u)) →
+                ∀ (Z : ConvexBody (Dar.Competitor.E j)),
+                  (ConvexBody.areaMeasure (j - 1) (F.body (a • K + b • L) (a • t + b • q) + Z)).restrict D =
+                    (ConvexBody.areaMeasure (j - 1) (a • F.body K t + b • F.body L q + Z)).restrict D
+@Dar.MixedDerivative.mixed_limit : ∀ {ι : Type u_1} {J : Type u_2} [inst : Fintype J] {L : Filter ι} {E : Type u_3}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace ℝ E] [inst_3 : FiniteDimensional ℝ E]
+  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] [Nontrivial E] (B : OrthonormalBasis J ℝ E) (S : Set J)
+  {v w : J},
+  v ∈ S →
+    w ∉ S →
+      ∀ {δ : ι → ℝ},
+        (∀ (i : ι), 0 < δ i) →
+          Filter.Tendsto δ L (nhds 0) →
+            ∀ (u : ι → SchwartzMap E ℂ) {M : ℝ},
+              (∀ (i : ι), ‖Dar.MixedDerivative.entry (B v) (B w) (u i)‖ ≤ M) →
+                (∀ j ∈ S,
+                    Filter.Tendsto (fun i => ∫⁻ (x : E), ‖↑↑(Dar.MixedDerivative.entry (B j) (B v) (u i)) x‖ₑ) L
+                      (nhds 0)) →
+                  (∀ j ∉ S,
+                      ∃ C, C ≠ ⊤ ∧ ∀ (i : ι), ∫⁻ (x : E), ‖↑↑(Dar.MixedDerivative.entry (B j) (B w) (u i)) x‖ₑ ≤ C) →
+                    Filter.Tendsto
+                      (fun i =>
+                        MeasureTheory.eLpNorm (↑↑(Dar.MixedDerivative.entry (B v) (B w) (u i))) (3 / 2)
+                          MeasureTheory.volume)
+                      L (nhds 0)
+@Dar.Transverse.Sheet.mean : ∀ {G X Y F : Type} [inst : NormedAddCommGroup G] [inst_1 : InnerProductSpace ℝ G]
+  [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : InnerProductSpace ℝ Y] [inst_6 : NormedAddCommGroup F] [inst_7 : InnerProductSpace ℝ F]
+  (S : Dar.Transverse.Sheet G X Y F) [inst_8 : FiniteDimensional ℝ F] [inst_9 : FiniteDimensional ℝ G]
+  [FiniteDimensional ℝ X] [inst_11 : FiniteDimensional ℝ Y] [inst_12 : MeasurableSpace Y] [inst_13 : BorelSpace Y]
+  {k r : ℕ} {w : ℝ} {U V D : Dar.Prekopa.Operator ↥(⋀[ℝ]^k G)},
+  w ∈ Set.Ioo 0 1 →
+    S.Midpoint →
+      S.Represents w r U V D →
+        ∀ (v : ↥(⋀[ℝ]^k G)),
+          Dar.GeometricMean.mean w (fun z => inner ℝ (U z) z) (fun z => inner ℝ (V z) z) v ≤
+            Dar.Perturbed.c w ^ r * inner ℝ (D v) v
+@Dar.Transverse.extend_midpoint : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] {O : Set X} {f : X → Y},
+  IsOpen O →
+    Convex ℝ O →
+      ContinuousOn f O → (∀ x ∈ O, ∀ y ∈ O, f (midpoint ℝ x y) = midpoint ℝ (f x) (f y)) → ∃ R, Set.EqOn (⇑R) f O
+def Dar.Boundary.CommonCharts : (n : ℕ) → [NeZero n] → ℝ → Prop :=
+fun n [NeZero n] w =>
+  ∀ {K L A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ},
+    (interior ↑K).Nonempty →
+      (interior ↑L).Nonempty →
+        0 < s →
+          K = A + s • ConvexBody.unitBall n →
+            0 < t →
+              L = B + t • ConvexBody.unitBall n →
+                Dar.Boundary.HasPart L K →
+                  Dar.Boundary.HasPart K L →
+                    ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                      (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint K)).AbsolutelyContinuous η →
+                        (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint L)).AbsolutelyContinuous η →
+                          (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint (K + L))).AbsolutelyContinuous η →
+                            ∀ {k r : ℕ},
+                              k + r + 1 = n →
+                                0 < r →
+                                  0 < k →
+                                    ∀ {X Y D : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                                      Dar.Boundary.CurvatureDensity η K A k X →
+                                        Dar.Boundary.CurvatureDensity η L B k Y →
+                                          Dar.Boundary.CurvatureDensity η (K + L) (A + L) k D →
+                                            ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                                              Module.finrank ℝ ↥(affineSpan ℝ (Dar.exposed (K + L) u)).direction ≠
+                                                  n - 1 →
+                                                Dar.Boundary.OnChart w r (X u) (Y u) (D u)
+@Dar.Boundary.CommonCharts.mean : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ},
+  Dar.Boundary.CommonCharts n w → w ∈ Set.Ioo 0 1 → Dar.Boundary.CommonMean n w
+Dar.Remaining.of_forms : (∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ} {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ}
+    (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+    4 ≤ n →
+      1 / 2 < w →
+        w < 1 →
+          0 < ε →
+            0 < s →
+              P.K = A + s • ConvexBody.unitBall n →
+                0 < t → P.L = B + t • ConvexBody.unitBall n → P.LocalMonotonicity A B) →
+  Dar.Remaining
+@Dar.Boundary.Chart.Frame.section_disintegrate : ∀ {n j : ℕ} {T : Dar.Competitor.E j →L[ℝ] Dar.Competitor.E j}
+  {F : Dar.Boundary.Chart.Frame n j} [inst : NeZero n] [NeZero j] {K Y : ConvexBody (Dar.Competitor.E n)} {s δ : ℝ}
+  {A : Set ↑(Dar.Competitor.U n)} {D : Set ↥F.Vᗮ},
+  2 ≤ n →
+    2 ≤ j →
+      (interior ↑K).Nonempty →
+        0 < s →
+          K = Y + s • ConvexBody.unitBall n →
+            Function.Injective ⇑T →
+              MeasurableSet A →
+                MeasurableSet D →
+                  (∀ u ∈ A, δ ≤ inner ℝ ↑u ↑F.axis) →
+                    0 < δ →
+                      Set.InjOn F.direction A →
+                        ∫⁻ (x : Dar.Competitor.E n) in Dar.Boundary.Chart.patch K A ∩ ⇑F.index ⁻¹' D,
+                            ENNReal.ofReal (inner ℝ ↑(Dar.Boundary.normal K x) ↑F.axis) *
+                              ENNReal.ofReal
+                                |LinearMap.det
+                                    (1 +
+                                      ↑(Dar.Boundary.Ellipsoid.radius T ↑(F.direction (Dar.Boundary.normal K x))) ∘ₗ
+                                        ↑(F.sectionShape (Dar.Boundary.normal K x)
+                                            (Dar.Boundary.shape Y x)))| ∂Dar.Boundary.surf K =
+                          ∫⁻ (t : ↥F.Vᗮ) in D,
+                            Dar.Boundary.Chart.mass (F.body K t + Dar.Boundary.Ellipsoid.body T) F.vertical
+                              (F.represented K A t)
+@Dar.Boundary.Chart.chart_density : ∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℝ Y] [SecondCountableTopology Y] [inst_4 : MeasurableSpace Y]
+  [BorelSpace Y] (η : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure η] (Γ : X → Set Y)
+  (ν : Y → MeasureTheory.Measure X) (A : ℕ → Set X) (O : ℕ → Set Y),
+  (∀ (x : X), Convex ℝ (Γ x)) →
+    (∀ (i : ℕ), MeasurableSet (A i)) →
+      (∀ (i : ℕ), IsOpen (O i)) →
+        (∀ (x : X) (y : Y), y ∈ Γ x ↔ ∃ i, x ∈ A i ∧ y ∈ O i) →
+          (∀ (i : ℕ),
+              ∃ m c μ,
+                (∀ (j : Fin m),
+                    MeasureTheory.IsFiniteMeasure (μ j) ∧
+                      (μ j).AbsolutelyContinuous η ∧ ContDiffOn ℝ 2 (c j) (O i) ∧ ∀ y ∈ O i, 0 < c j y) ∧
+                  ∀ y ∈ O i, (ν y).restrict (A i) = ∑ j, ENNReal.ofReal (c j y) • μ j) →
+            ∃ f,
+              Measurable f ∧
+                (∀ (y : Y), (ν y).restrict {x | y ∈ Γ x} = η.withDensity fun x => ENNReal.ofReal (f (x, y))) ∧
+                  (∀ (x : X) (y : Y), 0 ≤ f (x, y)) ∧
+                    (∀ (x : X), ∀ y ∉ Γ x, f (x, y) = 0) ∧
+                      ∀ᵐ (x : X) ∂η,
+                        ContDiffOn ℝ 2 (fun y => f (x, y)) (Γ x) ∧ ((∀ y ∈ Γ x, 0 < f (x, y)) ∨ ∀ y ∈ Γ x, f (x, y) = 0)
+@Dar.Boundary.Chart.chart_concave : ∀ {n j : ℕ} {a b : ℝ},
+  2 ≤ j →
+    ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η]
+      {A : Set ↑(Dar.Competitor.U n)},
+      MeasurableSet A →
+        ∀ (φ : ↑(Dar.Competitor.U n) → ↑(Dar.Competitor.U j)),
+          Measurable φ →
+            Set.InjOn φ A →
+              ∀ {K L : ConvexBody (Dar.Competitor.E j)},
+                (interior ↑K).Nonempty →
+                  (interior ↑L).Nonempty →
+                    0 < a →
+                      0 < b →
+                        a + b = 1 →
+                          ∀ {f g l : ↑(Dar.Competitor.U n) → ℝ},
+                            Measurable f →
+                              Measurable g →
+                                Measurable l →
+                                  (∀ (u : ↑(Dar.Competitor.U n)), 0 ≤ f u) →
+                                    (∀ (u : ↑(Dar.Competitor.U n)), 0 ≤ g u) →
+                                      (∀ (u : ↑(Dar.Competitor.U n)), 0 ≤ l u) →
+                                        Dar.Boundary.Chart.ChartRep η φ A (ConvexBody.areaMeasure (j - 1) K) f →
+                                          Dar.Boundary.Chart.ChartRep η φ A (ConvexBody.areaMeasure (j - 1) L) g →
+                                            Dar.Boundary.Chart.ChartRep η φ A
+                                                (ConvexBody.areaMeasure (j - 1) (a • K + b • L)) l →
+                                              ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                                                u ∈ A →
+                                                  0 < f u →
+                                                    0 < g u → a * Real.log (f u) + b * Real.log (g u) ≤ Real.log (l u)
+@Dar.Forms.Projective.Pole.normal_compact_estimate : ∀ {W : Type} [inst : NormedAddCommGroup W]
+  [inst_1 : InnerProductSpace ℝ W] [inst_2 : FiniteDimensional ℝ W] [inst_3 : MeasurableSpace W] [inst_4 : BorelSpace W]
+  {n k : ℕ} [inst_5 : Fact (Module.finrank ℝ W = n + 1 + 1)] (o : Orientation ℝ W (Fin (n + 1 + 1)))
+  {A : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere W)} {H Z : W → ℝ} (hH : Dar.Forms.Projective.Support H)
+  (hZ : Dar.Forms.Projective.Support Z)
+  (hA : ∀ (u : ↑(Metric.sphere 0 1)), 0 < Dar.Forms.Projective.onSphere (Z - H) u → u ∈ A) [NeZero n],
+  (∀ (u : ↑(Metric.sphere 0 1)),
+      Dar.Forms.Projective.onSphere (Z - H) u = 0 → mfderiv% (Dar.Forms.Projective.onSphere (Z - H)) u ≠ 0) →
+    (∀ᶠ (t : ℝ) in nhds 0,
+        ∀ (ht : 0 < t)
+          (η : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (↥A) (k + 1))) (p : ℝ)
+          (hp : p ∈ Set.Icc 0 1), Nonempty (Dar.Forms.Projective.Pole.NormalGraph o hH hZ ht hA η hp)) →
+      ∀ {S : Set (Dar.Vanishing.RadialSphere W)},
+        IsCompact S →
+          (∀ u ∈ S, 0 < Dar.Forms.Projective.onSphere (Z - H) u) →
+            ∃ T,
+              IsCompact T ∧
+                S ⊆ T ∧
+                  (∀ u ∈ T, 0 < Dar.Forms.Projective.onSphere (Z - H) u) ∧
+                    ∀
+                      (η :
+                        ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (↥A) (k + 1))),
+                      Dar.Forms.Projective.Pole.normalMinimum o (Z - H) Z S
+                          ((Dar.Forms.Projective.Pole.periodMap A n k) η) ≤
+                        ENNReal.ofReal
+                          (Dar.Forms.Projective.Pole.normalAction o (Z - H) H T (Dar.Vanishing.normalVector η))
+@Dar.MixedDerivative.localized_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] {J : Type u_2} {ι : Type u_3}
+  [inst_5 : Fintype J] [Nontrivial E] {L : Filter ι} (B : OrthonormalBasis J ℝ E) (S : Set J) {v w : J},
+  v ∈ S →
+    w ∉ S →
+      ∀ {δ : ι → ℝ},
+        (∀ (i : ι), 0 < δ i) →
+          Filter.Tendsto δ L (nhds 0) →
+            ∀ {u : ι → E → ℝ},
+              (∀ (i : ι), Dar.MixedDerivative.Localized (u i)) →
+                ∀ {M : ℝ},
+                  (∀ (i : ι),
+                      MeasureTheory.eLpNorm (Dar.MixedDerivative.partial₂ (u i) (B v) (B w)) 2 MeasureTheory.volume ≤
+                        ENNReal.ofReal M) →
+                    (∀ j ∈ S,
+                        Filter.Tendsto
+                          (fun i =>
+                            MeasureTheory.eLpNorm (Dar.MixedDerivative.partial₂ (u i) (B j) (B v)) 1
+                              MeasureTheory.volume)
+                          L (nhds 0)) →
+                      (∀ j ∉ S,
+                          ∃ C,
+                            C ≠ ⊤ ∧
+                              ∀ (i : ι),
+                                MeasureTheory.eLpNorm (Dar.MixedDerivative.partial₂ (u i) (B j) (B w)) 1
+                                    MeasureTheory.volume ≤
+                                  C) →
+                        Filter.Tendsto
+                          (fun i =>
+                            MeasureTheory.eLpNorm (Dar.MixedDerivative.partial₂ (u i) (B v) (B w)) (3 / 2)
+                              MeasureTheory.volume)
+                          L (nhds 0)
+@Dar.Sections.midpoint_of_rows : ∀ {V : Type u_1} {W : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [FiniteDimensional ℝ V]
+  [FiniteDimensional ℝ W] [inst_6 : MeasurableSpace V] {L : Filter ι} {μ ν : MeasureTheory.Measure V} {e : W →L[ℝ] V}
+  {U P Q : V →L[ℝ] W} {g a b : ι → V → W} {H A B : ι → V → V →L[ℝ] W} [L.NeBot],
+  (∀ᶠ (x : V) in nhds 0, ∀ D ∈ nhds x, 0 < μ D) →
+    Dar.Sections.RowLimit L ν e U g H →
+      Dar.Sections.RowLimit L ν e P a A →
+        Dar.Sections.RowLimit L ν e Q b B →
+          ∀ {r s : ι → V → V},
+            Filter.Tendsto (fun z => (z.1, r z.1 z.2)) (Dar.Sections.full L μ) (Dar.Sections.full L ν) →
+              Filter.Tendsto (fun z => (z.1, s z.1 z.2)) (Dar.Sections.full L μ) (Dar.Sections.full L ν) →
+                Dar.Sections.full L μ ≤ Dar.Sections.full L ν →
+                  (∀ᶠ (z : ι × V) in Dar.Sections.full L μ,
+                      z.2 = midpoint ℝ (r z.1 z.2) (s z.1 z.2) ∧
+                        g z.1 z.2 = a z.1 (r z.1 z.2) ∧
+                          g z.1 z.2 = b z.1 (s z.1 z.2) ∧
+                            ∃ N,
+                              Module.finrank ℝ V ≤ Module.finrank ℝ W + Module.finrank ℝ ↥N ∧
+                                (∀ v ∈ N, (H z.1 z.2) v = 0) ∧
+                                  (∀ v ∈ N, (A z.1 (r z.1 z.2)) v = 0) ∧ ∀ v ∈ N, (B z.1 (s z.1 z.2)) v = 0) →
+                    (U ∘SL e).inverse = midpoint ℝ (P ∘SL e).inverse (Q ∘SL e).inverse
+@Dar.Sections.differentiation : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {D : Set X}
+  {f : X → ℝ} [FiniteDimensional ℝ X] [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : MeasureTheory.Measure X)
+  [μ.IsAddHaarMeasure],
+  IsCompact D →
+    ConvexOn ℝ D f →
+      LowerSemicontinuousOn f D →
+        ∀ {U : Set X},
+          IsOpen U →
+            U ⊆ D →
+              ∀ {V : Type u_2} [inst_6 : NormedAddCommGroup V] [NormedSpace ℝ V] {g : X → V},
+                MeasureTheory.LocallyIntegrableOn g U μ →
+                  ∀ᵐ (x : X) ∂μ,
+                    x ∈ U →
+                      (∀ (v : X), v ≠ 0 → x + v ∈ D → x - v ∈ D → 2 * f x < f (x + v) + f (x - v)) →
+                        Filter.Tendsto
+                          (fun h =>
+                            (μ.real (Dar.Sections.Q D f x h))⁻¹ *
+                              ∫ (y : X) in Dar.Sections.quarter D f x h, ‖g y - g x‖ ∂μ)
+                          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+@Dar.Sections.Profile.round : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : InnerProductSpace ℝ X]
+  [inst_2 : FiniteDimensional ℝ X] {D : Set X} {f : X → ℝ} {G : X → X},
+  Dar.Sections.Profile D f G →
+    ∀ (E : Submodule ℝ X),
+      (∀ y ∈ E, y ≠ 0 → 0 < inner ℝ ((fderiv ℝ G 0) y) y) →
+        ∃ α C,
+          0 < α ∧
+            0 < C ∧
+              ∃ L, ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0), Dar.Sections.Round E (Dar.Sections.Q D f 0 h) h α C (L h)
+@Dar.Boundary.CurvatureDensity.unscale : ∀ {n k r : ℕ} {d : ℝ} {K Y : ConvexBody (Dar.Competitor.E n)} [inst : NeZero n]
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {X : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k}
+  {K₀ : ConvexBody (Dar.Competitor.E n)},
+  Dar.Boundary.CurvatureDensity η K Y k X →
+    2 ≤ n →
+      k + r + 1 = n →
+        (interior ↑K).Nonempty →
+          0 < d → K = d • K₀ → Dar.Boundary.CurvatureDensity η K₀ (d⁻¹ • Y) k fun u => (d ^ r)⁻¹ • X u
+@Dar.Boundary.Chart.ae_of_site : ∀ {n : ℕ} {K L Y : ConvexBody (Dar.Competitor.E n)} {P : ↑(Dar.Competitor.U n) → Prop}
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {s : ℝ},
+  0 < s →
+    K + L = Y + s • ConvexBody.unitBall n →
+      Dar.Boundary.Chart.SiteLaw η K L P →
+        ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+          Module.finrank ℝ ↥(affineSpan ℝ (Dar.exposed (K + L) u)).direction ≠ n - 1 → P u
+@Dar.Boundary.Chart.Site.extend : ∀ {n j : ℕ} {F : Dar.Boundary.Chart.Frame n j}
+  {K L Y : ConvexBody (Dar.Competitor.E n)} {s δ : ℝ} {A : Set ↑(Dar.Competitor.U n)}
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {f : ↑(Dar.Competitor.U n) × ℝ × ↥F.Vᗮ → ℝ} [inst : NeZero n]
+  [NeZero j] [MeasureTheory.IsFiniteMeasure η],
+  Dar.Boundary.Chart.Site F K L A δ →
+    2 ≤ n →
+      2 ≤ j →
+        0 < s →
+          K = Y + s • ConvexBody.unitBall n →
+            (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint (K + L))).AbsolutelyContinuous η →
+              (∀ u ∈ A, (interior (F.foot (K + L) u)).Nonempty) →
+                Dar.Boundary.Chart.Site.Law F K L A η 0 f →
+                  ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                    u ∈ A →
+                      (∀ z ∈ F.domain K L u, 0 < f (u, z)) →
+                        ∃ B,
+                          Dar.Transverse.Joint (F.domain K L u) B ∧
+                            Set.EqOn B (F.sample K L u) (F.domain K L u ∩ {z | F.Differentiated K L u z}) ∧
+                              ∀ (t : ℝ),
+                                0 ≤ t →
+                                  ConcaveOn ℝ (F.domain K L u) fun z =>
+                                    Real.log (f (u, z) * LinearMap.det (1 + t • ↑(B z)))
+def Dar.Boundary.Chart.LocalCharts : (n : ℕ) → [NeZero n] → ℝ → Prop :=
+fun n [NeZero n] w =>
+  ∀ {j : ℕ} [NeZero j],
+    2 ≤ n →
+      2 ≤ j →
+        w ∈ Set.Ioo 0 1 →
+          ∀ {F : Dar.Boundary.Chart.Frame n j} {K L Y Z : ConvexBody (Dar.Competitor.E n)} {s t x y δ : ℝ}
+            {A : Set ↑(Dar.Competitor.U n)},
+            Dar.Boundary.Chart.Site F K L A δ →
+              (∀ u ∈ A, (interior (F.foot (K + L) u)).Nonempty) →
+                0 < s →
+                  K = Y + s • ConvexBody.unitBall n →
+                    0 < t →
+                      L = Z + t • ConvexBody.unitBall n →
+                        0 < x →
+                          x < y →
+                            y < 1 →
+                              ∀ {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} [MeasureTheory.IsFiniteMeasure η],
+                                (MeasureTheory.Measure.map Prod.fst (Dar.Boundary.joint (K + L))).AbsolutelyContinuous
+                                    η →
+                                  ∀ {k r : ℕ},
+                                    k + r + 1 = n →
+                                      0 < r →
+                                        0 < k →
+                                          ∀ {I J H : ConvexBody (Dar.Competitor.E n)} {p q d : ℝ}
+                                            {X V D : ↑(Dar.Competitor.U n) → Dar.Boundary.CurvatureOp n k},
+                                            0 < p →
+                                              Dar.Boundary.Chart.blend K L x = I + p • ConvexBody.unitBall n →
+                                                0 < q →
+                                                  Dar.Boundary.Chart.blend K L y = J + q • ConvexBody.unitBall n →
+                                                    0 < d →
+                                                      Dar.Boundary.Chart.blend K L ((1 - w) * x + w * y) =
+                                                          H + d • ConvexBody.unitBall n →
+                                                        Dar.Boundary.CurvatureDensity η (Dar.Boundary.Chart.blend K L x)
+                                                            I k X →
+                                                          Dar.Boundary.CurvatureDensity η
+                                                              (Dar.Boundary.Chart.blend K L y) J k V →
+                                                            Dar.Boundary.CurvatureDensity η
+                                                                (Dar.Boundary.Chart.blend K L ((1 - w) * x + w * y)) H k
+                                                                D →
+                                                              ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                                                                u ∈ A →
+                                                                  Dar.Boundary.OnChart w r ((1 - w) ^ r • X u)
+                                                                    (w ^ r • V u) (D u)
+@Dar.Boundary.Chart.LocalCharts.common : ∀ {n : ℕ} {w : ℝ} [inst : NeZero n],
+  Dar.Boundary.Chart.LocalCharts n w → 2 ≤ n → w ∈ Set.Ioo 0 1 → Dar.Boundary.CommonCharts n w
+@Dar.Forms.Projective.Pole.normal_estimate_of_smoothing : ∀ {W : Type} [inst : NormedAddCommGroup W]
+  [inst_1 : InnerProductSpace ℝ W] [inst_2 : FiniteDimensional ℝ W] {n k : ℕ}
+  [inst_3 : Fact (Module.finrank ℝ W = n + 1 + 1)] (o : Orientation ℝ W (Fin (n + 1 + 1)))
+  {A : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere W)} {H Z : W → ℝ} [inst_4 : MeasurableSpace W]
+  [inst_5 : BorelSpace W] [inst_6 : NeZero n] (hH : Dar.Forms.Projective.Support H)
+  (hZ : Dar.Forms.Projective.Support Z)
+  (hA : ∀ (u : ↑(Metric.sphere 0 1)), 0 < Dar.Forms.Projective.onSphere (Z - H) u → u ∈ A),
+  (∀ (u : ↑(Metric.sphere 0 1)),
+      Dar.Forms.Projective.onSphere (Z - H) u = 0 → mfderiv% (Dar.Forms.Projective.onSphere (Z - H)) u ≠ 0) →
+    (∀ᶠ (t : ℝ) in nhds 0,
+        ∀ (ht : 0 < t) (p : ℝ) (hp : p ∈ Set.Icc 0 1)
+          (hg :
+            ∀ (u : ↑(Metric.sphere 0 1)),
+              Dar.Forms.Projective.onSphere (Z - H) u = t → Dar.Forms.Projective.Pole.GoodLevel o H Z p u),
+          Nonempty (Dar.Forms.Projective.Pole.normalSystem o k hH hZ ht hA hp hg).Smoothing) →
+      ∀ {S : Set (Dar.Vanishing.RadialSphere W)},
+        IsCompact S →
+          (∀ u ∈ S, 0 < Dar.Forms.Projective.onSphere (Z - H) u) →
+            ∃ T,
+              IsCompact T ∧
+                S ⊆ T ∧
+                  (∀ u ∈ T, 0 < Dar.Forms.Projective.onSphere (Z - H) u) ∧
+                    ∀
+                      (η :
+                        ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (↥A) (k + 1))),
+                      Dar.Forms.Projective.Pole.normalMinimum o (Z - H) Z S
+                          ((Dar.Forms.Projective.Pole.periodMap A n k) η) ≤
+                        ENNReal.ofReal
+                          (Dar.Forms.Projective.Pole.normalAction o (Z - H) H T (Dar.Vanishing.normalVector η))
+@Dar.Boundary.Chart.MidpointInput.localCharts : ∀ {n : ℕ} [inst : NeZero n],
+  Dar.Boundary.Chart.MidpointInput n → ∀ (w : ℝ), Dar.Boundary.Chart.LocalCharts n w
+@Dar.Sections.Scale.limit_row : ∀ {X : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : InnerProductSpace ℝ X] [inst_2 : FiniteDimensional ℝ X] [inst_3 : MeasurableSpace X] [inst_4 : BorelSpace X]
+  {D : Set X} {f : X → ℝ} {G : X → X} {E : Submodule ℝ X} {h : ι → ℝ} {L : ι → X ≃L[ℝ] X} {α C : ℝ} {u : Ultrafilter ι},
+  Dar.Sections.Scale (↑u) E D f G h L α C →
+    Dar.Sections.SmallMean D f (fderiv ℝ G) 0 →
+      ∃ U,
+        U ∘SL E.subtypeL = Dar.Sections.row E (fderiv ℝ G 0) ∧
+          ∀ (K : Set X),
+            IsCompact K → K ⊆ Dar.Sections.strip E α → TendstoUniformlyOn (Dar.Sections.horizontal E G h L) (⇑U) (↑u) K
+@Dar.Sections.Scale.mixed_cauchy : ∀ {X : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : InnerProductSpace ℝ X] [inst_2 : FiniteDimensional ℝ X] {D : Set X} {f : X → ℝ} {G : X → X}
+  {E : Submodule ℝ X} {h : ι → ℝ} {L : ι → X ≃L[ℝ] X} {α C : ℝ} {J : Type u_3} [inst_3 : Fintype J] [Nontrivial X]
+  [inst_5 : MeasurableSpace X] [inst_6 : BorelSpace X] {u : Ultrafilter ι},
+  Dar.Sections.Scale (↑u) E D f G h L α C →
+    Dar.Sections.SmallMean D f (fderiv ℝ G) 0 →
+      ∀ (b : OrthonormalBasis J ℝ X) (S : Set J),
+        (∀ j ∈ S, b j ∈ E) →
+          ∀ {v w : J},
+            v ∈ S →
+              w ∉ S →
+                ∀ {r : ℝ},
+                  0 < r →
+                    r < α / 8 →
+                      Filter.Tendsto
+                        (fun p =>
+                          MeasureTheory.eLpNorm
+                            (Dar.MixedDerivative.partial₂ (Dar.Sections.potential f h L p.1) (b w) (b v) -
+                              Dar.MixedDerivative.partial₂ (Dar.Sections.potential f h L p.2) (b w) (b v))
+                            (3 / 2) (MeasureTheory.volume.restrict (Metric.closedBall 0 r)))
+                        (↑u ×ˢ ↑u) (nhds 0)
+Dar.Sections.Contact.cauchyLaw : ∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : InnerProductSpace ℝ X]
+  [inst_2 : FiniteDimensional ℝ X] [inst_3 : MeasurableSpace X] [inst_4 : BorelSpace X] {ι : Type u_2}
+  (u : Ultrafilter ι), Dar.Sections.Contact.CauchyLaw X u
+@Dar.Sections.Contact.segment_inverse : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : InnerProductSpace ℝ X] [inst_2 : FiniteDimensional ℝ X] [inst_3 : MeasurableSpace X] [inst_4 : BorelSpace X]
+  {E : Submodule ℝ X} {P : ℚ → Dar.Sections.Contact X Y} {ρ : ℚ},
+  0 < ρ →
+    ∀ {c : ℝ},
+      0 < c →
+        c ≤ 1 →
+          (∀ x ∈ Dar.Sections.Contact.extended ρ,
+              ∀ y ∈ Dar.Sections.Contact.extended ρ, Dar.Sections.Contact.Into c (P x) (P y)) →
+            (∀ x ∈ Dar.Sections.Contact.extended ρ, (P x).Regular E) →
+              (∀ v ∈ E, v ≠ 0 → 0 < inner ℝ ((fderiv ℝ (P 0).gradient 0) v) v) →
+                (∀ x ∈ Set.Icc 0 1,
+                    ∀ h ∈ Set.Ioo 0 ρ,
+                      ∃ B,
+                        (P x).Dense B ∧
+                          Dar.Sections.Contact.Aligned B E (P x) (P (x - h)) (P (x + h)) ∧
+                            Dar.Sections.Compare B (P x).point (P (x - h)).point ∧
+                              Dar.Sections.Compare B (P x).point (P (x + h)).point ∧
+                                Dar.Sections.Contact.Between B (P x) (P (x - ρ)) (P (x + ρ)) ∧
+                                  Dar.Sections.Contact.Interpolates B (P x) (P (x - ρ)) (P (x - h)) (↑h / ↑ρ) ∧
+                                    Dar.Sections.Contact.Interpolates B (P x) (P (x + ρ)) (P (x + h)) (↑h / ↑ρ)) →
+                  (Dar.Sections.Contact.block E (P (1 / 2))).inverse =
+                    midpoint ℝ (Dar.Sections.Contact.block E (P 0)).inverse (Dar.Sections.Contact.block E (P 1)).inverse
+@Dar.Boundary.Chart.Frame.profile : ∀ {n j : ℕ} [inst : NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L : ConvexBody (Dar.Competitor.E n)} {u : ↑(Dar.Competitor.U n)} {x : ℝ × ↥F.Vᗮ},
+  Set.InjOn (⇑F.index) (Dar.exposed (K + L) u) →
+    0 < inner ℝ ↑u ↑F.axis →
+      x ∈ F.domain K L u →
+        F.Differentiated K L u x →
+          Dar.Sections.Profile (F.sectionBase K L u x) (F.sectionHeight K L u x) (F.sectionTilt K L u x)
+@Dar.Boundary.Chart.Frame.deriv_sectionTilt : ∀ {n j : ℕ} [inst : NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L : ConvexBody (Dar.Competitor.E n)} {u : ↑(Dar.Competitor.U n)} {x : ℝ × ↥F.Vᗮ},
+  Set.InjOn (⇑F.index) (Dar.exposed (K + L) u) →
+    0 < inner ℝ ↑u ↑F.axis →
+      x ∈ F.domain K L u →
+        F.Differentiated K L u x →
+          HasFDerivAt (F.sectionTilt K L u x)
+            (Dar.Boundary.Chart.congruence F.vertical (F.direction u) (F.sample K L u x)) 0
+@Dar.Boundary.Chart.Frame.Trace.inverse : ∀ {n j : ℕ} [inst : NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L : ConvexBody (Dar.Competitor.E n)} {u : ↑(Dar.Competitor.U n)} {x y z o : ℝ × ↥F.Vᗮ}
+  {B : ℝ × ↥F.Vᗮ → Dar.Competitor.E j →L[ℝ] Dar.Competitor.E j},
+  F.Trace K L u B →
+    o ∈ F.domain K L u →
+      F.Seen K L u x →
+        F.Seen K L u y →
+          F.Seen K L u z →
+            (let P := Dar.Boundary.Chart.plane F.vertical (↑(B o)).range;
+              (Dar.Sections.Contact.block P (F.centered K L u x)).inverse =
+                midpoint ℝ (Dar.Sections.Contact.block P (F.centered K L u y)).inverse
+                  (Dar.Sections.Contact.block P (F.centered K L u z)).inverse) →
+              let W := (↑(B o)).range;
+              Dar.Transverse.radius W B x = midpoint ℝ (Dar.Transverse.radius W B y) (Dar.Transverse.radius W B z)
+@Dar.Boundary.Chart.Frame.Trace.matched : ∀ {n j : ℕ} [inst : NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ} {u v : ↑(Dar.Competitor.U n)} {x y : ℝ × ↥F.Vᗮ}
+  {B : ℝ × ↥F.Vᗮ → Dar.Competitor.E j →L[ℝ] Dar.Competitor.E j},
+  F.Trace K L v B →
+    ∀ {E : Submodule ℝ ↥(Dar.Boundary.Chart.base F.vertical)},
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Set.InjOn (⇑F.index) (Dar.exposed (K + L) u) →
+            0 < inner ℝ ↑u ↑F.axis →
+              x ∈ F.domain K L u →
+                y ∈ F.domain K L u →
+                  F.Seen K L v x →
+                    F.Seen K L v y →
+                      F.Seen K L v (midpoint ℝ x y) →
+                        Module.finrank ℝ ↥(↑(B x)).range ≤ Module.finrank ℝ ↥E →
+                          Dar.Sections.Contact.Aligned {v} E (F.centered K L u (midpoint ℝ x y)) (F.centered K L u x)
+                            (F.centered K L u y)
+@Dar.Boundary.Chart.Site.compare : ∀ {n j : ℕ} [NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L Y : ConvexBody (Dar.Competitor.E n)} {s δ C : ℝ} {A D : Set ↑(Dar.Competitor.U n)}
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {f : ↑(Dar.Competitor.U n) × ℝ × ↥F.Vᗮ → ℝ} {x y : ℝ × ↥F.Vᗮ},
+  Dar.Boundary.Chart.Site F K L A δ →
+    2 ≤ j →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Dar.Boundary.Chart.Site.Law F K L A η 0 f →
+            MeasurableSet D →
+              D ⊆ A →
+                (∀ u ∈ D, x ∈ F.domain K L u) →
+                  (∀ u ∈ D, y ∈ F.domain K L u) →
+                    0 ≤ C →
+                      (∀ u ∈ D, f (u, x) ≤ C * f (u, y)) →
+                        ∀ (u : ↑(Dar.Competitor.U n)),
+                          Dar.Sections.Compare D (fun v => F.graphPoint K L v x - F.graphPoint K L u x) fun v =>
+                            F.graphPoint K L v y - F.graphPoint K L u y
+@Dar.Boundary.Chart.Site.ae_means : ∀ {n j : ℕ} [inst : NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L Y : ConvexBody (Dar.Competitor.E n)} {s δ : ℝ} {A D : Set ↑(Dar.Competitor.U n)}
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {f : ↑(Dar.Competitor.U n) × ℝ × ↥F.Vᗮ → ℝ} {x : ℝ × ↥F.Vᗮ},
+  Dar.Boundary.Chart.Site F K L A δ →
+    2 ≤ j →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Dar.Boundary.Chart.Site.Law F K L A η 0 f →
+            MeasurableSet D →
+              D ⊆ A →
+                (∀ u ∈ D, x ∈ F.domain K L u) →
+                  (∀ u ∈ D, 0 < f (u, x)) →
+                    ∀ᵐ (u : ↑(Dar.Competitor.U n)) ∂η,
+                      u ∈ D →
+                        Dar.Sections.SmallMean (F.sectionBase K L u x) (F.sectionHeight K L u x)
+                            (fderiv ℝ (F.sectionTilt K L u x)) 0 ∧
+                          Dar.Sections.SmallMean (F.sectionBase K L u x) (F.sectionHeight K L u x)
+                            (((fun v => F.graphPoint K L v x - F.graphPoint K L u x) '' D).indicator fun x => 1) 0
+@Dar.Forms.Projective.Pole.smooth_domain : ∀ {W : Type} [inst : NormedAddCommGroup W] [inst_1 : InnerProductSpace ℝ W]
+  [inst_2 : FiniteDimensional ℝ W] {n k : ℕ} [inst_3 : Fact (Module.finrank ℝ W = n + 1 + 1)]
+  (o : Orientation ℝ W (Fin (n + 1 + 1))) {A : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere W)} {H Z : W → ℝ}
+  {t p : ℝ} (hH : Dar.Forms.Projective.Support H) (hZ : Dar.Forms.Projective.Support Z),
+  Dar.Forms.Projective.Pole.SmoothAway H →
+    Dar.Forms.Projective.Pole.SmoothAway Z →
+      ∀ (ht : 0 < t) (hA : ∀ (u : ↑(Metric.sphere 0 1)), 0 < Dar.Forms.Projective.onSphere (Z - H) u → u ∈ A),
+        p ∈ Set.Icc 0 1 →
+          ∀
+            (α :
+              TauCeti.SmoothForm (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1))))
+                (Dar.Vanishing.RadialSphere W) ℝ (k + 1)),
+            Dar.Forms.Projective.Pole.Absolute o H Z p t ↑α →
+              Dar.Forms.Projective.Pole.Absolute o H Z p t
+                  ↑((TauCeti.mextDerivₗ (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n + 1)))) (k + 1)) α) →
+                have S := Dar.Forms.Projective.Pole.exactCutoffs k hH hZ ht hA;
+                ∃ z, (Dar.Forms.Projective.Pole.asField α, z) ∈ Dar.Forms.Projective.Pole.domain o S H Z p t
+@Dar.Boundary.Chart.Site.segment : ∀ {n j : ℕ} [NeZero j] {F : Dar.Boundary.Chart.Frame n j}
+  {K L Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ} {A : Set ↑(Dar.Competitor.U n)} {δ : ℝ}
+  {η : MeasureTheory.Measure ↑(Dar.Competitor.U n)} {f : ↑(Dar.Competitor.U n) × ℝ × ↥F.Vᗮ → ℝ},
+  Dar.Boundary.Chart.Site F K L A δ →
+    2 ≤ j →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          Dar.Boundary.Chart.Site.Law F K L A η 0 f →
+            Dar.Boundary.Chart.Site.Traces F K L A η f → Dar.Boundary.Chart.Site.SegmentLaw F K L A η f
+Dar.Boundary.Chart.midpoint_input : ∀ (n : ℕ) [inst : NeZero n], Dar.Boundary.Chart.MidpointInput n
+@Dar.Boundary.common_charts : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ},
+  2 ≤ n → w ∈ Set.Ioo 0 1 → Dar.Boundary.CommonCharts n w
+@Dar.Boundary.curvature_mean : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ},
+  2 ≤ n → w ∈ Set.Ioo 0 1 → Dar.Boundary.CommonMean n w
+@Dar.Boundary.sum_lower : ∀ {n : ℕ} [inst : NeZero n] {w : ℝ}, 2 ≤ n → 1 / 2 < w → w < 1 → Dar.Boundary.SumLower n w
+@Dar.Boundary.Intersection.Match.differential : ∀ {n : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {t r β : ℝ}
+  {x y o : Dar.Competitor.E n} {u v : ↑(Dar.Competitor.U n)} {b : ℝ} [NeZero n],
+  Dar.Boundary.Intersection.Match K L C o β u v x y b →
+    ↑C = ↑K ∩ ↑L →
+      0 < t →
+        L = Y + t • ConvexBody.unitBall n →
+          o ∈ interior ↑C →
+            1 ≤ β →
+              0 < r →
+                DifferentiableAt ℝ (Dar.Boundary.Intersection.transfer C Y t) (x + r • ↑u) →
+                  DifferentiableAt ℝ (Dar.Boundary.gauss C) (x + r • ↑u) →
+                    ∀ (w : Dar.Competitor.E n),
+                      t * b * ‖(fderiv ℝ (Dar.Boundary.Intersection.transfer C Y t) (x + r • ↑u)) w‖ ^ 2 ≤
+                        2 * inner ℝ ((Dar.Boundary.shape C (x + r • ↑u)) w) w
+@Dar.Boundary.Intersection.transfer_ae_joint : ∀ {n : ℕ} {C : ConvexBody (Dar.Competitor.E n)} {r : ℝ}
+  [inst : NeZero n],
+  2 ≤ n →
+    0 < r →
+      (interior ↑(C + r • ConvexBody.unitBall n)).Nonempty →
+        ∀ (Y : ConvexBody (Dar.Competitor.E n)) (t : ℝ),
+          ∀ᵐ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) ∂Dar.Boundary.joint (C + r • ConvexBody.unitBall n),
+            DifferentiableAt ℝ (Dar.Boundary.Intersection.transfer C Y t) z.2
+@Dar.Vanishing.normal_glue : ∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {m k : ℕ} [inst_3 : Fact (Module.finrank ℝ V = m + 1)]
+  {A B : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere V)} {S : Set (Dar.Vanishing.RadialSphere V)} (i : A ≤ B)
+  (hk : 1 ≤ k) (η : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥B) k))
+  (ξ : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥A) k)),
+  (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥A) hk) ξ =
+      (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥B) hk) η ∘ₗ
+        (Dar.Vanishing.singular (Dar.Vanishing.RadialSphere V)).induced k ⋯ →
+    IsCompact S →
+      S ⊆ ↑A →
+        ∃ φ,
+          (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥B) hk) φ =
+              (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↥B) hk) η ∧
+            Set.EqOn (Dar.Vanishing.normalVector φ) (Dar.Vanishing.normalVector ξ) S
+@Dar.Vanishing.normal_infimum : ∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] {m k : ℕ} [inst_3 : Fact (Module.finrank ℝ V = m + 1)]
+  {A B : TopologicalSpace.Opens (Dar.Vanishing.RadialSphere V)} {S : Set (Dar.Vanishing.RadialSphere V)} (i : A ≤ B)
+  (hk : 1 ≤ k) (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥B)),
+  IsCompact S →
+    S ⊆ ↑A →
+      ∀ (E : (Dar.Vanishing.RadialSphere V → ↥(⋀[ℝ]^k V)) → ENNReal),
+        (∀ (v w : Dar.Vanishing.RadialSphere V → ↥(⋀[ℝ]^k V)), Set.EqOn v w S → E v = E w) → ⨅ v, E ↑v = ⨅ w, E ↑w
+def Dar.Boundary.Smoothing.LocalComparison : {n : ℕ} →
+  [NeZero n] →
+    [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] →
+      ConvexBody (Dar.Competitor.E n) →
+        ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → Prop :=
+fun {n} [NeZero n] [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] H Z Y X =>
+  ∀ {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)},
+    (∀ (u : ↑(Dar.Competitor.U n)), 0 < Dar.Boundary.Smoothing.gap H Z u → u ∈ A) →
+      ∀ {k : ℕ} (hk : 1 ≤ k),
+        k ≤ n - 3 →
+          ∀ (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)) {S : Set ↑(Dar.Competitor.U n)},
+            IsCompact S →
+              (∀ u ∈ S, 0 < Dar.Boundary.Smoothing.gap H Z u) →
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    ∃ T,
+                      IsCompact T ∧
+                        S ⊆ T ∧
+                          (∀ u ∈ T, 0 < Dar.Boundary.Smoothing.gap H Z u) ∧
+                            ∀
+                              (η :
+                                ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A)
+                                    k)),
+                              (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A) hk)
+                                    η =
+                                  φ →
+                                Dar.Boundary.Smoothing.minimum Z X (Dar.Boundary.Smoothing.gap H Z) S hk φ ≤
+                                  ENNReal.ofReal (1 + δ) *
+                                    ENNReal.ofReal
+                                      (Dar.Boundary.Smoothing.action H Y
+                                        (fun u => Dar.Boundary.Smoothing.gap H Z u ^ (k + 1)) T
+                                        (Dar.Vanishing.normalVector η))
+@Dar.Boundary.Intersection.Match.pullback : ∀ {k n : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {t r β b f : ℝ}
+  {x y o : Dar.Competitor.E n} {u v : ↑(Dar.Competitor.U n)} [NeZero n],
+  Dar.Boundary.Intersection.Match K L C o β u v x y b →
+    ↑C = ↑K ∩ ↑L →
+      0 < t →
+        L = Y + t • ConvexBody.unitBall n →
+          o ∈ interior ↑C →
+            1 ≤ β →
+              0 < r →
+                DifferentiableAt ℝ (Dar.Boundary.Intersection.transfer C Y t) (x + r • ↑u) →
+                  DifferentiableAt ℝ (Dar.Boundary.gauss C) (x + r • ↑u) →
+                    0 < f →
+                      f ≤ Dar.Boundary.Intersection.gap K C o β u →
+                        ∀ (ω z : ↥(⋀[ℝ]^k (Dar.Competitor.E n))),
+                          f ^ (k + 1) *
+                              inner ℝ ω
+                                  ((exteriorPower.map k
+                                      ↑(fderiv ℝ (Dar.Boundary.Intersection.transfer C Y t) (x + r • ↑u)))
+                                    z) ^
+                                2 ≤
+                            f * (2 / t * Dar.Boundary.Intersection.gap K C o β v) ^ k * ‖ω‖ ^ 2 *
+                              inner ℝ ((exteriorPower.map k ↑(Dar.Boundary.shape C (x + r • ↑u))) z) z
+@Dar.Boundary.Intersection.Match.join : ∀ {n : ℕ} {K L C : ConvexBody (Dar.Competitor.E n)} {β : ℝ}
+  {x y o : Dar.Competitor.E n} {u v : ↑(Dar.Competitor.U n)} {b : ℝ},
+  Dar.Boundary.Intersection.Match K L C o β u v x y b →
+    o ∈ interior ↑C →
+      1 ≤ β →
+        ∀ (a d : ℝ),
+          0 ≤ a →
+            0 ≤ d → 0 < a + d → ∃ w, 0 < Dar.Boundary.Intersection.gap K C o β w ∧ ∃ c, 0 < c ∧ a • ↑u + d • ↑v = c • ↑w
+@Dar.Boundary.Intersection.vanishing_area : ∀ {n : ℕ} {C : ConvexBody (Dar.Competitor.E n)} [inst : NeZero n],
+  2 ≤ n →
+    (interior ↑C).Nonempty →
+      ∀ {S : Set ↑(Dar.Competitor.U n)},
+        MeasurableSet S →
+          (Dar.Boundary.joint C) (Prod.fst ⁻¹' S) = 0 →
+            Filter.Tendsto (fun r => (Dar.Boundary.joint (C + r • ConvexBody.unitBall n)).real (Prod.fst ⁻¹' S))
+              (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+@Dar.Boundary.tendsto_field_patch : ∀ {n k : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ} [inst : NeZero n],
+  2 ≤ n →
+    ↑C = ↑K ∩ ↑L →
+      0 ∈ interior ↑C →
+        0 < s →
+          L = Y + s • ConvexBody.unitBall n →
+            ∀ (f : ↑(Dar.Competitor.U n) → ℝ),
+              Measurable f →
+                (∃ b, ∀ (u : ↑(Dar.Competitor.U n)), ‖f u‖ ≤ b) →
+                  ∀ (v : ↑(Dar.Competitor.U n) → Dar.Boundary.Blade n k),
+                    Continuous v →
+                      Filter.Tendsto
+                        (fun t =>
+                          ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' Dar.Boundary.sectorL K L C,
+                            f z.1 *
+                              inner ℝ ((Dar.Boundary.curvature C k z.2) (v z.1))
+                                (v z.1) ∂Dar.Boundary.joint (C + t • ConvexBody.unitBall n))
+                        (nhdsWithin 0 (Set.Ioi 0))
+                        (nhds
+                          (∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.snd ⁻¹' interior ↑K,
+                            f z.1 * inner ℝ ((Dar.Boundary.curvature Y k z.2) (v z.1)) (v z.1) ∂Dar.Boundary.joint L))
+@Dar.Boundary.Intersection.tendsto_majorant : ∀ {n : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {t : ℝ} {k : ℕ}
+  {J : Set ↑(Dar.Competitor.U n)} {g : ↑(Dar.Competitor.U n) → ℝ} {ω : ↑(Dar.Competitor.U n) → Dar.Boundary.Blade n k}
+  [inst : NeZero n],
+  2 ≤ n →
+    ↑C = ↑K ∩ ↑L →
+      0 ∈ interior ↑C →
+        0 < t →
+          L = Y + t • ConvexBody.unitBall n →
+            (Dar.Boundary.joint C) (Prod.fst ⁻¹' Dar.Boundary.Intersection.edge K L C) = 0 →
+              MeasurableSet J →
+                Continuous g →
+                  Continuous ω →
+                    ∀ (M : ℝ),
+                      Filter.Tendsto
+                        (fun r =>
+                          ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n),
+                            Dar.Boundary.Intersection.majorant K L C J g ω M
+                              z ∂Dar.Boundary.joint (C + r • ConvexBody.unitBall n))
+                        (nhdsWithin 0 (Set.Ioi 0))
+                        (nhds
+                          (∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' J,
+                            Dar.Boundary.Intersection.density Y g ω
+                              z ∂(Dar.Boundary.joint L).restrict (Prod.snd ⁻¹' interior ↑K)))
+@Dar.Boundary.Intersection.Estimates.local : ∀ {n : ℕ} {K L C Y : ConvexBody (Dar.Competitor.E n)} {t β : ℝ}
+  {o : Dar.Competitor.E n} [inst : NeZero n] [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] {k : ℕ}
+  {X : ConvexBody (Dar.Competitor.E n)} {s ε : ℝ} {S : Set ↑(Dar.Competitor.U n)},
+  Dar.Boundary.Intersection.Estimates n →
+    2 ≤ n →
+      ↑C = ↑K ∩ ↑L →
+        0 ∈ interior ↑C →
+          (Dar.Boundary.joint C) (Prod.fst ⁻¹' Dar.Boundary.Intersection.edge K L C) = 0 →
+            0 < s →
+              K = X + s • ConvexBody.unitBall n →
+                0 < t →
+                  L = Y + t • ConvexBody.unitBall n →
+                    o ∈ interior ↑C →
+                      1 ≤ β →
+                        ∀ (hk : 1 ≤ k),
+                          k ≤ n - 3 →
+                            ∀ {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)},
+                              A = Dar.Boundary.Intersection.domain K C o β →
+                                ∀ (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)),
+                                  IsCompact S →
+                                    S ⊆ ↑A →
+                                      0 < ε →
+                                        ∃ J,
+                                          IsCompact J ∧
+                                            J ⊆ ↑A ∧
+                                              ∀
+                                                (η :
+                                                  ↥(TauCeti.closedForms
+                                                      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A)
+                                                      k)),
+                                                (Dar.Vanishing.periods
+                                                        (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A)
+                                                        hk)
+                                                      η =
+                                                    φ →
+                                                  Dar.Boundary.Smoothing.minimum K X
+                                                      (Dar.Boundary.Intersection.gap K C o β) S hk φ ≤
+                                                    ENNReal.ofReal (β ^ (n - 1 - k) + ε) *
+                                                      ENNReal.ofReal
+                                                        (∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in
+                                                          Prod.fst ⁻¹' J,
+                                                          Dar.Boundary.Intersection.density Y
+                                                            (Dar.Boundary.Intersection.gap K C o β)
+                                                            (Dar.Vanishing.normalVector η)
+                                                            z ∂(Dar.Boundary.joint L).restrict
+                                                            (Prod.snd ⁻¹' interior ↑K))
+@Dar.Boundary.Smoothing.minimum_of_mixed : ∀ {n k : ℕ} [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] {H Y : ConvexBody (Dar.Competitor.E n)}
+  {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)} {s : ℝ} {T J : Set ↑(Dar.Competitor.U n)}
+  {q f : ↑(Dar.Competitor.U n) → ℝ},
+  2 ≤ n →
+    0 < s →
+      H = Y + s • ConvexBody.unitBall n →
+        (interior ↑H).Nonempty →
+          ∀ (hk : 1 ≤ k) (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)),
+            IsCompact T →
+              Continuous q →
+                (∀ (u : ↑(Dar.Competitor.U n)), 0 ≤ q u) →
+                  IsCompact J →
+                    J ⊆ ↑A →
+                      Set.EqOn q 0 Jᶜ →
+                        (∀ u ∈ T, q u = f u ^ (k + 1)) →
+                          ∀ {B C : ℝ},
+                            0 ≤ B →
+                              (∀
+                                  (ξ :
+                                    ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A)
+                                        k))
+                                  (ε : ℝ),
+                                  0 < ε →
+                                    ∃ η,
+                                      (Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1))))
+                                              (↥A) hk)
+                                            η =
+                                          φ ∧
+                                        Dar.Boundary.Smoothing.action H Y q Set.univ (Dar.Vanishing.normalVector η) ≤
+                                            C ∧
+                                          ∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n),
+                                              Dar.Boundary.Smoothing.mixed Y q η ξ z ∂Dar.Boundary.joint H ≤
+                                            √(B *
+                                                  Dar.Boundary.Smoothing.action H Y q Set.univ
+                                                    (Dar.Vanishing.normalVector ξ)) +
+                                              ε) →
+                                Dar.Boundary.Smoothing.minimum H Y f T hk φ ≤ ENNReal.ofReal B
+@Dar.Boundary.Smoothing.smoothEstimate : ∀ {m : ℕ}
+  [inst : Fact (Module.finrank ℝ (Dar.Competitor.E (m + 1 + 1)) = m + 1 + 1)] [NeZero m]
+  (o : Orientation ℝ (Dar.Competitor.E (m + 1 + 1)) (Fin (m + 1 + 1))), Dar.Boundary.Smoothing.SmoothEstimate o
+@Dar.Boundary.Smoothing.local_comparison : ∀ {m : ℕ}
+  [inst : Fact (Module.finrank ℝ (Dar.Competitor.E (m + 1 + 1)) = m + 1 + 1)]
+  {o : Orientation ℝ (Dar.Competitor.E (m + 1 + 1)) (Fin (m + 1 + 1))}
+  {H Z B C : ConvexBody (Dar.Competitor.E (m + 1 + 1))} {s t : ℝ},
+  Dar.Boundary.Smoothing.SmoothEstimate o →
+    0 < s →
+      H = B + s • ConvexBody.unitBall (m + 1 + 1) →
+        0 < t →
+          Z = C + t • ConvexBody.unitBall (m + 1 + 1) →
+            0 ∈ interior ↑H → Dar.Boundary.Smoothing.LowerStable Z C t → Dar.Boundary.Smoothing.LocalComparison H Z B C
+def Dar.Boundary.Smoothing.LowerStable : {n : ℕ} →
+  [NeZero n] →
+    [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] →
+      ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → ℝ → Prop :=
+fun {n} [NeZero n] [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] Z X t =>
+  ∀ {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)} {k : ℕ} (hk : 1 ≤ k),
+    k ≤ n - 3 →
+      ∀ (φ : Module.Dual ℝ (Dar.Vanishing.singularGroup k ↥A)) {f : ↑(Dar.Competitor.U n) → ℝ},
+        Continuous f →
+          ∀ {S J : Set ↑(Dar.Competitor.U n)},
+            IsCompact S →
+              IsCompact J →
+                S ⊆ interior J →
+                  J ⊆ ↑A →
+                    (∀ u ∈ J, 0 < f u) →
+                      ∀ (b : ℝ),
+                        0 < b →
+                          ENNReal.ofReal b < Dar.Boundary.Smoothing.minimum Z X f S hk φ →
+                            ∃ ε,
+                              0 < ε ∧
+                                ∀ (X' : ConvexBody (Dar.Competitor.E n)) (t' : ℝ) (g : ↑(Dar.Competitor.U n) → ℝ),
+                                  dist X' X < ε →
+                                    0 < t' →
+                                      |t' - t| < ε →
+                                        Continuous g →
+                                          (∀ (u : ↑(Dar.Competitor.U n)), |g u - f u| < ε) →
+                                            (X' + t' • ConvexBody.unitBall n).IsC2Plus →
+                                              Dar.Forms.Projective.Pole.SmoothAway
+                                                  (X' + t' • ConvexBody.unitBall n).innerSupportFun →
+                                                ENNReal.ofReal b ≤
+                                                  Dar.Boundary.Smoothing.minimum (X' + t' • ConvexBody.unitBall n) X' g
+                                                    J hk φ
+def Dar.Boundary.Smoothing.PullbackApproximation : {n : ℕ} →
+  [NeZero n] →
+    [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] →
+      ConvexBody (Dar.Competitor.E n) → ConvexBody (Dar.Competitor.E n) → Prop :=
+fun {n} [NeZero n] [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] H Y =>
+  ∀ {A D : TopologicalSpace.Opens ↑(Dar.Competitor.U n)},
+    D ≤ A →
+      ∀ {k : ℕ} (hk : 1 ≤ k),
+        k ≤ n - 3 →
+          ∀ {T : Set ↑(Dar.Competitor.U n)},
+            IsCompact T →
+              T ⊆ ↑D →
+                ∀ {f : ↑(Dar.Competitor.U n) → ℝ},
+                  Continuous f →
+                    (∀ u ∈ D, 0 < f u) →
+                      ∀ (η : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A) k))
+                        (v : Dar.Competitor.E n → Dar.Competitor.E n) (V : Dar.Competitor.E n → ↑(Dar.Competitor.U n)),
+                        (∃ M, LipschitzWith M v) →
+                          (∀ z ∈ Dar.Boundary.bundle H,
+                              z.1 ∈ D →
+                                ↑(V z.2) = v z.2 ∧
+                                  ∀ (a b : ℝ),
+                                    0 ≤ a → 0 ≤ b → 0 < a + b → ∃ u ∈ A, ∃ c, 0 < c ∧ a • ↑z.1 + b • v z.2 = c • ↑u) →
+                            ∀ (g : ↑(Dar.Competitor.U n) × Dar.Competitor.E n → ℝ),
+                              (∀ (J : Set ↑(Dar.Competitor.U n)),
+                                  IsCompact J →
+                                    J ⊆ ↑D → MeasureTheory.IntegrableOn g (Prod.fst ⁻¹' J) (Dar.Boundary.joint H)) →
+                                (∀ᵐ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) ∂Dar.Boundary.joint H,
+                                    z.1 ∈ D →
+                                      0 ≤ g z ∧
+                                        DifferentiableAt ℝ v z.2 ∧
+                                          ∀ (ξ : Dar.Boundary.Blade n k),
+                                            f z.1 ^ (k + 1) *
+                                                inner ℝ (Dar.Vanishing.normalVector η (V z.2))
+                                                    ((exteriorPower.map k ↑(fderiv ℝ v z.2)) ξ) ^
+                                                  2 ≤
+                                              g z * inner ℝ ((Dar.Boundary.curvature Y k z.2) ξ) ξ) →
+                                  Dar.Boundary.Smoothing.minimum H Y f T hk
+                                      ((Dar.Vanishing.periods (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1))))
+                                          (↥A) hk)
+                                        η) ≤
+                                    ENNReal.ofReal
+                                      (∫ (z : ↑(Dar.Competitor.U n) × Dar.Competitor.E n) in Prod.fst ⁻¹' T,
+                                        g z ∂Dar.Boundary.joint H)
+structure Dar.Boundary.Smoothing.Limits (n : ℕ) [NeZero n] [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] :
+  Prop
+number of parameters: 3
+fields:
+  Dar.Boundary.Smoothing.Limits.lower : ∀ {Z X : ConvexBody (Dar.Competitor.E n)} {t : ℝ},
+      0 < t → Z = X + t • ConvexBody.unitBall n → 0 ∈ interior ↑Z → Dar.Boundary.Smoothing.LowerStable Z X t
+  Dar.Boundary.Smoothing.Limits.upper : ∀ {C : ConvexBody (Dar.Competitor.E n)} {r : ℝ},
+      0 ∈ interior ↑C → 0 < r → Dar.Boundary.Smoothing.PullbackApproximation (C + r • ConvexBody.unitBall n) C
+constructor:
+  Dar.Boundary.Smoothing.Limits.mk {n : ℕ} [NeZero n] [Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)]
+    (lower :
+      ∀ {Z X : ConvexBody (Dar.Competitor.E n)} {t : ℝ},
+        0 < t → Z = X + t • ConvexBody.unitBall n → 0 ∈ interior ↑Z → Dar.Boundary.Smoothing.LowerStable Z X t)
+    (upper :
+      ∀ {C : ConvexBody (Dar.Competitor.E n)} {r : ℝ},
+        0 ∈ interior ↑C → 0 < r → Dar.Boundary.Smoothing.PullbackApproximation (C + r • ConvexBody.unitBall n) C) :
+    Dar.Boundary.Smoothing.Limits n
+@Dar.local_of_estimates : ∀ {n : ℕ} [inst : NeZero n] {w ε : ℝ} {K₀ L₀ A B : ConvexBody (Dar.Competitor.E n)} {s t : ℝ},
+  4 ≤ n →
+    (∀ [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)], Dar.Boundary.Intersection.Estimates n) →
+      ∀ (P : Dar.Boundary.RegularPair w ε K₀ L₀),
+        0 < s →
+          P.K = A + s • ConvexBody.unitBall n → 0 < t → P.L = B + t • ConvexBody.unitBall n → P.LocalMonotonicity A B
+Dar.Remaining.of_limits : (∀ {n : ℕ} [inst : NeZero n]
+    [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)], 4 ≤ n → Dar.Boundary.Smoothing.Limits n) →
+  Dar.Remaining
+@Dar.Gibbs.smooth_lip : ∀ {n : ℕ} {Γ : Dar.Competitor.E n → Dar.Competitor.E n} {K : NNReal},
+  LipschitzWith K Γ →
+    ∃ f,
+      (∀ (i : ℕ), ContDiff ℝ (↑⊤) (f i)) ∧
+        (∀ (i : ℕ), LipschitzWith K (f i)) ∧
+          TendstoUniformly f Γ Filter.atTop ∧
+            ∀ (x : Dar.Competitor.E n),
+              DifferentiableAt ℝ Γ x → Filter.Tendsto (fun i => fderiv ℝ (f i) x) Filter.atTop (nhds (fderiv ℝ Γ x))
+@Dar.Gibbs.factor_integral : ∀ {n : ℕ} {F : Dar.Competitor.E n → ℝ} {A : Dar.Competitor.E n →L[ℝ] Dar.Competitor.E n}
+  {h C : ℝ} {S : Set (Dar.Competitor.E n)},
+  ConvexOn ℝ Set.univ F →
+    Differentiable ℝ F →
+      (∃ L, LipschitzWith L (gradient F)) →
+        A.IsPositive →
+          A.IsInvertible →
+            0 < h →
+              0 < C →
+                ∀ (w v : Dar.Competitor.E n),
+                  MeasurableSet S →
+                    (∀ x ∈ S, ‖A.inverse (x - w)‖ ≤ C) →
+                      (∀ x ∈ S, ‖A (gradient F x - v)‖ ≤ C * h) →
+                        have f := fun x => Dar.Gibbs.factor A (fderiv ℝ (gradient F) x) h;
+                        MeasureTheory.IntegrableOn f S MeasureTheory.volume ∧
+                          (∀ (x : Dar.Competitor.E n), 0 ≤ f x) ∧
+                            ∫ (x : Dar.Competitor.E n) in S, f x ≤
+                              (2 * C) ^ n * MeasureTheory.volume.real (Metric.closedBall 0 1) * A.det
+@Dar.Gibbs.Potential.charge_bound : ∀ {n : ℕ} {F : Dar.Competitor.E n → ℝ} [NeZero n],
+  Dar.Gibbs.Potential F →
+    ∀ (R : ℝ),
+      ∃ C,
+        0 < C ∧
+          ∀ (J : Set (Dar.Competitor.E n)),
+            MeasurableSet J →
+              J ⊆ Metric.closedBall 0 R →
+                ∀ h ∈ Set.Ioc 0 1,
+                  MeasureTheory.IntegrableOn (Dar.Gibbs.charge F h) J MeasureTheory.volume ∧
+                    ∫ (y : Dar.Competitor.E n) in J, Dar.Gibbs.charge F h y ≤ C
+@Dar.Gibbs.Potential.segment_integral : ∀ {n : ℕ} {F : Dar.Competitor.E n → ℝ} {h : ℝ} {S : Set (Dar.Competitor.E n)}
+  [NeZero n],
+  Dar.Gibbs.Potential F →
+    0 < h →
+      ∀ {z : Dar.Competitor.E n},
+        ‖z‖ ≤ Dar.Gibbs.smallRadius n →
+          ∀ {s : ℝ},
+            s ∈ Set.Icc 0 (1 / 2) →
+              MeasurableSet S →
+                ∀ {g : Dar.Competitor.E n → ℝ},
+                  Measurable g →
+                    (∀ (x : Dar.Competitor.E n), 0 ≤ g x) →
+                      MeasureTheory.Integrable g MeasureTheory.volume →
+                        MeasureTheory.IntegrableOn (fun y => g ((1 - s) • y + s • Dar.Gibbs.T F h z (gradient F y))) S
+                            MeasureTheory.volume ∧
+                          ∫ (y : Dar.Competitor.E n) in S, g ((1 - s) • y + s • Dar.Gibbs.T F h z (gradient F y)) ≤
+                            2 ^ n * ∫ (x : Dar.Competitor.E n), g x
+Dar.Gibbs.weak_homotopy : ∀ (n k : ℕ), Dar.Gibbs.WeakHomotopy n k
+Dar.Gibbs.weighted_homotopy : ∀ (n k : ℕ) {J U : Set (Dar.Competitor.E n)},
+  IsCompact J →
+    IsOpen U →
+      ∀ {Γ Q : Dar.Competitor.E n → Dar.Competitor.E n} {K : NNReal},
+        LipschitzWith K Γ →
+          LocallyLipschitz Q →
+            (∀ s ∈ Set.Icc 0 1, ∀ y ∈ J, Γ (Dar.Gibbs.linearPath Q s y) ∈ U) →
+              (∀ᵐ (y : Dar.Competitor.E n) ∂MeasureTheory.volume.restrict J, DifferentiableAt ℝ Γ y) →
+                (∀ᵐ (y : Dar.Competitor.E n) ∂MeasureTheory.volume.restrict J, DifferentiableAt ℝ Γ (Q y)) →
+                  (∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 1),
+                      ∀ᵐ (y : Dar.Competitor.E n) ∂MeasureTheory.volume.restrict J,
+                        DifferentiableAt ℝ Γ (Dar.Gibbs.linearPath Q s y)) →
+                    ∀ (β : Dar.Competitor.E n → Dar.Competitor.E n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
+                      ContDiffOn ℝ (↑⊤) β U →
+                        (∀ x ∈ U, extDeriv β x = 0) →
+                          ∀ (φ : Dar.Competitor.E n → ℝ),
+                            ContDiff ℝ (↑⊤) φ →
+                              tsupport φ ⊆ J →
+                                ∀ (ψ : Dar.Competitor.E n → ℝ) {L : NNReal},
+                                  LipschitzWith L ψ →
+                                    ∀ (e : Fin (k + 2) → Dar.Competitor.E n),
+                                      ∫ (y : Dar.Competitor.E n) in J,
+                                          φ y *
+                                            ∑ i,
+                                              (-1) ^ ↑i * (fderiv ℝ ψ y) (e i) *
+                                                ((Dar.Gibbs.weakPull Γ β (Q y)) (⇑(fderiv ℝ Q y) ∘ e ∘ i.succAbove) -
+                                                  (Dar.Gibbs.weakPull Γ β y) (e ∘ i.succAbove)) =
+                                        ∫ (s : ℝ) in Set.Icc 0 1,
+                                          ∫ (y : Dar.Competitor.E n) in J,
+                                            ∑ i,
+                                              (-1) ^ ↑i * (fderiv ℝ φ y) (e i) *
+                                                ∑ j,
+                                                  (-1) ^ ↑j * (fderiv ℝ ψ y) ((e ∘ i.succAbove) j) *
+                                                    (Dar.Gibbs.weakPull Γ β (Dar.Gibbs.linearPath Q s y))
+                                                      (Fin.cons (Q y - y)
+                                                        (⇑(Dar.Gibbs.linearPart Q s y) ∘ e ∘ i.succAbove ∘ j.succAbove))
+@Dar.Boundary.gauge_integral : ∀ {n : ℕ} [inst : NeZero n] {K Y : ConvexBody (Dar.Competitor.E n)} {a b s : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          0 < a →
+            ∀ {g : Dar.Competitor.E n → ℝ},
+              a ≤ b →
+                MeasureTheory.IntegrableOn g (Dar.Boundary.gaugeBand K a b) MeasureTheory.volume →
+                  MeasureTheory.Integrable (fun p => g (p.2 • p.1))
+                      ((Dar.Boundary.surf K).prod (MeasureTheory.volume.restrict (Set.Icc a b))) ∧
+                    ∫ (y : Dar.Competitor.E n) in Dar.Boundary.gaugeBand K a b, g y =
+                      ∫ (x : Dar.Competitor.E n),
+                        ∫ (t : ℝ) in Set.Icc a b,
+                          inner ℝ (↑(Dar.Boundary.normal K x)) x * t ^ (n - 1) * g (t • x) ∂Dar.Boundary.surf K
+@Dar.Boundary.ψ_integral : ∀ {n : ℕ} [inst : NeZero n] {K Y : ConvexBody (Dar.Competitor.E n)} {a b s : ℝ},
+  2 ≤ n →
+    0 ∈ interior ↑K →
+      0 < s →
+        K = Y + s • ConvexBody.unitBall n →
+          0 < a →
+            ∀ {g : Dar.Competitor.E n → ℝ},
+              a ≤ b →
+                MeasureTheory.IntegrableOn g (Dar.Boundary.annulus K a b) MeasureTheory.volume →
+                  MeasureTheory.Integrable (fun p => g (Dar.Boundary.ψ K p.1 p.2))
+                      ((Dar.Boundary.surf K).prod (MeasureTheory.volume.restrict (Set.Icc a b))) ∧
+                    ∫ (y : Dar.Competitor.E n) in Dar.Boundary.annulus K a b, g y =
+                      ∫ (x : Dar.Competitor.E n),
+                        ∫ (t : ℝ) in Set.Icc a b,
+                          inner ℝ (↑(Dar.Boundary.normal K x)) x ^ (n + 1) * t ^ (n - 1) *
+                            g (Dar.Boundary.ψ K x t) ∂Dar.Boundary.surf K
+@Dar.Boundary.Smoothing.ray_energy : ∀ {n k : ℕ} [inst : NeZero n] {K Y : ConvexBody (Dar.Competitor.E n)}
+  {x : Dar.Competitor.E n} {s t : ℝ} {Γ v : Dar.Competitor.E n → Dar.Competitor.E n},
+  0 ∈ interior ↑K →
+    0 < s →
+      K = Y + s • ConvexBody.unitBall n →
+        x ∈ frontier ↑K →
+          0 < t →
+            ∀ [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)]
+              {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)},
+              Γ =ᶠ[nhds (t • x)] v ∘ Dar.Boundary.radial K →
+                DifferentiableAt ℝ v x →
+                  DifferentiableAt ℝ (Dar.Boundary.gauss Y) x →
+                    ∀ (a : ↥A)
+                      (η : ↥(TauCeti.closedForms (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A) k))
+                      {u : ↑(Dar.Competitor.U n)},
+                      u ∈ A →
+                        ↑u = v x →
+                          ∀ {f g : ℝ},
+                            0 < f →
+                              0 ≤ g →
+                                (∀ (ξ : Dar.Boundary.Blade n k),
+                                    f ^ (k + 1) *
+                                        inner ℝ (Dar.Vanishing.normalVector η u)
+                                            ((exteriorPower.map k ↑(fderiv ℝ v x)) ξ) ^
+                                          2 ≤
+                                      g * inner ℝ ((Dar.Boundary.curvature Y k x) ξ) ξ) →
+                                  ∀ {G : Dar.Competitor.E n → ℝ},
+                                    g / f ^ (k + 1) * (inner ℝ (↑(Dar.Boundary.normal K x)) x / t ^ 2) ^ k ≤ G (t • x) →
+                                      Dar.Gibbs.EnergyAt (Dar.Boundary.potential K)
+                                        (Dar.Gibbs.weakPull Γ (Dar.Vanishing.pull a η)) G (t • x)
+Dar.Boundary.Smoothing.ray_integral : ∀ (n k : ℕ) [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)],
+  2 ≤ n →
+    1 ≤ k →
+      k ≤ n - 3 →
+        ∀ {r R a b : ℝ},
+          0 < r →
+            0 < R →
+              0 < a →
+                a < b →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ {K Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ},
+                        r ≤ s →
+                          K = Y + s • ConvexBody.unitBall n →
+                            Metric.ball 0 r ⊆ ↑K →
+                              ↑K ⊆ Metric.closedBall 0 R →
+                                K.IsC2Plus →
+                                  Dar.Forms.Projective.Pole.SmoothAway K.innerSupportFun →
+                                    ∀ {A : TopologicalSpace.Opens ↑(Dar.Competitor.U n)}
+                                      {D : Set ↑(Dar.Competitor.U n)},
+                                      IsCompact D →
+                                        D ⊆ ↑A →
+                                          ∀ (a₀ : ↥A)
+                                            (η :
+                                              ↥(TauCeti.closedForms
+                                                  (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (n - 1)))) (↥A) k)),
+                                            ∃ g,
+                                              Measurable g ∧
+                                                (∀ (y : Dar.Competitor.E n), 0 ≤ g y) ∧
+                                                  MeasureTheory.Integrable g MeasureTheory.volume ∧
+                                                    ∫ (y : Dar.Competitor.E n), g y ≤
+                                                        C *
+                                                          Dar.Boundary.Smoothing.action K Y (fun x => 1) D
+                                                            (Dar.Vanishing.normalVector η) ∧
+                                                      ∀ᵐ (y : Dar.Competitor.E n),
+                                                        y ∈ Dar.Boundary.Smoothing.rayDomain K a b D →
+                                                          Dar.Gibbs.EnergyAt (Dar.Boundary.potential K)
+                                                            (Dar.Boundary.Smoothing.rayForm K a₀ η) g y
+Dar.Boundary.Smoothing.hasNeighborhood : ∀ (n : ℕ) [NeZero n], Dar.Boundary.Smoothing.HasNeighborhood n
+@Dar.Gibbs.Potential.trial_bound : ∀ {n k : ℕ} {F : Dar.Competitor.E n → ℝ} {J : Set (Dar.Competitor.E n)}
+  {φ g : Dar.Competitor.E n → ℝ} [NeZero n],
+  Dar.Gibbs.Potential F →
+    IsCompact J →
+      ContDiff ℝ (↑⊤) φ →
+        tsupport φ ⊆ J →
+          ∀ (e : Fin (k + 1) → Dar.Competitor.E n),
+            Measurable g →
+              (∀ (x : Dar.Competitor.E n), 0 ≤ g x) →
+                MeasureTheory.Integrable g MeasureTheory.volume →
+                  ∃ C,
+                    0 ≤ C ∧
+                      ∀ h ∈ Set.Ioc 0 1,
+                        ∀ {Γ : Dar.Competitor.E n → Dar.Competitor.E n} {K : NNReal},
+                          LipschitzWith K Γ →
+                            ∀ {U D : Set (Dar.Competitor.E n)},
+                              IsOpen U →
+                                Set.MapsTo Γ D U →
+                                  (∀ z ∈ Dar.Gibbs.noiseBall n,
+                                      ∀ s ∈ Set.Icc 0 1, ∀ y ∈ J, Dar.Gibbs.mix F h s y z ∈ D) →
+                                    ∀ (β : Dar.Competitor.E n → Dar.Competitor.E n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
+                                      ContDiffOn ℝ (↑⊤) β U →
+                                        (∀ x ∈ U, extDeriv β x = 0) →
+                                          (∀ᵐ (x : Dar.Competitor.E n),
+                                              x ∈ D → Dar.Gibbs.EnergyAt F (Dar.Gibbs.weakPull Γ β) g x) →
+                                            ‖Dar.Gibbs.trial F h (Dar.Gibbs.weakPull Γ β) φ e J‖ ≤ C * √h
+@Dar.Boundary.Smoothing.lower_stable : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] {s : ℝ} {Y : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    Dar.Boundary.Smoothing.FieldRegularity n →
+      0 < s →
+        0 ∈ interior ↑(Y + s • ConvexBody.unitBall n) →
+          Dar.Boundary.Smoothing.LowerStable (Y + s • ConvexBody.unitBall n) Y s
+Dar.Boundary.Smoothing.field_regularity : ∀ (n : ℕ) [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)], 2 ≤ n → Dar.Boundary.Smoothing.FieldRegularity n
+@Dar.Boundary.Smoothing.lower_stable_of_round : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)],
+  2 ≤ n →
+    ∀ {Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ},
+      0 < s →
+        0 ∈ interior ↑(Y + s • ConvexBody.unitBall n) →
+          Dar.Boundary.Smoothing.LowerStable (Y + s • ConvexBody.unitBall n) Y s
+@Dar.Boundary.Smoothing.pullbackApproximation : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)] {K Y : ConvexBody (Dar.Competitor.E n)} {s : ℝ},
+  2 ≤ n → 0 ∈ interior ↑K → 0 < s → K = Y + s • ConvexBody.unitBall n → Dar.Boundary.Smoothing.PullbackApproximation K Y
+@Dar.approximation_limits : ∀ {n : ℕ} [inst : NeZero n]
+  [inst_1 : Fact (Module.finrank ℝ (Dar.Competitor.E n) = n - 1 + 1)], 2 ≤ n → Dar.Boundary.Smoothing.Limits n
+Dar.local_energy_comparison : Dar.Remaining
+def Dar.anisotropicPerimeter : {n : ℕ} → Set (Dar.Space n) → Set (Dar.Space n) → ℝ :=
+fun {n} K L => derivWithin (fun t => MeasureTheory.volume.real (K + t • L)) (Set.Ici 0) 0
+@Dar.Bodies.first_variation : ∀ {n : ℕ} (P : Dar.Bodies n),
+  1 ≤ n →
+    HasDerivWithinAt (fun t => MeasureTheory.volume.real (P.K + t • P.L)) (↑n * Dar.Bodies.firstMixed P.K P.L)
+        (Set.Ici 0) 0 ∧
+      ∀ (a b : ℝ),
+        0 ≤ a → 0 ≤ b → Dar.Bodies.firstMixed (a • P.K) (b • P.L) = a ^ (n - 1) * b * Dar.Bodies.firstMixed P.K P.L
+@Dar.Bodies.perimeter_eq : ∀ {n : ℕ} (P : Dar.Bodies n),
+  1 ≤ n → Dar.anisotropicPerimeter P.K P.L = ↑n * Dar.Bodies.firstMixed P.K P.L
+@Dar.Bodies.normalized_perimeter : ∀ {n : ℕ} (P : Dar.Bodies n),
+  1 ≤ n →
+    ∀ {a b : ℝ},
+      0 < a →
+        0 < b →
+          Dar.anisotropicPerimeter P.K P.L / (↑n * a ^ (n - 1) * b) = Dar.Bodies.firstMixed (a⁻¹ • P.K) (b⁻¹ • P.L)
+@Dar.best_constant : ∀ {n : ℕ} {w : ℝ}, 1 / 2 < w → w < 1 → 1 ≤ n → (Dar.model.data w).D n = 1
+@Dar.dar : ∀ {n : ℕ}, 1 ≤ n → ∀ (P : Dar.Bodies n), P.Bound
+@Dar.dar_for_sets : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (K L : Set (Dar.Space n)),
+      IsCompact K →
+        IsCompact L →
+          Convex ℝ K →
+            Convex ℝ L →
+              (interior K).Nonempty →
+                (interior L).Nonempty →
+                  ∃ z,
+                    have M := MeasureTheory.volume.real (K ∩ Dar.shift z L);
+                    0 < M ∧
+                      (∀ (y : Dar.Space n), MeasureTheory.volume.real (K ∩ Dar.shift y L) ≤ M) ∧
+                        M ^ (↑n)⁻¹ + (MeasureTheory.volume.real K * MeasureTheory.volume.real L / M) ^ (↑n)⁻¹ ≤
+                          MeasureTheory.volume.real (K + L) ^ (↑n)⁻¹
+@Dar.fmp_for_sets : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (K L : Set (Dar.Space n)),
+      IsCompact K →
+        IsCompact L →
+          Convex ℝ K →
+            Convex ℝ L →
+              (interior K).Nonempty →
+                (interior L).Nonempty →
+                  have a := Dar.radius MeasureTheory.volume n K;
+                  have b := Dar.radius MeasureTheory.volume n L;
+                  have β := Dar.radius MeasureTheory.volume n (K + L) / (a + b) - 1;
+                  have σ :=
+                    max (MeasureTheory.volume.real K / MeasureTheory.volume.real L)
+                      (MeasureTheory.volume.real L / MeasureTheory.volume.real K);
+                  ∃ A,
+                    IsLeast
+                        (Set.range fun z =>
+                          MeasureTheory.volume.real (symmDiff K (Dar.shift z ((a / b) • L))) /
+                            MeasureTheory.volume.real K)
+                        A ∧
+                      have s := (1 - A / 2) ^ (↑n)⁻¹;
+                      (1 - s) ^ 2 / (s * (1 + σ ^ (↑n)⁻¹)) ≤ β ∧
+                        A ^ 2 / (4 * ↑n ^ 2 * (1 + σ ^ (↑n)⁻¹)) ≤ (1 - s) ^ 2 / (s * (1 + σ ^ (↑n)⁻¹)) ∧
+                          A ≤ 2 * √2 * ↑n * √(β * σ ^ (↑n)⁻¹)
+@Dar.weighted_for_sets : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (K L : Set (Dar.Space n)),
+      IsCompact K →
+        IsCompact L →
+          Convex ℝ K →
+            Convex ℝ L →
+              (interior K).Nonempty →
+                (interior L).Nonempty →
+                  ∀ {t ε : ℝ},
+                    MeasureTheory.volume.real K = MeasureTheory.volume.real L →
+                      0 < t →
+                        t ≤ 1 / 2 →
+                          0 ≤ ε →
+                            MeasureTheory.volume.real ((1 - t) • K + t • L) ≤ (1 + ε) * MeasureTheory.volume.real K →
+                              ∃ z,
+                                MeasureTheory.volume.real (symmDiff K (Dar.shift z L)) ≤
+                                  2 * √↑n * √(ε / t) * MeasureTheory.volume.real K
+@Dar.wulff_for_sets : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (K L : Set (Dar.Space n)),
+      IsCompact K →
+        IsCompact L →
+          Convex ℝ K →
+            Convex ℝ L →
+              (interior K).Nonempty →
+                (interior L).Nonempty →
+                  have a := Dar.radius MeasureTheory.volume n K;
+                  have b := Dar.radius MeasureTheory.volume n L;
+                  have c := 1 - 1 / 2 ^ (n - 1);
+                  ∃ A,
+                    IsLeast
+                        (Set.range fun z =>
+                          MeasureTheory.volume.real (symmDiff K (Dar.shift z ((a / b) • L))) /
+                            MeasureTheory.volume.real K)
+                        A ∧
+                      have s := (1 - A / 2) ^ (↑n)⁻¹;
+                      (1 - s) ^ 2 / (s * c) ≤ Dar.anisotropicPerimeter K L / (↑n * a ^ (n - 1) * b) - 1 ∧
+                        A ^ 2 / (4 * ↑n ^ 2 * c) ≤ (1 - s) ^ 2 / (s * c)
+@Dar.facet_atom : ∀ {n : ℕ} {K : ConvexBody (Dar.Competitor.E n)},
+  2 ≤ n →
+    (interior ↑K).Nonempty →
+      ∀ (v : ↑(Dar.Competitor.U n)),
+        (ConvexBody.areaMeasure (n - 1) K).real {v} =
+          (MeasureTheory.Measure.euclideanHausdorffMeasure (n - 1)).real (Dar.exposed K v)
+@Dar.facet_coordinates : ∀ {j : ℕ} (K L : ConvexBody (Dar.Competitor.E (j + 1))) (v : ↑(Dar.Competitor.U (j + 1))),
+  0 < (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed K v) →
+    0 < (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed L v) →
+      ∃ Q F,
+        Q.K = ⇑F '' Dar.exposed K v ∧
+          Q.L = ⇑F '' Dar.exposed L v ∧
+            MeasureTheory.volume.real Q.K = (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed K v) ∧
+              MeasureTheory.volume.real Q.L =
+                  (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed L v) ∧
+                MeasureTheory.volume.real (Q.K + Q.L) =
+                    (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed (K + L) v) ∧
+                  (∀ (X : ConvexBody (Dar.Competitor.E (j + 1))),
+                      MeasureTheory.volume.real (⇑F '' Dar.exposed X v) =
+                        (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed X v)) ∧
+                    F ↑v = 0
+@Dar.facet_bound : ∀ {j : ℕ} {w : ℝ} {P : Dar.Bodies (j + 1)} {K L C : ConvexBody (Dar.Competitor.E (j + 1))},
+  1 / 2 < w →
+    w < 1 →
+      2 ≤ j →
+        (Dar.model.data w).D (j + 1) < (Dar.model.data w).D j →
+          (Dar.model.data w).Minimizer w (j + 1) P →
+            Dar.Competitor.Position P K L C →
+              ∀ (v : ↑(Dar.Competitor.U (j + 1))),
+                0 < (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed C v) →
+                  0 < (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed K v) ∧
+                    0 < (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed L v) ∧
+                      ∃ Q F,
+                        F ↑v = 0 ∧
+                          Q.K = ⇑F '' Dar.exposed K v ∧
+                            Q.L = ⇑F '' Dar.exposed L v ∧
+                              (∀ (X : ConvexBody (Dar.Competitor.E (j + 1))),
+                                  MeasureTheory.volume.real (⇑F '' Dar.exposed X v) =
+                                    (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed X v)) ∧
+                                (MeasureTheory.Measure.euclideanHausdorffMeasure j).real (Dar.exposed C v) ≤
+                                  ((Dar.model.data w).D (j + 1) / (Dar.model.data w).D j) ^ (1 / (2 * w - 1)) * Q.M
+@Dar.induction_step : ∀ {j : ℕ} {w : ℝ},
+  1 / 2 < w → w < 1 → 2 ≤ j → (Dar.model.data w).D (j + 1) = (Dar.model.data w).D j
+@Dar.dual_product : ∀ {n : ℕ}, 1 ≤ n → Dar.Dual.ProductEstimate n
+@Dar.sharp_boxes : ∀ {n j k : ℕ},
+  0 < j →
+    0 < k →
+      n = j + k →
+        ∀ {x : ℝ},
+          1 ≤ x →
+            ∃ P,
+              MeasureTheory.volume.real P.K = 1 ∧
+                MeasureTheory.volume.real P.L = 1 ∧
+                  P.M = (x ^ (j * k))⁻¹ ∧
+                    MeasureTheory.volume.real (P.K + P.L) = (1 + x ^ k) ^ j * (1 + (x ^ j)⁻¹) ^ k ∧
+                      Dar.anisotropicPerimeter P.K P.L = ↑j * x ^ k + ↑k * (x ^ j)⁻¹
+@Dar.sharp_volume_ratio : ∀ {j k n : ℕ},
+  0 < j →
+    0 < k →
+      n = j + k →
+        ∀ {C : ℝ},
+          (∀ (x : ℝ),
+              1 ≤ x → (2 * (1 - (x ^ (j * k))⁻¹)) ^ 2 ≤ C * (((1 + x ^ k) / 2) ^ j * ((1 + (x ^ j)⁻¹) / 2) ^ k - 1)) →
+            32 * ↑j * ↑k ≤ C * ↑n
+@Dar.sharp_perimeter_ratio : ∀ {j k n : ℕ},
+  0 < j →
+    0 < k →
+      n = j + k →
+        ∀ {C : ℝ},
+          (∀ (x : ℝ), 1 ≤ x → (2 * (1 - (x ^ (j * k))⁻¹)) ^ 2 ≤ C * ((↑j * x ^ k + ↑k * (x ^ j)⁻¹) / ↑n - 1)) →
+            8 * ↑j * ↑k ≤ C
+@Dar.sharp_profile : ∀ {n : ℕ},
+  2 ≤ n →
+    Even n →
+      ∀ {A : ℝ},
+        0 ≤ A →
+          A < 2 →
+            ∃ P,
+              MeasureTheory.volume.real P.K = 1 ∧
+                MeasureTheory.volume.real P.L = 1 ∧
+                  IsLeast (Set.range fun z => MeasureTheory.volume.real (symmDiff P.K (Dar.shift z P.L))) A ∧
+                    have s := (1 - A / 2) ^ (↑n)⁻¹;
+                    Dar.radius MeasureTheory.volume n (P.K + P.L) / 2 - 1 = (1 - s) ^ 2 / (2 * s)
+def Dar.IsAsymmetry : {n : ℕ} → Dar.Bodies n → ℝ → Prop :=
+fun {n} P A =>
+  have a := Dar.radius MeasureTheory.volume n P.K;
+  have b := Dar.radius MeasureTheory.volume n P.L;
+  IsLeast
+    (Set.range fun z =>
+      MeasureTheory.volume.real (symmDiff P.K (Dar.shift z ((a / b) • P.L))) / MeasureTheory.volume.real P.K)
+    A
+def Dar.BrunnConstant : ℕ → ℝ → Prop :=
+fun n B =>
+  0 ≤ B ∧
+    ∀ (P : Dar.Bodies n) (A : ℝ),
+      Dar.IsAsymmetry P A →
+        have a := Dar.radius MeasureTheory.volume n P.K;
+        have b := Dar.radius MeasureTheory.volume n P.L;
+        have β := Dar.radius MeasureTheory.volume n (P.K + P.L) / (a + b) - 1;
+        have σ :=
+          max (MeasureTheory.volume.real P.K / MeasureTheory.volume.real P.L)
+            (MeasureTheory.volume.real P.L / MeasureTheory.volume.real P.K);
+        A ^ 2 ≤ B * (β * σ ^ (↑n)⁻¹)
+def Dar.WulffConstant : ℕ → ℝ → Prop :=
+fun n W =>
+  0 ≤ W ∧
+    ∀ (P : Dar.Bodies n) (A : ℝ),
+      Dar.IsAsymmetry P A →
+        have a := Dar.radius MeasureTheory.volume n P.K;
+        have b := Dar.radius MeasureTheory.volume n P.L;
+        A ^ 2 ≤ W * (Dar.anisotropicPerimeter P.K P.L / (↑n * a ^ (n - 1) * b) - 1)
+@Dar.best_stability_constants : ∀ {n : ℕ},
+  2 ≤ n →
+    ∃ B W,
+      IsLeast {b | Dar.BrunnConstant n b} B ∧
+        IsLeast {w | Dar.WulffConstant n w} W ∧
+          32 * ↑(n ^ 2 / 4) ≤ B ∧ B ≤ 8 * ↑n ^ 2 ∧ 8 * ↑(n ^ 2 / 4) ≤ W ∧ W ≤ 4 * ↑n ^ 2 * (1 - 1 / 2 ^ (n - 1))
+@Dar.brunn_even : ∀ {n : ℕ}, 2 ≤ n → Even n → IsLeast {b | Dar.BrunnConstant n b} (8 * ↑n ^ 2)
+Dar.wulff_plane : IsLeast {w | Dar.WulffConstant 2 w} 8
+@Dar.weighted_optimal : ∀ {n : ℕ},
+  2 ≤ n →
+    Even n →
+      IsLeast
+        {C |
+          ∀ (K L : Set (Dar.Space n)),
+            IsCompact K →
+              IsCompact L →
+                Convex ℝ K →
+                  Convex ℝ L →
+                    (interior K).Nonempty →
+                      (interior L).Nonempty →
+                        ∀ {t ε : ℝ},
+                          MeasureTheory.volume.real K = MeasureTheory.volume.real L →
+                            0 < t →
+                              t ≤ 1 / 2 →
+                                0 ≤ ε →
+                                  MeasureTheory.volume.real ((1 - t) • K + t • L) ≤
+                                      (1 + ε) * MeasureTheory.volume.real K →
+                                    ∃ z,
+                                      MeasureTheory.volume.real (symmDiff K (Dar.shift z L)) ≤
+                                        C * √(ε / t) * MeasureTheory.volume.real K}
+        (2 * √↑n)

@@ -1,0 +1,11 @@
+name = "dar"
+version = "0.2.0"
+defaultTargets = ["Dar"]
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+
+[[lean_lib]]
+name = "Dar"

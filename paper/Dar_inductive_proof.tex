@@ -1,0 +1,4446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[paperwidth=210mm,paperheight=297mm,textwidth=155mm,textheight=237mm,headsep=6mm,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Dar's conjecture on the Brunn-Minkowski inequality},
+ pdfsubject={A proof by induction on dimension}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\relint}{relint}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\widowpenalty=5000
+\clubpenalty=5000
+\raggedbottom
+\begin{document}
+\title[Dar's conjecture]{Dar's conjecture on the Brunn--Minkowski inequality}
+\date{}
+\subjclass[2020]{Primary 52A40. Secondary 52A39, 52A20}
+\keywords{Brunn--Minkowski inequality, Dar's conjecture, maximum intersection,
+quantitative stability, surface area measure}
+\begin{abstract}
+Dar conjectured that the Brunn--Minkowski inequality admits a sharp
+improvement in terms of the maximum volume of intersection of
+translates of two convex bodies. We prove the conjecture by induction on
+dimension, starting with the planar theorem of Xi and Leng. The
+induction step uses parallel sections of a minimizing pair.
+A consequence is a quantitative Brunn--Minkowski inequality of the
+form obtained by Figalli, Maggi and Pratelli, with a constant that is
+best possible in every even dimension.
+\end{abstract}
+\maketitle
+\markboth{DAR'S CONJECTURE}{DAR'S CONJECTURE}
+
+\section{Introduction}\label{sec:intro}
+How much can the Brunn--Minkowski inequality be strengthened if,
+in addition to the volumes of two convex bodies, one knows the
+largest volume of an intersection of their translates?
+
+For convex bodies $K$ and $L$ in Euclidean $n$-space $\R^n$, let
+\[
+ K+L=\{x+y:x\in K,\ y\in L\},\qquad
+ M(K,L)=\max_{z\in\R^n}|K\cap(z+L)|,
+\]
+where $|\cdot|$ denotes volume. The maximum is positive, since the
+interiors can be made to meet. To see that it is attained, let $U$ be
+an open set containing $K\cap(z+L)$. The compact set $(K\setminus U)-L$
+misses $z$. Thus $K\cap(y+L)\subset U$ for all $y$ sufficiently close
+to $z$. Outer regularity gives upper semicontinuity, and it suffices
+to take the maximum over the compact set $K-L$.
+
+The Brunn--Minkowski inequality states that
+\begin{equation}\label{eq:bm}
+ |K+L|^{1/n}\ge |K|^{1/n}+|L|^{1/n},
+\end{equation}
+with equality if and only if $K$ and $L$ are homothetic. See Gardner
+\cite{Gardner} and Schneider \cite{Schneider}.
+
+In 1999 Dar \cite{Dar} proposed replacing the smaller of the two
+volumes on the right of \eqref{eq:bm} by $M(K,L)$ and choosing the
+other so that their product remains unchanged. The following is
+Dar's conjecture.
+
+\begin{theorem}\label{thm:dar}
+If $K$ and $L$ are convex bodies in $\R^n$, then
+\begin{equation}\label{eq:dar}
+ |K+L|^{1/n}\ge M(K,L)^{1/n}
+      +\left(\frac{|K|\,|L|}{M(K,L)}\right)^{1/n}.
+\end{equation}
+\end{theorem}
+
+Put $a=|K|^{1/n}$, $b=|L|^{1/n}$ and $m=M(K,L)^{1/n}$.
+Since $m\le\min\{a,b\}$,
+\[
+ m+\frac{ab}{m}=a+b+\frac{(a-m)(b-m)}m.
+\]
+The improvement is strict unless one body contains a translate of
+the other.
+
+Equality in \eqref{eq:dar} need not imply homothety. Let $F\subset\R^j$
+and $H\subset\R^{n-j}$ be convex bodies containing the origin,
+$1\le j<n$. For $t>1$ take
+\begin{equation}\label{eq:examples}
+ K=tF\times H,\qquad L=F\times tH .
+\end{equation}
+Here $K\cap L=F\times H$. No translation can increase either
+factor of the intersection. Thus $M(K,L)=|F|_j|H|_{n-j}$, where
+$|\cdot|_i$ denotes $i$-dimensional volume. Since $K+L=(1+t)(F\times H)$
+and $|K|\,|L|=t^nM(K,L)^2$, equality holds in \eqref{eq:dar}.
+
+\subsection{The induction}
+Dar \cite{Dar} proved \eqref{eq:dar} in a number of special cases,
+including that of two ellipsoids. Our induction starts
+in dimension two with the following result \cite[Theorem~1]{XL}.
+
+\begin{theorem}[Xi and Leng]\label{thm:plane}
+If $K$ and $L$ are plane convex bodies, then
+\[
+ |K+L|^{1/2}\ge M(K,L)^{1/2}
+             +\left(\frac{|K|\,|L|}{M(K,L)}\right)^{1/2}.
+\]
+\end{theorem}
+
+The notion of dilation position introduced by Xi and Leng also led
+to an extension of the planar log-Brunn--Minkowski inequality of
+B\"or\"oczky, Lutwak, Yang and Zhang \cite{BLYZ}. Xi \cite{Xi}
+gave a short proof of both planar inequalities. We adapt
+his argument for Theorem~\ref{thm:plane} in Section~\ref{sec:plane}.
+
+For the induction it is convenient to write \eqref{eq:dar} in
+multiplicative form. Fix $1/2<\lambda<1$ and put
+\[
+ \rho=1-\lambda,\qquad \delta=2\lambda-1,\qquad
+ c=\lambda^\lambda\rho^\rho.
+\]
+Denote by $D_j(\lambda)$ the largest constant for which
+\begin{equation}\label{eq:product}
+ c^j |X+Y|_j\, M(X,Y)^\delta
+       \ge D_j(\lambda)(|X|_j\,|Y|_j)^\lambda
+\end{equation}
+holds for all convex bodies $X,Y$ in $\R^j$, with $M$ computed
+in $\R^j$. The following identity is the induction step.
+
+\begin{theorem}\label{thm:induction}
+For each $1/2<\lambda<1$ and each $n\ge3$,
+\begin{equation}\label{eq:induction}
+ D_n(\lambda)=D_{n-1}(\lambda).
+\end{equation}
+\end{theorem}
+
+To see that $D_n(\lambda)\le D_{n-1}(\lambda)$, take convex bodies
+$X,Y$ in $\R^{n-1}$ and form the prisms $X\times[0,t]$ and
+$Y\times[0,1]$, where $t=\lambda/\rho$. Their maximum intersection
+has volume $M(X,Y)$. The quotient in \eqref{eq:product} is therefore
+multiplied by $c(1+t)t^{-\lambda}=1$. Taking the infimum over
+$X,Y$ gives the assertion. The same computation in dimension one
+with the intervals $[0,t]$ and $[0,1]$ gives $D_1(\lambda)\le1$.
+Thus $D_j(\lambda)\le1$ for every $j$.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:dar}]
+Assume Theorem~\ref{thm:induction} for the moment. Since
+$m\le\min\{a,b\}$, the weighted arithmetic-geometric mean inequality
+gives
+\begin{equation}\label{eq:envelope}
+ m+\frac{ab}{m}
+   =\sup_{1/2<\lambda<1} c^{-1}m^{-\delta}(ab)^\lambda .
+\end{equation}
+Indeed, equality holds for $\lambda=ab/(m^2+ab)$ if $m^2<ab$,
+and in the limit as $\lambda\downarrow1/2$ otherwise.
+By Theorem~\ref{thm:plane} and \eqref{eq:envelope}, the constant
+one is admissible in \eqref{eq:product} for $j=2$. Thus
+$D_2(\lambda)=1$. Keeping $\lambda$ fixed, we obtain by induction
+from \eqref{eq:induction}
+\[
+ D_n(\lambda)=D_{n-1}(\lambda)=\cdots=D_2(\lambda)=1 .
+\]
+Hence $|K+L|^{1/n}\ge c^{-1}m^{-\delta}(ab)^\lambda$ for every
+$\lambda\in(1/2,1)$. Now \eqref{eq:envelope} yields \eqref{eq:dar}.
+For intervals \eqref{eq:dar} is an equality.
+\end{proof}
+
+\subsection{Stability}
+Segal \cite[p.~391]{Segal} observed that Dar's conjecture would
+yield a quantitative Brunn--Minkowski inequality. Following
+Figalli, Maggi and Pratelli \cite{FMPbm,FMP}, let
+\[
+ A(K,L)=\min_{z\in\R^n}\frac{|K\mathbin\triangle(z+(a/b)L)|}{|K|},
+ \qquad
+ \sigma(K,L)=\max\left\{\frac{|K|}{|L|},\frac{|L|}{|K|}\right\},
+\]
+where $\triangle$ denotes symmetric difference. Both the relative
+asymmetry $A=A(K,L)$ and the relative size $\sigma=\sigma(K,L)$
+are unchanged on interchanging $K,L$. The Brunn--Minkowski deficit is
+\[
+ \beta(K,L)=\frac{|K+L|^{1/n}}{a+b}-1 .
+\]
+Put $s=(1-A/2)^{1/n}$.
+
+\begin{corollary}\label{cor:fmp}
+If $K,L$ are convex bodies in $\R^n$, $n\ge2$, then
+\begin{equation}\label{eq:stability}
+ \beta(K,L)\ge \frac{(1-s)^2}{s(1+\sigma^{1/n})}
+        \ge \frac{A^2}{4n^2(1+\sigma^{1/n})}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:fmp}
+ A(K,L)\le 2\sqrt2\, n\sqrt{\beta(K,L)\,\sigma(K,L)^{1/n}} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $X=a^{-1}K$ and $Y=b^{-1}L$. Both have volume one and
+\[
+ A=\min_z|X\mathbin\triangle(z+Y)|=2(1-M(X,Y)).
+\]
+Thus $M(X,Y)=s^n$, and Theorem~\ref{thm:dar} gives
+\[
+ |X+Y|^{1/n}-2\ge s+s^{-1}-2=\frac{(1-s)^2}{s}.
+\]
+By symmetry suppose $a\ge b$. Writing $K+L=(a-b)X+b(X+Y)$
+and applying \eqref{eq:bm} when $a>b$, we obtain
+\[
+ |K+L|^{1/n}-(a+b)\ge b\big(|X+Y|^{1/n}-2\big).
+\]
+Now $b/(a+b)=(1+\sigma^{1/n})^{-1}$ and
+$A=2(1-s^n)\le2n(1-s)$. This proves \eqref{eq:stability}.
+Since $\sigma\ge1$, \eqref{eq:fmp} follows.
+\end{proof}
+
+In the notation of Figalli, Maggi and Pratelli
+\cite[Theorem~1.2, (1.32)]{FMP}, we may therefore take
+$C(n)=2\sqrt2\,n$. For convex combinations the estimate reads as
+follows.
+
+\begin{corollary}\label{cor:weighted}
+Let $K,L$ be convex bodies of equal volume in $\R^n$, $n\ge2$.
+If $0<t\le1/2$ and $\varepsilon\ge0$ satisfy
+\[
+ |(1-t)K+tL|\le(1+\varepsilon)|K|,
+\]
+then, for some $z\in\R^n$,
+\begin{equation}\label{eq:weighted}
+ |K\mathbin\triangle(z+L)|\le 2\sqrt n\,\sqrt{\varepsilon/t}\,|K|.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $(1-t)K$ and $tL$ the relative asymmetry is $A(K,L)$, the
+relative size is $((1-t)/t)^n$, and the deficit is at most
+$(1+\varepsilon)^{1/n}-1\le\varepsilon/n$. Hence
+\eqref{eq:stability} gives $t A(K,L)^2\le4n\varepsilon$.
+\end{proof}
+
+For this formulation of the theorem of Figalli, Maggi and Pratelli
+see \cite[Theorem~1.1]{FHT}. For results on measurable sets see
+Figalli, van Hintum and Tiba \cite[Theorem~1.2 and Corollary~1.4]{FHT}.
+
+We next consider the anisotropic perimeter
+\[
+ P_L(K)=\left.\frac{d}{dt}\right|_{t=0+}|K+tL|
+       =nV(K[n-1],L).
+\]
+Here $V$ denotes mixed volume and $K[n-1]$ stands for $n-1$ copies
+of $K$. The quantitative Wulff inequality of Figalli, Maggi and
+Pratelli \cite[Theorem~1.1]{FMP} holds for sets of finite perimeter and finite positive volume.
+For convex bodies we obtain the following estimate.
+
+\begin{corollary}\label{cor:wulff}
+If $K,L$ are convex bodies in $\R^n$, $n\ge2$, then
+\begin{equation}\label{eq:wulff}
+ \frac{P_L(K)}{n a^{n-1} b}-1
+ \ge \frac{(1-s)^2}{(1-2^{1-n})s}
+ \ge \frac{A^2}{4n^2(1-2^{1-n})}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $X=a^{-1}K$, $Y=b^{-1}L$ and
+\[
+ q=V(X[n-1],Y)=\frac{P_L(K)}{na^{n-1}b}\ge1 .
+\]
+By the Aleksandrov--Fenchel inequality, the successive quotients of
+the mixed volumes $V_i=V(X[n-i],Y[i])$ are nonincreasing. Since
+$V_0=V_n=1$ and $V_1=q$, we have $V_i\le q^i$ for $1\le i<n$.
+Theorem~\ref{thm:dar} and the mixed volume expansion give
+\[
+ (s+s^{-1})^n\le |X+Y|\le(1+q)^n-q^n+1 .
+\]
+The function $g(q)=((1+q)^n-q^n+1)^{1/n}$ is concave for $q\ge1$.
+Indeed, $g''(q)$ has the sign of
+\[
+ (1+q)^{n-2}(1-q^{n-2})-q^{n-2}.
+\]
+Consequently $s+s^{-1}\le g(1)+g'(1)(q-1)
+=2+(1-2^{1-n})(q-1)$. This gives \eqref{eq:wulff}.
+\end{proof}
+
+For convex bodies in $\R^n$ let $B_n$ and $W_n$ be the best constants in
+\[
+ A^2\le B_n\,\sigma^{1/n}\beta(K,L),\qquad
+ A^2\le W_n\left(\frac{P_L(K)}{n a^{n-1} b}-1\right).
+\]
+The order of growth of these constants was conjectured
+by Harutyunyan \cite[Conjecture~1.4]{Har}.
+
+\begin{corollary}\label{cor:sharp}
+For $n\ge2$,
+\begin{equation}\label{eq:constants}
+ 32\lfloor n^2/4\rfloor\le B_n\le8n^2,\qquad
+ 8\lfloor n^2/4\rfloor\le W_n\le4n^2(1-2^{1-n}).
+\end{equation}
+In particular, $W_2=8$. For even $n$, the constants $2\sqrt2\,n$
+in \eqref{eq:fmp} and $2\sqrt n$ in \eqref{eq:weighted} are best
+possible.
+For equal volumes in even dimensions, the first inequality in
+\eqref{eq:stability} is sharp for each $0\le A<2$.
+\end{corollary}
+
+\begin{proof}
+The upper bounds follow from \eqref{eq:fmp} and \eqref{eq:wulff}.
+For the reverse estimates take $F,H$ as in \eqref{eq:examples},
+each of volume one in its subspace.
+Put $p=j/n$. For $u>0$ take
+\[
+ K=F\times H,\qquad L=e^{(1-p)u}F\times e^{-pu}H .
+\]
+We have $|K|=|L|=1$ and $M(K,L)=e^{-np(1-p)u}$. Since
+\[
+ |K+vL|=(1+ve^{(1-p)u})^j(1+ve^{-pu})^{n-j},\qquad v\ge0,
+\]
+it follows that
+\begin{align*}
+ A&=2(1-e^{-np(1-p)u}),\\
+ 1+\beta(K,L)&=\left(\frac{1+e^{(1-p)u}}2\right)^p
+              \left(\frac{1+e^{-pu}}2\right)^{1-p},\\
+ P_L(K)/n&=p e^{(1-p)u}+(1-p)e^{-pu}.
+\end{align*}
+As $u\downarrow0$, the two deficits are asymptotic to
+$p(1-p)u^2/8$ and $p(1-p)u^2/2$, respectively. Hence
+$B_n\ge32j(n-j)$ and $W_n\ge8j(n-j)$. Take $j=\lfloor n/2\rfloor$.
+
+For even $n$ and $j=n/2$ we have $s=e^{-u/4}$ and
+$\beta(K,L)=\cosh(u/4)-1=(1-s)^2/(2s)$. This gives equality in the
+first estimate in \eqref{eq:stability} for every $0<A<2$, and
+$K=L$ gives equality at zero. Finally, for $t=1/2$ put
+$\varepsilon=|(K+L)/2|-1$. Then $\varepsilon\sim n\beta(K,L)$
+as $u\downarrow0$, whence $tA^2/\varepsilon\to4n$.
+\end{proof}
+
+\subsection{Maximum intersections}
+We describe the proof of Theorem~\ref{thm:induction}. Two convex
+bodies $K,L$ are in \emph{maximum position} if $|K\cap L|=M(K,L)$.
+Such positions admit a characterization in terms of support functions
+$h_X$ and surface area measures $S_X$. A finite nonnegative Borel measure
+$\xi$ on $S^{n-1}$ is called balanced if $\int u\,d\xi(u)=o$,
+where $o$ denotes the origin.
+
+\begin{proposition}\label{prop:contact}
+Let $K,L$ be convex bodies in $\R^n$ and let $C=K\cap L$ have
+nonempty interior. Then $|C|=M(K,L)$ if and only if there exist
+balanced measures $\mu,\nu$ on $S^{n-1}$ such that
+\begin{equation}\label{eq:contact}
+ S_C=\mu+\nu,\qquad
+ h_C=h_K\ \text{on }\supp\mu,\qquad h_C=h_L\ \text{on }\supp\nu .
+\end{equation}
+\end{proposition}
+
+We call $\mu,\nu$ the contact measures of $K,L$ in the given
+position. For fixed $\lambda$ put $D_j=D_j(\lambda)$ and
+\begin{equation}\label{eq:quotient}
+ \Gamma(K,L)=\frac{c\,d\,m^\delta}{(ab)^\lambda},
+ \qquad d=|K+L|^{1/n}.
+\end{equation}
+Thus $D_n=\inf_{K,L}\Gamma(K,L)^n$. We shall use the attainment and
+uniqueness assertions of Proposition~\ref{prop:minimum} below.
+
+Let $\pi_u$ denote orthogonal projection onto $u^\perp$ and $X(u)$
+the face of $X$ with outer normal $u$. For parallel facets, $M$ is
+computed in $u^\perp$ after translation. We apply the inequality in
+dimension $n-1$ to the two pairs of bodies in the next proposition.
+
+\begin{proposition}\label{prop:exclude}
+Let $n\ge3$ and suppose $D_n<D_{n-1}$. Let $K,L$ be a minimizing
+pair in maximum position, $C=K\cap L$, and
+$\omega=(D_n/D_{n-1})^{1/\delta}$. For every $u\in S^{n-1}$,
+\begin{equation}\label{eq:proj}
+ |\pi_u C|_{n-1}\le\omega M(\pi_u K,\pi_u L).
+\end{equation}
+If $C(u)$ is a facet, then $K(u),L(u)$ are facets and
+\begin{equation}\label{eq:facet}
+ |C(u)|_{n-1}\le\omega M(K(u),L(u)).
+\end{equation}
+Neither contact measure is concentrated on a line.
+\end{proposition}
+
+The last assertion follows directly from an estimate for parallel
+strips. If one measure is concentrated on a line, choose this line
+as coordinate axis. Cut the bodies perpendicular to the axis in
+the same volume fractions. The sums of corresponding pieces have
+disjoint interiors. We show that their maximum intersection volumes
+add up to $M(K,L)$, even though each pair of pieces may be translated
+independently. Application of \eqref{eq:product} to the median
+sections then gives $D_{n-1}\le D_n$.
+
+For the next proposition no estimate for $D_{n-1}$ is needed.
+
+\begin{proposition}\label{prop:line}
+Let $n\ge3$. If $D_n<1$, there is a minimizing pair in maximum
+position for which one of the contact measures is concentrated on
+a line.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:induction}]
+We have seen that $D_n\le D_{n-1}\le1$. If the first inequality
+were strict, Proposition~\ref{prop:line} would contradict
+Proposition~\ref{prop:exclude}.
+\end{proof}
+
+To prove Proposition~\ref{prop:line} we choose a minimizing pair
+for which $E=\Span\supp\mu$ has least dimension $r$. Suppose $r\ge2$.
+A further minimization in Section~\ref{sec:choice} permits us to
+associate with each $0<p<1$ a continuous mapping $G_p$ of the unit
+sphere of $E$ into itself. Up to a sign and normalization, $G_p(u)$
+is the integral of the outer normal, with weight determined by $\mu$,
+over the part of $\partial C$ cut off by a cap in direction $u$
+of relative volume $p$.
+
+At $p=1/2$ this mapping is odd. Since $G_p$ varies continuously
+with $p$, its degree is odd for every $p$. In Appendix~\ref{app:A}
+we deform $G_p$, for a suitable $p$, to a map $H$ which takes
+the closure of
+\[
+ U=\{u\in S(E):h_K(u)>(1+\gamma)h_C(u)\}
+\]
+into $U$ and has no fixed point outside $U$. Its restriction to
+$U$ is homotopic to the identity and factors through a slightly
+higher level. Section~\ref{sec:normals} shows that $U$ is nonempty
+and that inclusion from the higher level induces zero on reduced
+homology. Consequently $U$ has the real homology of a point.
+The graph of $H$ then forces its degree to be zero.
+
+In dimension three the Aleksandrov--Fenchel inequality, the contact
+conditions and Alexander duality account for all the homology groups
+needed in Section~\ref{sec:normals}. In dimensions $n\ge4$ there are
+also the degrees $1,\ldots,n-3$. The only additional result needed
+is Lemma~\ref{lem:vanish}. Its proof in Appendix~\ref{app:K} combines
+a comparison for closed forms in Appendix~\ref{app:C} with one
+for curvature measures in Appendix~\ref{app:J}.
+
+The next two propositions about the minimum problem are independent
+of the induction.
+
+\begin{proposition}\label{prop:minimum}
+For $n\ge2$ and $1/2<\lambda<1$, the infimum defining $D_n$ is
+attained and $c^n\le D_n\le1$. If $D_n<1$, then for a fixed
+minimizing pair the two contact measures are nonzero, unique and
+independent of the choice of maximum position. The corresponding
+intersections are translates of one another.
+\end{proposition}
+
+\begin{proposition}\label{prop:faces}
+Suppose $D_n<1$. For any minimizing pair in maximum position and
+every $u\in S^{n-1}$ there are $v\in\supp\mu$, $w\in\supp\nu$ such that
+\[
+ C(u)\cap K(v)\ne\varnothing,\qquad C(u)\cap L(w)\ne\varnothing.
+\]
+In particular every exposed point of $C$ belongs to
+$\partial K\cap\partial L$. None of $K,L,C$ is strictly convex.
+\end{proposition}
+
+\subsection{A dual formulation}
+For a balanced measure $\xi$ on $S^{n-1}$ put
+\[
+ F(\xi)=\inf_X \frac{1}{n|X|^{1/n}}
+                    \int_{S^{n-1}} h_X\,d\xi,
+\]
+where the infimum is over convex bodies in $\R^n$. Minkowski's
+first inequality gives $F(S_X)=|X|^{(n-1)/n}$. The following
+equivalence holds separately in each dimension and requires no
+assumption on the support of the measures.
+
+\begin{theorem}\label{thm:dual}
+For fixed $n\ge2$, Dar's inequality for all convex bodies in
+$\R^n$ is equivalent to
+\begin{equation}\label{eq:dual}
+ F(\sigma)\big(F(\sigma)+F(\xi+\eta)\big)
+       \le F(\sigma+\xi)F(\sigma+\eta)
+\end{equation}
+for all finite nonnegative balanced Borel measures
+$\sigma,\xi,\eta$ on $S^{n-1}$. Consequently \eqref{eq:dual}
+holds for all such measures in every dimension $n\ge2$.
+\end{theorem}
+
+The following two facts isolate the geometric part of the induction.
+For a minimizing pair in maximum position with $|C|=1$, put
+$E=\Span\supp\mu$ and $S(E)=E\cap S^{n-1}$. Let $C_+(u,p)$ be the
+closed cap of $C$ with outer direction $u$ and volume $p$. Put
+$w=(d\mu/dS_C)\circ N_C$ and
+\[
+ V_p(u)=\int_{\partial C\cap C_+(u,p)}wN_C\,d\cH^{n-1}.
+\]
+
+\begin{proposition}\label{prop:selection}
+Let $n\ge3$ and $D_n<1$. Suppose the least dimension $r$ of the
+span of either contact measure among all minimizing pairs is at
+least two. There is a minimizing pair with $\dim E=r$ for which
+$V_p$ does not vanish on $S(E)$ for any $0<p<1$. The maps
+$G_p=-V_p/|V_p|$ on $S(E)$ have the same odd degree.
+If $r<n$, the pair may be chosen so that its nonempty sections
+parallel to $E^\perp$, and those of $C$, are balls centered on $E$.
+Their radii are affine functions on the respective projections
+with the same linear part, as in \eqref{eq:fibers}.
+\end{proposition}
+
+\begin{proposition}\label{prop:connected}
+Let $n\ge3$ and $D_n<1$. For every minimizing pair in maximum
+position with $o\in\Int C$, there is an $\eps>0$ such that
+\[
+ \{u\in S^{n-1}:h_X(u)>\beta h_C(u)\}
+\]
+and its complement are nonempty and connected for $X=K,L$ and
+$1\le\beta<1+\eps$.
+\end{proposition}
+
+Proposition~\ref{prop:selection} is proved in Section~\ref{sec:choice}.
+Proposition~\ref{prop:connected} follows from Lemma~\ref{lem:connected}
+applied in both orders.
+
+The topological observation used above is as follows.
+
+\begin{proposition}\label{prop:graph}
+Let $S$ be a sphere of positive dimension and $U$ a nonempty open
+subset of $S$ with $\widetilde H_i(U;\R)=0$ for all $i\ge0$.
+If a continuous map $H:S\to S$ takes $\overline U$ into $U$ and has
+no fixed point outside $U$, then $\deg H=0$.
+\end{proposition}
+
+We single out the first step of the induction, since it requires
+none of the estimates for differential forms.
+
+\begin{theorem}\label{thm:three}
+For $1/2<\lambda<1$ we have $D_3(\lambda)=D_2(\lambda)=1$.
+In particular, for any two convex bodies in $\R^3$,
+\[
+ |K+L|^{1/3}\ge M(K,L)^{1/3}
+         +\left(\frac{|K|\,|L|}{M(K,L)}\right)^{1/3}.
+\]
+Corollaries~\ref{cor:fmp}--\ref{cor:wulff} hold in dimension three.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:three} uses Sections~\ref{sec:plane}--\ref{sec:end}
+and Appendix~\ref{app:A}.
+
+The accompanying Lean formalization includes proofs of
+Theorems~\ref{thm:dar}--\ref{thm:induction}, Corollaries~\ref{cor:fmp}--\ref{cor:sharp}
+and the dual inequality in Theorem~\ref{thm:dual}.
+In the proof of Lemma~\ref{lem:vanish} it uses the local infima
+of Theorem~\ref{Cthm4} and works directly with periods of smooth
+closed forms.
+
+\section{Preliminaries and the planar inequality}\label{sec:plane}
+A convex body is a compact convex set with nonempty interior.
+The support function of a convex body $X$ and its support set in
+direction $u\in S^{n-1}$ are given by
+\[
+ h_X(x)=\max_{y\in X}x\cdot y,\quad x\in\R^n,\qquad
+ X(u)=\{y\in X:u\cdot y=h_X(u)\}.
+\]
+Write $N_X(x)$, or $n_X(x)$, for the outer unit normal at a regular
+point $x$ of $\partial X$. The surface area measure $S_X$ is the
+image of $\cH^{n-1}|_{\partial X}$ under $N_X$. The Euclidean unit ball
+is denoted by $\B$, or by $\B^i$ if the dimension $i$ needs to be
+specified. Put
+\[
+ v(X)=|X|^{1/n},\qquad
+ [\xi,f]=\frac1n\int_{S^{n-1}}f\,d\xi,\qquad [\xi,X]=[\xi,h_X].
+\]
+For balanced $\xi$, $[\xi,X]$ is invariant under translation of $X$.
+In this notation Minkowski's first inequality is
+\begin{equation}\label{eq:first}
+ [S_X,Y]=V(X[n-1],Y)\ge v(X)^{n-1}v(Y),
+\end{equation}
+with equality precisely for homothetic bodies. As usual, $X[i]$ stands
+for $i$ copies of $X$ in a mixed volume. For the facts about mixed
+volumes and area measures used below we refer to \cite{Schneider}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+We adapt Xi's argument \cite[Section~2]{Xi}, keeping the two
+translations in the definition of the relative radii separate.
+Choose $x,y\in\R^2$ so that
+\[
+ x+rL\subset K\subset y+RL,
+\]
+where $r$ is as large and $R$ as small as possible. Both extrema
+are attained by compactness. Indeed, the admissible inner radii are
+bounded by the ratio of the diameters, and in the outer problem we
+may restrict the radii to a bounded interval. In either case a point
+of intersection bounds the translating vectors along an extremizing sequence.
+Put $A=|K|$, $B=|L|$ and $M=M(K,L)$. If $r\ge1$ or $R\le1$, then
+$M=\min\{A,B\}$, and \eqref{eq:bm} gives the assertion.
+
+Let $r<1<R$ and put
+\[
+ w=\frac{r(R-1)}{1-r},\qquad c_0=1+w/r=R+w,\qquad z=(w/r)x.
+\]
+The inner inclusion gives $z+wL\subset(w/r)K$, while the outer
+inclusion gives $K+wL\subset y+c_0 L$. Consequently,
+\[
+ z+K+wL\subset c_0 K\cap(z+y+c_0 L).
+\]
+In particular $|K+wL|\le c_0^2M$. By the relative Bonnesen
+inequality \cite[Lemma~3.1]{XL}, $2V(K,L)\ge A/s+sB$ for $r\le s\le R$.
+The mixed area formula now gives
+\[
+ c_0^2M\ge |K+wL|=A+2wV(K,L)+w^2B\ge(s+w)(A/s+wB).
+\]
+Take $s=r$ and use $r+w=rc_0$ to obtain
+\[
+ M\ge\frac{A+rwB}{R+w}\ge\min\{A/R,rB\}.
+\]
+If $M\ge A/R$, then $1\le A/M\le R$. Otherwise $r\le M/B\le1$.
+Apply the relative Bonnesen inequality once more, with $s=A/M$
+in the first case and $s=M/B$ in the second. In either case,
+$2V(K,L)\ge M+AB/M$. Hence
+\[
+ |K+L|\ge A+B+M+AB/M\ge\big(\sqrt M+\sqrt{AB/M}\big)^2.\qedhere
+\]
+\end{proof}
+
+\section{The minimum problem}\label{sec:min}
+Fix $1/2<\lambda<1$ throughout. Write $D=K+L$, so that $d=v(D)$.
+The quotient $\Gamma$ in \eqref{eq:quotient} is unchanged by
+separate translations and a common nonsingular linear map.
+
+\begin{lemma}\label{lem:existence}
+For every $n\ge1$ the infimum of $\Gamma$ is attained, and
+$c^n\le D_n\le1$.
+\end{lemma}
+
+\begin{proof}
+We first observe that
+\begin{equation}\label{eq:coarse}
+ |K|\,|L|\le |K+L|\,M(K,L).
+\end{equation}
+Indeed, the convolutions $\mathbf1_K*\mathbf1_L$ and
+$\mathbf1_K*\mathbf1_{-L}$ have the same squared $L^2$ norm. By
+Fubini's theorem it is
+\[
+ \int_{\R^n}|K\cap(x+K)|\,|L\cap(x+L)|\,dx .
+\]
+The first convolution has integral $|K|\,|L|$ and support $K+L$.
+The second has the same integral and maximum $M(K,L)$. The
+Cauchy--Schwarz inequality applied to the first, and the bound by the
+maximum applied to the second, give \eqref{eq:coarse}.
+
+By \eqref{eq:coarse} and $M(K,L)\le |K+L|$,
+\[
+ \Gamma(K,L)^n\ge c^n\left(\frac{|K+L|}{M(K,L)}\right)^\rho
+ \ge c^n .
+\]
+The interval example and the product construction give $D_n\le1$.
+
+Put each pair of a minimizing sequence in maximum position with
+$o\in K\cap L$. Choose $x_1,\ldots,x_n\in K+L$ maximizing the
+absolute value of their determinant. It is positive. Apply the
+linear map taking $x_i$ to the $i$th coordinate vector. By Cramer's
+rule each coordinate of every point in the transformed sum has
+absolute value at most one. The sum contains the simplex spanned by
+the origin and the coordinate vectors, hence contains $[0,1/n]^n$.
+Each summand lies in the sum. Thus the sequence is bounded, and
+the preceding estimate bounds $M(K,L)$ away from zero.
+
+By the Blaschke selection theorem we may pass to a subsequence
+on which both summands converge. For compact convex sets $X_i\to X$
+in the Hausdorff metric, $\operatorname{conv}(X_i\cup X)\to X$ as well.
+Continuity of volume and the estimate
+\[
+ |X_i\mathbin\triangle X|\le
+ 2|\operatorname{conv}(X_i\cup X)|-|X_i|-|X|
+\]
+give convergence in symmetric difference even for a limit of empty
+interior. For each translation the change in intersection volume is
+at most the sum of the two symmetric differences. In particular,
+\[
+ |M(K,L)-M(K',L')|\le |K\mathbin\triangle K'|+|L\mathbin\triangle L'|.
+\]
+The limiting intersection therefore has positive volume and is
+maximal. Continuity of Minkowski addition and volume gives the assertion.
+\end{proof}
+
+Hereafter a minimizing pair will mean a pair at which $\Gamma$
+attains a minimum less than one. Unless otherwise indicated, we
+translate and dilate the bodies so that
+\begin{equation}\label{eq:normalize}
+ C=K\cap L,\qquad |C|=M(K,L)=1.
+\end{equation}
+Then $a,b>1$, for if $a=1$ or $b=1$, \eqref{eq:bm} would give
+$d\ge a+b=1+ab\ge c^{-1}(ab)^\lambda$.
+
+\subsection{Two measures associated with the intersection}
+We first allow arbitrary convex bodies $K,L$ with $C=K\cap L$ of
+positive volume, without assuming maximum position or normalization.
+
+\begin{lemma}\label{lem:split}
+For $z\in\R^n$, the right derivative of $|K\cap(L+tz)|$ at $t=0$
+is
+\[
+ \int_{\{h_L<h_K\}}z\cdot u\,dS_C(u)
+ +\int_{\{h_L=h_K\}}\min\{0,z\cdot u\}\,dS_C(u).
+\]
+\end{lemma}
+\begin{proof}
+Translate both bodies so that $o\in\Int C$. For a positive
+continuous function $k$ on $S^{n-1}$ write
+$[k]=\{x:x\cdot u\le k(u)\text{ for all }u\in S^{n-1}\}$.
+Put $C_t=K\cap(L+tz)$, $g=\min\{h_K,h_L\}$, and $q(u)=z\cdot u$.
+Then $h_C\le g$, with equality $S_C$-almost everywhere. Indeed,
+at a regular point of $\partial C$ a supporting plane of either
+active body must be the unique supporting plane of $C$.
+
+For $s>0$ let
+\[
+ f_s=\min\{(h_K-g)/s,(h_L-g)/s+q\}.
+\]
+These functions are continuous, $|f_s|\le |q|$, and as $s\downarrow0$
+they tend to $q$ on $\{h_L<h_K\}$, to $0$ on $\{h_K<h_L\}$ and
+to $\min\{0,q\}$ on $\{h_K=h_L\}$. For $0<t\le s$ we have
+\[
+ h_C+tf_s\le g+tf_t=\min\{h_K,h_L+tq\}.
+\]
+Thus $[h_C+tf_s]\subset C_t$ for small $t>0$. For fixed $s$,
+Aleksandrov's variational formula \cite[Lemma~7.5.3]{Schneider} gives
+\[
+ \liminf_{t\downarrow0}\frac{|C_t|-|C|}{t}\ge\int f_s\,dS_C .
+\]
+On the other hand, by \eqref{eq:first},
+\[
+ v(C)^{n-1}v(C_t)\le[S_C,C_t]\le[S_C,g+tf_t]=|C|+t[S_C,f_t].
+\]
+Raise this inequality to the $n$th power and use dominated convergence
+as $t\downarrow0$. The resulting upper bound for the upper derivative
+is $\lim_{s\downarrow0}\int f_s\,dS_C$, which is also the lower
+bound just obtained.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contact}]
+Suppose first that $|C|=M(K,L)$. The derivative in
+Lemma~\ref{lem:split} is the minimum of $z\cdot y$ over the vectors
+\[
+ y=\int_{\{h_L<h_K\}}u\,dS_C(u)
+      +\int_{\{h_L=h_K\}}\theta(u)u\,dS_C(u),\qquad 0\le\theta\le1 .
+\]
+These vectors form a compact convex set by weak$^*$ compactness in
+$L^\infty(S_C)$. Since the minimum is nonpositive for every $z$, the
+set contains $o$. For a choice of $\theta$ giving $y=o$, put
+\[
+ \nu=S_C|_{\{h_L<h_K\}}+\theta S_C|_{\{h_L=h_K\}},\qquad
+ \mu=S_C-\nu.
+\]
+Both measures are balanced since $S_C$ is balanced. At a regular point of $\partial C$ at least
+one of the two bodies supports $C$ with the same normal. This gives
+the two support relations in \eqref{eq:contact}.
+
+Conversely, suppose \eqref{eq:contact} holds. If $C_z=K\cap(L+z)$
+has positive volume, then \eqref{eq:first} and balance give
+\[
+ v(C)^{n-1}v(C_z)\le [S_C,C_z]
+ \le [\mu,K]+[\nu,L+z]=[S_C,C]=|C|.
+\]
+Thus $|C_z|\le |C|$ for every $z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+First assume Dar's inequality and write $p=F(\sigma)$ and
+$q=F(\xi+\eta)$. Let $K,L$ be in maximum position. Since each
+of the three integrals is translation invariant,
+\begin{align*}
+ [\sigma+\xi,K]+[\sigma+\eta,L]
+ &\ge [\sigma,K+L]+[\xi+\eta,C]\\
+ &\ge pd+qm\ge p\,ab/m+(p+q)m\\
+ &\ge 2\sqrt{p(p+q)ab}.
+\end{align*}
+Apply this to $sK$ and $s^{-1}L$, placed in maximum position,
+and take the infimum over $s>0$. It follows that
+\[
+ \frac{[\sigma+\xi,K]}a\,\frac{[\sigma+\eta,L]}b\ge p(p+q).
+\]
+Taking the infima separately gives \eqref{eq:dual}.
+
+Conversely, assume \eqref{eq:dual} and normalize $m=1$.
+Take $\mu,\nu$ as in Proposition~\ref{prop:contact}. Put
+$\sigma=d^{1-n}S_{K+L}$ and $t=ab-1\ge0$.
+Since $F(\sigma)=F(S_C)=1$, we have
+\[
+ F(\sigma+t\mu)F(\sigma+t\nu)\ge1+t=ab.
+\]
+By the definition of $F$ and \eqref{eq:contact},
+\[
+ 2ab\le aF(\sigma+t\mu)+bF(\sigma+t\nu)
+ \le [\sigma,K+L]+t[S_C,C]=d+t.
+\]
+Thus $d\ge1+ab$. The assertion for the circle now follows from
+Theorem~\ref{thm:plane}.
+\end{proof}
+
+We return to a minimizing pair satisfying \eqref{eq:normalize}.
+A lift of $\mu$ will mean a
+measurable $w:\partial C\to[0,1]$ such that
+$N_C$ takes $\widetilde\mu=w\,d\cH^{n-1}|_{\partial C}$ to $\mu$.
+For instance one may take $w=(d\mu/dS_C)\circ N_C$. The complementary
+measure on $\partial C$ will be denoted by $\widetilde\nu$.
+
+\begin{lemma}\label{lem:variation}
+For a minimizing pair, the contact measures are nonzero and unique,
+and are independent of the maximum position. If
+$s=|D|$, $P=|K|/\lambda$ and $Q=|L|/\lambda$, then
+\begin{equation}\label{eq:EL}
+ \frac{S_K}{P}-\delta\mu=\frac{S_D}{s}
+                         =\frac{S_L}{Q}-\delta\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $o\in\Int C$. If $k,l$ are positive continuous functions
+uniformly close to $h_K,h_L$, respectively, \eqref{eq:first} applied to $C$ and
+a maximum intersection of translates of $[k],[l]$ gives
+\[
+ M([k],[l])^{1/n}\le [\mu,k]+[\nu,l].
+\]
+Here balance permits separate translations in the two integrals.
+Since $[k]+[l]\subset[k+l]$, it follows that
+\[
+ \Gamma(K,L)\le\Gamma([k],[l])
+ \le \frac{c\,v([k+l])\big([\mu,k]+[\nu,l]\big)^\delta}
+          {\big(v([k])v([l])\big)^\lambda}.
+\]
+Equality holds throughout for $k=h_K$, $l=h_L$. Put $k=h_K+tf$,
+$l=h_L$, with $f$ continuous. By Aleksandrov's variational formula
+\cite[Lemma~7.5.3]{Schneider},
+the derivative of the logarithm of the last expression at zero is
+\[
+ [S_D/s+\delta\mu-S_K/P,f]=0.
+\]
+Varying $l$ gives the other identity. Since $\delta>0$, these equations
+determine $\mu,\nu$. Translating $K$ and $L$ separately leaves
+$S_K,S_L,S_D$ and the three volumes unchanged. This proves independence
+of the maximum position. If $\mu=0$, then $1=[S_C,L]\ge b>1$, a
+contradiction. Likewise $\nu\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:minimum}]
+The attainment and the bounds follow from Lemma~\ref{lem:existence}.
+For $D_n<1$ dilate the two bodies by the common factor $1/m$.
+This factor is independent of the maximum position. By
+Lemma~\ref{lem:variation}, the contact measures are nonzero and
+the same in all maximum positions. By \eqref{eq:contact} the
+intersections have the same surface area measure. Minkowski's
+uniqueness theorem \cite{Schneider} shows that they are translates.
+Dilation by $m$ multiplies the measures by $m^{n-1}$ and preserves
+all the assertions.
+\end{proof}
+
+\subsection{Division by a hyperplane}
+Let $H=\{x:x\cdot u=h\}$ meet $\Int C$, where $u\in S^{n-1}$. Denote
+the parts of $C$ above and below $H$ by $C_+,C_-$, including their
+common section. Write $M_H=|C\cap H|_{n-1}$ and $\theta_i=|C_i|$,
+$i=+,-$. For a given lift we say that the cut is balanced if
+\begin{equation}\label{eq:balance}
+ \int_{\partial C\cap C_+} wN_C\,d\cH^{n-1}=\tau M_Hu,\qquad 0\le\tau\le1.
+\end{equation}
+On the portion of $\partial C_i$ inherited from $\partial C$ retain
+the two weights, and on the new face give them the values $\tau$ and
+$1-\tau$. Their images under the Gauss map are balanced measures
+$\mu_i,\nu_i$ with sum $S_{C_i}$, by the divergence theorem.
+
+\begin{lemma}\label{lem:cut}
+Let $K,L$ be a minimizing pair. For a balanced cut of $C$, divide
+$K,L,D$ by planes parallel to $H$ in the same volume ratio
+$\theta_+:\theta_-$. For $i=+,-$, the pair $K_i,L_i$ is minimizing.
+A maximum intersection is a translate of $C_i$, with contact measures
+$\mu_i,\nu_i$, and $K_i+L_i$ is a translate of $D_i$.
+\end{lemma}
+\begin{proof}
+Put $m_i=(M(K_i,L_i)/\theta_i)^{1/n}$ and
+$d_i=(|K_i+L_i|/\theta_i)^{1/n}$. By \eqref{eq:first},
+\[
+ \theta_i m_i\le[\mu_i,K_i]+[\nu_i,L_i],\qquad
+ \theta_i d_i\le d^{1-n}[S_{D_i},K_i+L_i].
+\]
+In the first inequality apply \eqref{eq:first} to $C_i$ and a
+maximum intersection, and use balance. On adding over $i$, the terms
+from the new faces cancel. For example, the masses $\tau M_H$ multiply
+opposite signed heights of the plane cutting $K$. On the old parts
+use $K_i\subset K$ and $L_i\subset L$. Thus
+\begin{equation}\label{eq:sum}
+ \sum_i\theta_i m_i\le1,\qquad \sum_i\theta_i d_i\le d.
+\end{equation}
+The second inequality holds for every cut, irrespective of balance.
+After multiplication by $\theta_i^{-1/n}$, the two parts have
+volume radii $a,b$. Thus
+$\Gamma(K_i,L_i)/\Gamma(K,L)=(d_i/d)m_i^\delta\ge1$, and
+\[
+ 1\ge\sum_i\theta_i d_i/d\ge\sum_i\theta_i m_i^{-\delta}
+       \ge\Big(\sum_i\theta_i m_i\Big)^{-\delta}\ge1 .
+\]
+Strict convexity gives $m_i=1$ and hence $d_i=d$. The equality
+conditions in \eqref{eq:first} give the translations, since the
+volumes agree. Equality in the two estimates for the support function
+of the intersection gives \eqref{eq:contact} on each part.
+\end{proof}
+
+\section{Facets, projections and parallel strips}\label{sec:faces}
+Let $n\ge3$ and let $K,L$ be a minimizing pair satisfying
+\eqref{eq:normalize}. Write $\Gamma=\Gamma(K,L)<1$. We first
+derive an estimate independent of $D_{n-1}$.
+
+\begin{lemma}\label{lem:area}
+We have
+\begin{equation}\label{eq:area}
+ S_C\le\Gamma^{n/\delta}S_K,\qquad S_C\le\Gamma^{n/\delta}S_L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $j=n-1$. For the densities of the three area measures with respect to
+any common dominating measure, we have
+\begin{equation}\label{eq:dens}
+ S_D^{1/j}\ge S_K^{1/j}+S_L^{1/j}.
+\end{equation}
+For polytopes this follows by applying Brunn--Minkowski to the
+faces with a given normal. In general, choose a dense sequence on
+the sphere. Send each point to a nearest point among the first $i$
+terms, breaking ties by the order of the sequence. Use the same map
+for $S_K$ and $S_L$. To each image measure add mass $1/i$ at each
+of the coordinate vectors and a single atom cancelling the resulting
+first moment. The added masses tend to zero and the supports span
+$\R^n$. Minkowski's existence and
+continuity theorems give polytopes converging, up to translations, to
+$K,L$. Since $(x^{1/j}+y^{1/j})^j$ is concave and homogeneous of
+degree one, its value on the two masses of each set is at least the
+integral of its value on the two densities there. Testing against
+nonnegative continuous functions gives \eqref{eq:dens} in the limit.
+
+Write $X,Y,T,H$ for the densities of $S_K,S_L,S_D,S_C$ with respect
+to their sum. Multiplication of the two equations in \eqref{eq:EL}
+gives, with $z=T/s$,
+\[
+ \frac{XY}{PQ}\ge z(z+\delta H).
+\]
+By the arithmetic-geometric mean inequality with weights
+$\rho/\lambda,\delta/\lambda$,
+$(z+\delta H)^\lambda\ge\lambda^\lambda(z/\rho)^\rho H^\delta$.
+Consequently
+\begin{equation}\label{eq:scalar}
+ \frac Ts H^\delta
+ \le c\left(\frac{XY}{|K|\,|L|}\right)^\lambda .
+\end{equation}
+Put $N=\min\{X,Y\}$. Apply the arithmetic-geometric mean inequality
+to $X^{1/j}+Y^{1/j}$ with weight $\lambda$ on the larger term.
+By \eqref{eq:dens},
+\[
+ c^j T\ge\max\{X,Y\}^\lambda N^\rho.
+\]
+Multiplication by $N^\delta$ and the identity $\rho+\delta=\lambda$
+give
+\begin{equation}\label{eq:densityproduct}
+ (XY)^\lambda\le c^j T N^\delta.
+\end{equation}
+Substituting in \eqref{eq:scalar} and cancelling $T$ where $T>0$,
+we obtain, since $j+1=n$ and $m=1$,
+\[
+ H^\delta\le\frac{s c^n}{(|K|\,|L|)^\lambda}N^\delta
+            =\Gamma^n N^\delta .
+\]
+Where $T=0$, all four densities vanish by \eqref{eq:dens} and
+\eqref{eq:EL}.
+\end{proof}
+
+\subsection{Use of the inequality in dimension \texorpdfstring{$n-1$}{n-1}}
+For the rest of this section assume $D_n<D_{n-1}$, and put
+$\omega=(D_n/D_{n-1})^{1/\delta}<1$.
+
+\begin{proof}[Proof of \eqref{eq:proj} and \eqref{eq:facet}]
+For \eqref{eq:proj}, integrate \eqref{eq:EL} against
+$\tfrac12|u\cdot v|$ in $v$ and use Cauchy's projection formula.
+For \eqref{eq:facet}, evaluate \eqref{eq:EL} on $\{u\}$. If $C(u)$
+is a facet, \eqref{eq:area} shows that $K(u)$ and $L(u)$ are facets
+as well. Denote by $X,Y,T,H$ the $(n-1)$-volumes of the projections
+or faces of $K,L,D,C$, respectively. In both cases the contributions
+of $\mu$ and $\nu$ are nonnegative and sum to $H$. The argument
+leading to \eqref{eq:scalar} therefore applies to these four numbers.
+
+To replace \eqref{eq:densityproduct}, observe that
+\[
+ \pi_u D=\pi_u K+\pi_u L,\qquad D(u)=K(u)+L(u).
+\]
+Let $N$ be the maximum intersection volume of the projected bodies
+or of the two facets, as the case may be. Apply \eqref{eq:product}
+in $u^\perp$ with the same $\lambda$. We have
+\[
+ D_{n-1}(XY)^\lambda\le c^{n-1}T N^\delta .
+\]
+Here $T>0$. On substitution in \eqref{eq:scalar} we obtain
+\[
+ H^\delta\le
+ \frac{c^n s}{(|K|\,|L|)^\lambda D_{n-1}}N^\delta
+ =\frac{D_n}{D_{n-1}}N^\delta,
+\]
+since $m=1$ and $\Gamma(K,L)^n=D_n$. This proves the two
+estimates for $m=1$. A common dilation multiplies both sides of each
+estimate by the same factor, so the normalization can be dropped.
+\end{proof}
+
+In particular, if $h_C(u)=h_K(u)=h_L(u)$ and $C(u)$ is a facet, then
+$K(u)\cap L(u)=C(u)$, but the two facets are not in maximum position.
+
+\subsection{Parallel strips}
+We give a direct proof of the last assertion of
+Proposition~\ref{prop:exclude}. For $I\subset\R$ an interval and
+$X\subset\R\times\R^{n-1}$, write $X_I=X\cap(I\times\R^{n-1})$.
+
+\begin{lemma}\label{lem:strip}
+Let $Y$ be a convex body and $I_1,\ldots,I_k$ closed bounded intervals
+with pairwise disjoint interiors. If their lengths have sum at most $b$,
+then
+\[
+ \sum_i |Y_{I_i}|\le\max_{a\in\R}|Y_{[a,a+b]}|.
+\]
+\end{lemma}
+\begin{proof}
+Consider two consecutive intervals with convex hull $[s,t]$ and a
+gap of length $g$. The strip of $Y$ over the gap contains a Minkowski
+convex combination of the strips over $[s,s+g]$ and $[t-g,t]$.
+By \eqref{eq:bm} its volume is at least the smaller of their volumes.
+The same volume bound is immediate if an end strip is empty. Removing
+the smaller end strip from $Y_{[s,t]}$ thus gives a single strip of
+the required width and at least the combined volume of the two
+original strips. Repetition proves the lemma.
+\end{proof}
+
+We shall use the following observation. Divide $K,L$ by parallel
+hyperplanes into corresponding strips $K_i,L_i$, in the same order,
+with
+\[
+ |K_i|=\theta_i|K|,\qquad |L_i|=\theta_i|L|,\qquad
+ \theta_i>0,\qquad \sum_i\theta_i=1.
+\]
+Put $S_i=|K_i+L_i|$, $M_i=M(K_i,L_i)$. The sums have disjoint
+interiors and are contained in $K+L$, whence $\sum_i S_i\le s$.
+If $\sum_i M_i\le1$, then
+\begin{equation}\label{eq:strip-rigidity}
+ S_i=\theta_i s,\qquad M_i=\theta_i .
+\end{equation}
+Indeed, put $x_i=S_i/(\theta_i s)$ and $y_i=M_i/\theta_i$.
+Minimality and $1+\delta=2\lambda$ give $x_i y_i^\delta\ge1$.
+Consequently
+\[
+ 0\le\log x_i+\delta\log y_i
+   \le x_i-1+\delta(y_i-1).
+\]
+The sum of the right sides with weights $\theta_i$ is nonpositive.
+Equality in the logarithmic inequality gives \eqref{eq:strip-rigidity}.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:exclude}]
+Suppose $\mu$ is concentrated on a line. Take this line as the first
+coordinate axis, and let $[l,r]$ be the projection of $K$ onto it.
+Write $b=r-l$. We claim that
+\begin{equation}\label{eq:max-window}
+ |L_{[a,a+b]}|\le1 \qquad(a\in\R).
+\end{equation}
+Indeed, put $Z=L_{[a,a+b]}$ and suppose $|Z|>0$. A translate of $Z$
+lies between the two supporting hyperplanes of $K$ perpendicular to
+the axis. Since $\mu$ is balanced and carried by their two normals,
+$[\mu,Z]\le[\mu,K]$. Also $[\nu,Z]\le[\nu,L]$. By \eqref{eq:first},
+\[
+ |Z|^{1/n}\le [S_C,Z]\le[\mu,K]+[\nu,L]=[S_C,C]=1.
+\]
+
+Make the preceding division perpendicular to the first coordinate
+axis. Translate each $K_i$ separately to realize $M_i$ in $L_i$.
+The projection of this intersection lies in an interval of length
+at most the width of $K_i$. These intervals have disjoint interiors,
+since they lie in the corresponding intervals of $L$. Their total
+length is at most $b$. Lemma~\ref{lem:strip} and \eqref{eq:max-window}
+give $\sum_i M_i\le1$, so \eqref{eq:strip-rigidity} holds.
+
+Choose the three fractions $1/2,t,1/2-t$, where $0<t<1/2$.
+Write $u,v$ for the widths of the two middle strips. Both tend to
+zero with $t$, since the volume below a plane increases continuously
+and strictly between the supporting heights. Their lower faces
+are the fixed median sections. In each section choose a point in
+the interior of the corresponding body.
+
+Fix $0<p<1$. Let $R,T$ be the two median sections contracted about
+the chosen points in ratio $p$ and identified with subsets of
+$\R^{n-1}$. For small $t$ every section of each middle strip contains
+the corresponding contracted section and lies in the section expanded
+in ratio $1/p$. To see this, take the chosen point as origin. If
+$(\pm e,0)$ are interior points for some $e>0$, use the segment from
+$(e,0)$ to a point of the median section for the inner inclusion.
+For the outer inclusion join a point of the section at height $h$
+to $(-e,0)$ and intersect the segment with the median plane.
+The two inclusions hold whenever $0\le h\le(1-p)e$.
+
+Put $j=n-1$. Comparison with the outer cylinders gives
+\[
+ u|R|_j\ge p^{2j}t|K|,\qquad v|T|_j\ge p^{2j}t|L|.
+\]
+The inner cylinders and \eqref{eq:strip-rigidity} give
+\[
+ (u+v)|R+T|_j\le ts,\qquad \min\{u,v\}M(R,T)\le t .
+\]
+Use \eqref{eq:product} in dimension $j$ and the interval inequality
+$(uv)^\lambda\le c(u+v)\min\{u,v\}^\delta$. We obtain
+\[
+ D_j\big(p^{4j}t^2|K|\,|L|\big)^\lambda
+ \le c^n ts\,t^\delta .
+\]
+Cancel $t^{2\lambda}$ and let $p\uparrow1$. This gives $D_j\le D_n$,
+a contradiction. Interchanging $K$ and $L$ proves the assertion for
+$\nu$.
+\end{proof}
+
+\subsection{Exposed faces}
+\begin{proof}[Proof of Proposition~\ref{prop:faces}]
+We first show that deleting a cap of volume $t$, $0<t<1$, from
+$L$ decreases $M(K,L)$ by strictly less than $t$. Denote the
+remaining part by $L_-$ and the cap by $L_+$. If
+$M(K,L_-)\le1-t$, cut $K$ by a parallel plane so that
+$|K_+|/|K|=t/|L|$. Then
+\[
+ M(K_-,L_-)+M(K_+,L_+)\le(1-t)+t=1.
+\]
+By \eqref{eq:strip-rigidity}, $M(K_-,L_-)=1-t/|L|>1-t$,
+a contradiction.
+
+Let $A$ be the intersection of the half-spaces
+$x\cdot v\le h_K(v)$, $v\in\supp\mu$. For every translate $Z$ of $L$,
+\[
+ |A\cap Z|^{1/n}\le[\mu,K]+[\nu,L]=1
+\]
+by \eqref{eq:first} and balance, with the zero-volume case immediate.
+Since $C\subset A\cap L$ and $|C|=1$, we have $C=A\cap L$.
+
+Suppose $C(u)$ misses all the supporting planes in the definition
+of $A$. Compactness of $\supp\mu$ gives $C(u)\subset\Int A$.
+Then $L(u)=C(u)$. Indeed, a segment joining a point of $C(u)$ to
+a point of $L$ of greater height would meet $C$ above $C(u)$.
+If a point of $L$ at the same height lay outside $A$, the segment
+would meet $\partial A$ in $C(u)$.
+Thus a sufficiently small closed cap $L_+$ of $L$ in direction $u$
+lies in $\Int A$. Put $t=|L_+|$. For all $z$ near the origin
+the cap $L_++z$ still lies in $A$, whence
+\[
+ |A\cap(L_-+z)|=|A\cap(L+z)|-t\le1-t
+\]
+with equality at $z=o$. By Brunn--Minkowski the $n$th root of
+the left side is concave on the set of translations with positive
+overlap. Its local maximum at $o$ is therefore global.
+Since $K\subset A$, this contradicts the first part of the proof.
+Interchanging $K,L$ gives the other assertion.
+
+Finally, $|L|>1$ gives a point of $\Int L$ outside $K$. Join this
+point to a point of $\Int C$ and let $x$ be the point where the
+segment leaves $K$. Thus $x\in\partial K\cap\Int L$. For any
+outer unit normal $u$ of $K$ at $x$, the face $C(u)\subset K(u)$
+contains both $x$ and a point of $\partial L$. Hence neither $C$
+nor $K$ is strictly convex. By symmetry the same holds for $L$.
+\end{proof}
+
+\section{The choice of a minimizing pair}\label{sec:choice}
+We now prove Proposition~\ref{prop:line}. Assume only that $n\ge3$
+and $D_n<1$. By Lemma~\ref{lem:existence} there is a minimizing
+pair. Among all minimizing pairs satisfying \eqref{eq:normalize},
+allowing interchange of the bodies, take one for which
+\[
+ r=\dim E,\qquad E=\Span\supp\mu
+\]
+is least. Since $\mu\ne0$, we have $r\ge1$. If $r=1$ there is
+nothing to prove. Suppose, to the contrary, that $r\ge2$.
+Let $W=E^\perp$, $k=n-r$, and denote orthogonal projection
+onto $E$ by $\pi$. Write
+\[
+ A=\pi K,\qquad B=\pi L,\qquad R=\pi C,\qquad S(E)=E\cap S^{n-1}.
+\]
+We shall be concerned with cuts for which $\tau=0$ in
+\eqref{eq:balance}. The whole of each new face then belongs to the
+second measure.
+
+\begin{lemma}\label{lem:choice}
+A pair with the least $r$ can be chosen so that, whenever $\tau=0$
+for some lift, both parts of each of $K,L,C$ project onto the entire
+projection of that body. In particular such a cut cannot have its
+normal in $E$.
+\end{lemma}
+
+\begin{proof}
+For a linear map $T:\R^n\to\R^r$ and a finite measure $\xi$ put
+\[
+ b_T(\xi)=\sup\{[\xi,X]:TX\subset\B^r\},
+\]
+where $X$ ranges over nonempty compact convex sets. The supremum
+is finite precisely when $\supp\xi\subset(\ker T)^\perp$. Indeed,
+arbitrarily long segments in $\ker T$ are admissible. Conversely,
+the projections of the test sets onto $(\ker T)^\perp$ are uniformly
+bounded. Moreover,
+\[
+ b_{sT}(\xi)=s^{-1}b_T(\xi)\quad(s>0),\qquad
+ b_T(\xi+\eta)=b_T(\xi)+b_T(\eta).
+\]
+For the latter equality take the convex hull of two test sets.
+It is again a test set and its support function majorizes both
+support functions.
+
+Write $W_T(X)=\int_{\B^r}(h_{TX}(v)+h_{TX}(-v))\,dv$. Minimize
+\begin{equation}\label{eq:selection}
+ \mathcal J=W_T(K)+W_T(L)+W_T(C),\qquad b_T(\mu)\le |C|,
+\end{equation}
+over minimizing pairs in maximum position and maps $T$. We allow
+$|C|$ to vary. The class is nonempty, since for a pair of least
+rank one can take a sufficiently large multiple of the projection
+onto $E$, identified isometrically with $\R^r$. For every admissible
+triple, minimality of $r$ gives $E=(\ker T)^\perp$.
+
+We verify attainment. By \eqref{eq:EL} and homogeneity the constraint
+is equivalent to
+\begin{equation}\label{eq:width-test}
+ \lambda\frac{[S_K,X]}{|K|}-\frac{[S_D,X]}{|D|}\le\delta
+ \qquad(TX\subset\B^r).
+\end{equation}
+Thus a common nonsingular linear transformation $F$ of the bodies
+and the replacement of $T$ by $TF^{-1}$ preserve both the constraint
+and the quantity being minimized. This follows by applying the
+transformation rule for mixed volumes to the test set $FX$.
+Translations have no effect on the widths.
+
+Take $|C|=1$. As in Lemma~\ref{lem:existence}, we may suppose that
+all three bodies lie in a fixed ball and $C$ contains a fixed ball
+about $o$. Since $W_T(C)$ bounds a positive constant times $\|T\|$,
+the maps along a minimizing sequence are bounded. For the last
+assertion it suffices to minimize the width of the image of the
+inner ball on the compact set $\|T\|=1$. Pass to convergent
+subsequences. The limiting pair is minimizing and in maximum position.
+If $TX\subset\B^r$ for the limiting map $T$, then $(1-\eps)X$
+is admissible for all sufficiently late terms, for $0<\eps<1$.
+Continuity of mixed volumes and passage to the limit as $\eps\downarrow0$
+give \eqref{eq:width-test}. The widths are continuous, proving attainment.
+
+Fix a minimizing triple and suppose $\tau=0$. By Lemma~\ref{lem:cut}
+the two pairs are minimizing, and $\mu_++\mu_-=\mu$. Put
+$c_i=b_T(\mu_i)$ and $\theta_i=|C_i|$. Then $c_++c_-\le1$ and
+$c_i>0$ by Lemma~\ref{lem:variation}. The map $(c_i/\theta_i)T$
+is admissible on the $i$th pair. Hence
+\[
+ \theta_i\mathcal J\le c_i\big(W_T(K_i)+W_T(L_i)+W_T(C_i)\big)
+ \le c_i\mathcal J .
+\]
+Summing gives equality throughout. For nested compact convex sets
+equality of integrated widths implies equality of the sets, by
+continuity of their support functions. Apply this to the images
+under $T$ before translation. Since $\ker T=E^\perp$, the assertion
+follows.
+\end{proof}
+
+For a fixed lift, $0<p<1$ and $u\in S^{n-1}$, let $C_+(u,p)$ be
+the cap cut from $C$ in direction $u$ with volume $p$, again taking
+$|C|=1$. Put
+\begin{equation}\label{eq:cap}
+ V_p(u)=\int_{\partial C\cap C_+(u,p)} wN_C\,d\cH^{n-1}.
+\end{equation}
+This vector belongs to $E$ and is continuous in $(p,u)$. Indeed,
+the cutting height is continuous by strict monotonicity of cap volume
+in the height. The cutting plane meets $\partial C$ in a set of
+$\cH^{n-1}$-measure zero, so dominated convergence applies.
+Lemma~\ref{lem:choice} gives
+\begin{equation}\label{eq:nonzero}
+ V_p(u)\ne o\qquad (u\in S(E),\ 0<p<1).
+\end{equation}
+At $p=1/2$ the mapping is odd by balance. Hence $V_p/|V_p|$ has odd
+degree on $S(E)$ for every $p$.
+
+\subsection{Symmetrization}
+When $k>0$, write $X_x=\{z\in W:x+z\in X\}$ for $x\in\pi X$.
+
+\begin{lemma}\label{lem:fibers}
+If $k>0$, a pair minimizing \eqref{eq:selection} can be chosen so
+that $K_x,L_x,C_x$ are balls centered at the origin in $W$. After a
+translation in $E$, their radii are
+\begin{equation}\label{eq:fibers}
+ F_K(x)=f_0+\ell\cdot x,\qquad F_L(x)=g_0+\ell\cdot x,\qquad
+ F_C=F_L|_R ,
+\end{equation}
+where $\ell\in E$ and $f_0\ge g_0>0$.
+\end{lemma}
+\begin{proof}
+First observe that
+\begin{equation}\label{eq:cylinder}
+ C=L\cap\pi^{-1}A,\qquad R=A\cap B,\qquad
+ |(L+z)\cap\pi^{-1}A|\le1\quad(z\in\R^n).
+\end{equation}
+Indeed for $X=(L+z)\cap\pi^{-1}A$ of positive volume we have
+$v(X)\le[S_C,X]\le[\mu,K]+[\nu,L+z]=1$. For $z=o$ we have
+$C\subset X$, proving the assertion.
+
+Replace every nonempty section of $K,L$ parallel to $W$ by the
+centered ball of equal $k$-volume, using $\{o\}$ for sections of zero
+volume. By upper semicontinuity of section volumes and \eqref{eq:bm}
+the new sets are convex bodies. Their volumes are unchanged. The
+volume of the sum cannot increase, since its new section over $x$
+is the union of concentric sums of balls over $y,z$ with $y+z=x$,
+and the old section contains $K_y+L_z$ for every such choice.
+By Fubini's theorem the last inequality of \eqref{eq:cylinder} is
+preserved. Since $L_x=C_x\subset K_x$ on $R$, the new intersection
+is the symmetrization of $C$ and is still of maximum volume one.
+Minimality now gives equality of the volumes of the two sums.
+
+It remains to check the constraint in \eqref{eq:selection}.
+Denote the new bodies by $K',L',C'$ and put $D'=K'+L'$.
+For any compact convex set $X$ containing $o$ and $t\ge0$,
+\[
+ M(K'+tX,L')^{1/n}
+ \le\sup_z |(L+z)\cap T^{-1}T(K+tX)|^{1/n}
+ \le1+t[\mu,X].
+\]
+Indeed the first inequality follows from Fubini's theorem and
+$TK'=TK$. For the second, the support function of the intersection
+is at most $h_K+th_X$ on $\supp\mu$ and at most $h_{L+z}$ on
+$\supp\nu$. Apply \eqref{eq:first} with $C$ and use balance.
+Now use the right derivative at $t=0$ in the minimum problem
+for $K'+tX,L'$, substituting the preceding upper bound for the
+intersection radius. We obtain
+\[
+ \lambda\frac{[S_{K'},X]}{|K'|}-\frac{[S_{D'},X]}{|D'|}
+ \le\delta[\mu,X].
+\]
+Both sides are translation invariant in $X$. Consequently
+\eqref{eq:width-test} holds for the new pair. Its three images
+under $T$ are unchanged, so it too minimizes \eqref{eq:selection}.
+The span of its first contact measure is again $(\ker T)^\perp$.
+
+Fix $e\in S(W)$. The map $V_p$ must vanish somewhere on the hemisphere
+of $S(E+\R e)$ with nonnegative $e$-coordinate. Otherwise its
+normalization would extend a map of odd degree over a ball.
+Write such a zero as $(u_p,t_pe)$ with $u_p\in E$, $t_p>0$.
+By Lemma~\ref{lem:choice} the upper parts of $K,L,C$ project onto
+$A,B,R$, respectively. Take a sequence $p\to0$ for which
+$(u_p,t_pe)\to(u,te)$. For $X=K,L,C$ the cutting heights tend to
+$h_X(u,te)$. Since every section meets the upper part,
+\[
+ u\cdot x+tF_X(x)=h_X(u,te)\qquad (x\in\pi X).
+\]
+In particular $t>0$, since $\pi X$ has interior in $E$. Take
+$\ell=-u/t$ and translate an interior point of $R$ to $o$.
+This gives \eqref{eq:fibers}.
+\end{proof}
+
+This proves Proposition~\ref{prop:selection}.
+
+\section{The two sets of normals}\label{sec:normals}
+
+Fix the pair of Lemma~\ref{lem:choice}, with the additional property
+of Lemma~\ref{lem:fibers} if $r<n$. Choose the origin in $\Int C$,
+in $E$ when $r<n$. For $\gamma\ge0$ put
+\begin{equation}\label{eq:open}
+ U_\gamma=\{u\in S^{n-1}:h_K(u)>(1+\gamma)h_C(u)\},\qquad
+ U_\gamma^E=U_\gamma\cap S(E).
+\end{equation}
+We first consider $U_\gamma$ on the whole sphere.
+
+\begin{lemma}\label{lem:connected}
+Put $\kappa=\Gamma^{-n/\delta}>1$. If
+$1\le1+\gamma<\min\{a,\kappa^{1/(n-1)}\}$, then $U_\gamma$ and its
+complement are nonempty and connected.
+\end{lemma}
+\begin{proof}
+Write $\beta=1+\gamma$. Nonemptiness follows from $a>\beta$ and
+$\supp\mu\subset\{h_K=h_C\}$. For a component $O$ of $U_\gamma$
+put $f_O=h_K-\beta h_C$ on $O$ and $f_O=0$ elsewhere. Then
+$\beta h_C+f_O$ is a support function. Indeed, for $u\in O$ and
+$x\in K(u)$ the set $\{v:x\cdot v>\beta h_C(v)\}$ on the sphere is
+connected, being the intersection of an open convex cone with the
+sphere in a hemisphere. It contains $u$ and hence lies in $O$.
+Take the closed convex hull of $\beta C$ and all such $x$. This
+also shows that $S_C(O)>0$, for otherwise this larger body would
+have the same mixed volume with $n-1$ copies of $\beta C$ as
+$\beta C$ itself, contrary to \eqref{eq:first}.
+
+On differences of support functions put
+$Q(f,g)=V(C[n-2],f,g)$, extending the mixed volume by linearity.
+Apply \eqref{eq:dens} to $C$ and $tK$. By \eqref{eq:area},
+$S_{C+tK}\ge(1+t\kappa^{1/(n-1)})^{n-1}S_C$.
+Comparison of the terms of first order at $t=0$ gives
+$S(C[n-2],K)\ge\kappa^{1/(n-1)}S_C$ for the mixed area measure.
+For distinct components $O,O'$ the function $f_{O'}$ vanishes on
+the open set $O$. Thus locality of mixed area measures gives
+\[
+ nQ(f_O,f_O)=\int_O f_O\,d\big(S(C[n-2],K)-\beta S_C\big)>0,
+ \qquad Q(f_O,f_{O'})=0\quad(O'\ne O).
+\]
+If there were two components, their functions would span a plane on
+which $Q$ is positive definite. This plane meets the kernel of $Q(\,\cdot\,,h_C)$ in a nonzero
+vector, contrary to the Aleksandrov--Fenchel inequality, which gives $Q(f,f)\le0$ whenever
+$Q(f,h_C)=0$. For $f=h_X-h_Y$ the latter assertion follows by applying
+the inequality to $X+tC,Y+tC$ and $n-2$ copies of $C$, and comparing
+the coefficients of $t^2$ as $t\to\infty$.
+
+Apply the same argument to $L$ with $\beta=1$. The set
+$V=\{h_L>h_C\}$ is nonempty and connected. Put
+\[
+ X=\overline{\bigcup_{v\in V}C(v)},\qquad
+ H=\{u\in S^{n-1}:K(u)\cap X\ne\varnothing\}.
+\]
+Then $\partial K\cap\Int L\subset X\subset\partial K$.
+Indeed, a normal of $K$ at a point of $\Int L$ belongs to $V$,
+whereas at a point of $C(v)\cap\Int K$ the normal $v$ would support
+$L$. Both $X$ and $H$ are connected. The graph of $v\mapsto C(v)$
+over $V$ is relatively closed in $V\times C$. Its projection onto
+$V$ is closed by compactness of $C$, and its fibers are connected.
+A separation of the graph would therefore separate $V$. Projecting onto the point variable and taking
+the closure gives $X$. The same argument applied to the unit normals
+of $K$ over $X$ gives $H$, which is compact.
+
+We claim that $\supp\mu\subset H\subset\{h_K=h_C\}$.
+The second inclusion follows from $X\subset C$. On the open set
+$S^{n-1}\setminus\overline V$ we have $h_C=h_L$. By locality
+$S_C=S_L$ there, so \eqref{eq:area} gives $S_C=0$ on this open
+set. Thus $\supp\mu\subset\overline V$. For $u\in\supp\mu$ take
+$v_i\in V$ tending to $u$ and $x_i\in C(v_i)$. A limit point of
+the $x_i$ belongs to $X\cap C(u)$ and hence to $X\cap K(u)$
+by \eqref{eq:contact}. This proves the claim.
+
+For any $u\notin U_\gamma$, Proposition~\ref{prop:faces} gives
+$x\in C(u)\cap C(v)$ for some $v\in\supp\mu$.
+On the segment $[u,v]$
+the function $h_C$ is linear, so $h_K-\beta h_C$ is convex and
+nonpositive there. The segment misses $o$ since $o\in\Int C$.
+Its radial image joins $u$ to $H$ in the complement of $U_\gamma$.
+\end{proof}
+
+We use real coefficients for homology and cohomology. By Alexander
+duality in its \v Cech cohomology form \cite[pp.~255--257]{Hatcher},
+Lemma~\ref{lem:connected} gives
+\begin{equation}\label{eq:ends}
+ \widetilde H_j(U_\gamma)=0\quad (j=0\ \text{or}\ j\ge n-2).
+\end{equation}
+Indeed the group in degree $n-2$ is the reduced cohomology
+in degree zero of the complement. The higher groups vanish since
+$U_\gamma$ is a proper open subset of the sphere. This accounts for
+all degrees when $n=3$.
+
+\subsection{The intervening degrees}
+For the other degrees it suffices to compare two distinct levels.
+\begin{lemma}\label{lem:vanish}
+Let $n\ge4$. There exists $\gamma_0>0$, independent of the choice of
+origin in $\Int C$, such that, for $0<\gamma_1<\gamma_2<\gamma_0$,
+inclusion induces the zero mapping
+\begin{equation}\label{eq:zero}
+ \widetilde H_j(U_{\gamma_2})\longrightarrow
+ \widetilde H_j(U_{\gamma_1}),\qquad 1\le j\le n-3.
+\end{equation}
+\end{lemma}
+
+We indicate the reason for this assertion. For a body $K$ of positive
+curvature with smooth support function let $R_K=\nabla^2h_K+h_Kg$,
+where $g$ is the spherical metric. Put $f=h_K-\beta h_C$, $\beta>1$.
+For a closed $j$-form $\omega$ on $\{f>0\}$ consider
+\[
+ \int_{\{f>0\}} f^{j+1}\det R_K\,
+  \left\langle\left(\bigwedge\nolimits^j R_K^{-1}\right)
+         \omega,\omega\right\rangle\,d\sigma .
+\]
+Here $\sigma$ denotes spherical area. The infimum in a nonzero
+cohomology class is positive. For the regularized minimizing pairs
+of Appendix~\ref{app:B}, with the corresponding boundary integral in
+place of this integral, we take the infimum on each compact subset
+of $\{f>0\}$ and then the supremum over these subsets. The resulting
+quantity $\mathcal M$ satisfies
+\[
+ \mathcal M\le \frac{\beta^{n-1-j}}{b_0}\,\mathcal M,\qquad
+ 1<b_0<\Gamma^{-n/\delta}.
+\]
+The power of $\beta$ comes from dilating the intersection in
+Theorem~\ref{Cthm4}. The factor $b_0^{-1}$ comes from extending
+\eqref{eq:area} to quadratic forms on alternating tensors on the
+part of $\partial L$ interior to $K$. Thus a class of finite energy
+must vanish for $\beta$ sufficiently close to one. Two distinct
+levels allow passage to the limit. The details are given in
+Appendix~\ref{app:K}.
+
+\subsection{Restriction to the subspace}
+\begin{lemma}\label{lem:restrict}
+For all sufficiently small $\gamma>0$ the set $U_\gamma^E$ is nonempty.
+For $0<\gamma_1<\gamma_2$ sufficiently small, the inclusion
+$U_{\gamma_2}^E\subset U_{\gamma_1}^E$ induces the zero map in every
+degree of reduced homology.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:ends} and, if $n\ge4$, Lemma~\ref{lem:vanish}, this is
+true on the whole sphere. Suppose $k>0$. By \eqref{eq:fibers},
+for $(u,w)\in E\oplus W$ we have
+\[
+ h_K(u,w)-(1+\gamma)h_C(u,w)
+   =\varphi_\gamma(q)+\eta_\gamma|w|,\qquad q=u+|w|\ell ,
+\]
+where $\varphi_\gamma=h_A-(1+\gamma)h_R$ and
+$\eta_\gamma=f_0-(1+\gamma)g_0$. The map $(u,w)\mapsto(q,w)$
+followed by radial normalization is a homeomorphism of the sphere
+fixing $S(E)$.
+
+If $A=R$, then $f_0>g_0$ since $K\ne C$. For all small $\gamma>0$,
+the image of $U_\gamma$ is given by $\eta_\gamma|w|>\gamma h_R(q)$.
+Here $w\ne o$. Replacing $q$ by $(1-t)q$, $0\le t\le1$, and
+normalizing retracts all these sets onto $S(W)$. Thus inclusion preserves a nonzero reduced homology class in
+degree $k-1$, including reduced degree zero if $k=1$. This is a
+contradiction. Hence $A\ne R$, so $U_\gamma^E$ is
+nonempty for small $\gamma$ and is proper since it misses $\supp\mu$.
+
+For all small positive $\gamma$, $\eta_\gamma$ has the same sign.
+If $\eta_\gamma\le0$, contracting $w$ to zero and normalizing retracts
+the image of $U_\gamma$ onto $U_\gamma^E$. If $\eta_\gamma>0$, this
+homotopy retracts the closed complement onto $S(E)\setminus U_\gamma^E$.
+In both retractions to $S(E)$ we have $q\ne o$ throughout the
+set being retracted. In the second case Alexander duality gives
+\[
+ \widetilde H_j(U_\gamma^E)\simeq
+ \widetilde{\check H}^{\,r-2-j}(S(E)\setminus U_\gamma^E)
+ \simeq\widetilde H_{j+k}(U_\gamma),\qquad 0\le j\le r-2 .
+\]
+The two retractions commute with inclusion. The assertion now
+follows from the naturality of Alexander duality in these degrees. For $j\ge r-1$, $\widetilde H_j(U_\gamma^E)=0$ since
+$U_\gamma^E$ is a proper open subset of $S(E)$.
+\end{proof}
+
+\section{Completion of the induction}\label{sec:end}
+
+It remains to exclude $r\ge2$ in the proof of
+Proposition~\ref{prop:line}. We first prove the assertion about maps of a sphere
+stated in the introduction.
+
+\begin{proof}[Proof of Proposition~\ref{prop:graph}]
+Put $V=S\setminus\overline U$ and consider the following open sets
+in $S\times S$,
+\[
+ X=\{(x,y):x\in V,\ y\ne x\},\qquad Y=S\times U,\qquad Z=X\cup Y.
+\]
+The first projection $X\to V$ is a homotopy equivalence. Indeed,
+holding $x$ fixed, move $y$ to $-x$ along the normalized line segment.
+The restriction of this projection to $X\cap Y=V\times U$ induces
+an isomorphism in real homology by the K\"unneth formula. Hence
+inclusion of $X\cap Y$ into $X$ induces an isomorphism. By excision
+\cite{Dold},
+\[
+ H_*(Z,Y;\R)=H_*(X,X\cap Y;\R)=0 .
+\]
+The second projection on $Y$ factors through $U$, so the second
+projection on $Z$ induces zero in every positive degree. The graph
+of $H$ lies in $Z$. Composing $x\mapsto(x,H(x))$ with the second
+projection gives $H$, whence $\deg H=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+Let $r\ge2$. For every sufficiently small $\gamma>0$ there is a
+choice of origin arbitrarily close to $o$ in $E$ with the following
+properties. Put $U=U_\gamma^E$. For some $0<p<1$ there is a
+continuous map $H:S(E)\to S(E)$ homotopic to $G_p$ such that
+\begin{equation}\label{eq:index}
+ H(\overline U)\subset U,\qquad H(u)\ne u\quad(u\notin U).
+\end{equation}
+Moreover $H|_U$ is homotopic in $U$ to the identity, and
+$H(\overline U)\subset U_{\gamma'}^E$ for all $\gamma'>\gamma$
+sufficiently close to $\gamma$.
+\end{proposition}
+
+The proof of Proposition~\ref{prop:index} is given in Appendix~\ref{app:A}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:line}]
+Suppose that the least dimension $r$ in Section~\ref{sec:choice}
+is at least two. Take the pair given by Lemma~\ref{lem:choice}
+and, when $r<n$, Lemma~\ref{lem:fibers}.
+
+The upper bound on the levels in Lemma~\ref{lem:restrict} may be taken
+uniformly as the origin varies in a small closed ball in $E$ about $o$.
+For $r=n$ this follows from \eqref{eq:ends} and, when $n\ge4$,
+Lemma~\ref{lem:vanish}. For $r<n$ the difference $f_0-g_0$ is
+unchanged by translation in $E$, and $g_0$ stays bounded above and
+away from zero. Since $A\ne R$, there is a fixed direction in which
+$h_A-h_R$ is positive, independently of translation.
+
+Choose $\gamma$ and an origin as in Proposition~\ref{prop:index}.
+For $\gamma'>\gamma$ sufficiently close to $\gamma$, the map
+$H|_U$ factors through $U_{\gamma'}^E$. By Lemma~\ref{lem:restrict}
+the inclusion of this higher level into $U$ induces zero on reduced
+homology. Since $H|_U$ is homotopic to the identity, all the reduced
+homology groups of $U$ vanish. Moreover $U$ is nonempty.
+Proposition~\ref{prop:graph} gives $\deg H=0$. On the other hand,
+$H$ is homotopic to $G_p$, whose degree is odd by
+Proposition~\ref{prop:selection}. This contradiction proves $r=1$.
+\end{proof}
+
+
+\appendix
+\section{The mapping determined by the caps}\label{app:A}
+
+We prove Proposition~\ref{prop:index}. Throughout this appendix use
+the pair chosen in Section~\ref{sec:choice} and a fixed lift $w$.
+Let $F=\Span\supp\nu$ and
+\[
+ \mathcal Z=\{z:|K\cap(L+z)|=1\},\qquad B_*=B+\pi\mathcal Z.
+\]
+The set $\mathcal Z$ is compact and convex by \eqref{eq:bm}. For
+$z\in\mathcal Z$,
+\[
+ 1\le[S_C,K\cap(L+z)]\le[\mu,K]+[\nu,L+z]=1 .
+\]
+It follows from \eqref{eq:first} that $K\cap(L+z)=C+w_z$, with
+$w_z\perp E$ and $w_z-z\perp F$ by equality in the support estimates.
+In particular $z\perp E\cap F$. Thus
+\[
+ B_*(u)=B(u)+\pi\mathcal Z\qquad (u\in S(E\cap F)).
+\]
+
+\subsection{An estimate for small caps}
+For $u\in S(E)$ and $0<p\le1/2$, let $H$ be the plane cutting off
+$C_+=C_+(u,p)$ at height $h$. Write
+\[
+ v=V_p(u),\quad q=\widetilde\mu(\partial C\cap C_+),\quad M_H=|C\cap H|_{n-1}.
+\]
+Then $q>0$ by \eqref{eq:nonzero}, $v\in E$ and $M_Hu-v\in F$.
+Divide $K,L,D$ in the proportions $\theta_+=p$, $\theta_-=1-p$ as
+in Lemma~\ref{lem:cut}. Retain the notation $m_i,d_i$ of its proof.
+Choose $z_i$ such that $I_i=K_i\cap(L_i+z_i)$ has maximum volume.
+As $p\to0$, $\dist(z_-,\mathcal Z)\to0$, also for varying $u$, by
+compactness and the convergence $K_-\to K$, $L_-\to L$.
+
+Assign the full new face to $\nu_i$. The first moments of $\mu_+,\nu_+$
+are now $v,-v$ and those of $\mu_-,\nu_-$ are $-v,v$. Using the second estimate in \eqref{eq:sum}, which does not require
+balance, we have
+\begin{equation}\label{eq:capest}
+ \frac{d_i}{d}\ge m_i^{-\delta},\qquad
+ \sum_i\theta_i d_i\le d,\qquad
+ \theta_i m_i\le [S_{C_i},I_i]\le[\mu_i,K_i]+[\nu_i,L_i+z_i].
+\end{equation}
+Jensen's inequality applied to the first two inequalities, and
+cancellation on the new faces in the last, give
+\begin{equation}\label{eq:error}
+ 1\le\sum_i\theta_i m_i\le 1+\frac{\Delta}n,\qquad
+ \Delta=-v\cdot(z_+-z_-)\ge0 .
+\end{equation}
+
+\begin{lemma}\label{lem:small}
+Given $D_0>0$, there is $b_*>0$ such that for all sufficiently small
+$p>0$,
+\[
+ q\le D_0p\quad\Longrightarrow\quad
+ \min_{x\in K_+,\,y\in L_+}v\cdot(x-y-z_-)\le-b_*p .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise along a sequence $p\to0$ we have $q=O(p)$ and the minimum
+is at least $-\eta p$, where $\eta\to0$. Since $z_+\in K_+-L_+$, it follows that
+$\Delta=o(p)$. Put $\psi(x)=x^{-\delta}-1+\delta(x-1)$.
+By \eqref{eq:capest} and \eqref{eq:error},
+\[
+ 0\le\sum_i\theta_i\{d_i/d-m_i^{-\delta}+\psi(m_i)\}
+       \le\delta\Delta/n .
+\]
+The summands in braces are nonnegative, and $\psi$ vanishes only at
+one. The gaps in the last two estimates of \eqref{eq:capest}, summed
+over $i$, are at most $\Delta/n$. Hence
+\begin{equation}\label{eq:limits}
+ m_+\to1,\quad d_+\to d,\quad
+ p^{-1}\big([\mu_+,K_+]+[\nu_+,L_++z_+]\big)\to1 .
+\end{equation}
+
+Write $i$ for the index of the sequence and use the sign $+$ to
+distinguish the smaller pieces. Choose a linear map $T_i$ with
+$|\det T_i|=p_i^{-1}$ and a translation $a_i$ so that
+\[
+ X_i=T_i K_{+,i}+a_i,\qquad
+ Y_i=T_i(L_{+,i}+z_{+,i})+a_i
+\]
+are uniformly bounded. Indeed, first translate a point of the
+intersection to the origin. Both sets then lie in their sum, whose
+volume after the change of scale tends to $|K+L|$ by
+\eqref{eq:limits}. It suffices to put the sum in John's position
+up to a dilation.
+
+Passing to a subsequence, let $X_i\to X$, $Y_i\to Y$. We have
+$|X|=|K|$, $|Y|=|L|$ and $|X+Y|=|K+L|$. Moreover
+$|X_i\cap Y_i|=M(X_i,Y_i)=m_{+,i}^n\to1$. Passing to the limit in
+the comparison with each fixed translate gives
+$|X\cap Y|=M(X,Y)=1$. Thus $X,Y$ form a minimizing pair. By a
+common translation we may suppose that $o\in\Int(X\cap Y)$.
+
+Put $J_i=\pi T_i^{-1}$. The set $J_i X_i$ is a translate of
+$\pi K_{+,i}$. Since $X_i$ contains a fixed ball for large $i$, the
+maps $J_i$ are bounded. Take a subsequence on which $J_i\to J$ and
+$u_i\to u\in S(E)$. The width of $K_{+,i}$ in direction $u_i$
+tends to zero by the continuity of the support function and the
+definition of the cutting height. Thus $J^tu=o$. Since $J\R^n\subset E$,
+we have $\dim J\R^n<r$.
+
+Let $\sigma$ be the first contact measure of $X,Y$. We claim that
+\begin{equation}\label{eq:limittest}
+ [\sigma,H]\le 6D_0/n\qquad(JH\subset\B^r).
+\end{equation}
+To prove this, fix a compact convex test set $H$. Suppress the index
+$i$ and suppose $|J_i h|\le b$ for $h\in H$. Put $H'=T_i^{-1}H$ and
+$e_+=[\mu_+,K_+]+[\nu_+,L_++z_+]$. For $t\ge0$ let
+$I=(K_++tH')\cap(L_++z)$ have positive volume. By \eqref{eq:first},
+\[
+ p(|I|/p)^{1/n}\le[S_{C_+},I]
+ \le e_++t[\mu_+,H']-v\cdot(z-z_+)/n .
+\]
+Here $[\mu_+,H']\le qb/n$ since $\mu_+$ is carried by $S(E)$.
+Write $z=x+t h'-y$, where $x\in K_+$, $h'\in H'$ and $y\in L_+$.
+By the assumption on the minimum and \eqref{eq:error},
+\[
+ -v\cdot(z-z_+)\le\eta p+tqb-\Delta\le\eta p+tqb .
+\]
+Taking the maximum and changing variables, we obtain
+\[
+ M(X_i+tH,Y_i)^{1/n}\le e_+/p+(\eta+2tbD_0)/n .
+\]
+If $JH\subset\B^r$, translate $H$ to contain the origin. This leaves
+both sides of \eqref{eq:limittest} unchanged, and now $|Jh|\le2$
+on $H$. Hence we can take $b=3$ for large $i$. By \eqref{eq:limits},
+$M(X+tH,Y)^{1/n}\le1+6tD_0/n$. Substitute this upper bound in the
+quotient for $X+tH,Y$ and differentiate on the right at $t=0$.
+Minimality gives
+\[
+ \lambda\frac{[S_X,H]}{|X|}-\frac{[S_{X+Y},H]}{|X+Y|}
+ \le\delta\,6D_0/n .
+\]
+By \eqref{eq:EL} the left side equals $\delta[\sigma,H]$, proving
+\eqref{eq:limittest}. Testing on arbitrarily long segments in
+$\ker J$ shows that $\supp\sigma\subset(\ker J)^\perp$, contrary
+to the minimality of $r$.
+\end{proof}
+
+\subsection{Limiting directions}
+Choose $r_0,R_0>0$ such that $r_0\le h_C\le R_0$ for all the origins
+of Proposition~\ref{prop:index}. Put
+\[
+ f=h_A-(1+\gamma)h_R,\qquad
+ B_u=\begin{cases}
+ B_*(u),&h_{B_*}(u)=h_R(u),\\
+ R(u),&h_{B_*}(u)>h_R(u),
+ \end{cases}
+ \qquad D_\gamma(u)=A(u)-(1+\gamma)B_u .
+\]
+Here a difference of sets means addition of the reflection.
+Since $R\subset B_*$, $R(u)\subset B_u$, the graph of $u\mapsto B_u$
+is closed, and $u\cdot z=f(u)$ for all $z\in D_\gamma(u)$.
+
+\begin{lemma}\label{lem:direction}
+For all sufficiently small $\gamma>0$, if
+$(u_j,v_j/q_j)\to(u,\omega)$ for caps of volumes $p_j\to0$, then
+\begin{equation}\label{eq:negative}
+ \min_{z\in D_\gamma(u)}\omega\cdot z<0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a point of each cutting section and denote its projection by
+$c_j$. Passing to a subsequence, assume $c_j\to c'\in R(u)$ and
+$q_j/p_j$ has a limit in $[0,\infty]$. Write $M_j$ for the section
+area. By the contact condition and sublinearity,
+\[
+ \max\{r_0q_j,h_K(v_j)\}
+ \le\int_{\partial C\cap C_{+,j}}wh_C(N_C)\,d\cH^{n-1}
+ \le np_j+c_j\cdot v_j .
+\]
+For the last estimate subtract the linear function determined by the
+chosen section point from $h_C$. The difference is nonnegative and
+its integral over the old boundary without the weight is $np_j$.
+
+If $q_j/p_j\to\infty$, then $h_A(\omega)\le c'\cdot\omega$ and
+$c'\cdot\omega\ge r_0$. For $x\in A(u)$ take $z=x-(1+\gamma)c'$.
+Then $\omega\cdot z\le-\gamma r_0$.
+
+Suppose $q_j=O(p_j)$. The cap depth tends to zero, and $p_j/M_j\to0$
+since projection from the origin to the cutting plane bounds all
+parallel section areas in the cap by
+$(h_C(u_j)/h_j)^{n-1}M_j$. Thus $v_j/M_j\to o$.
+Now $M_ju_j-v_j\in F$ and, by the complementary contact condition,
+\[
+ h_L(M_ju_j-v_j)\le np_j+M_jh_j .
+\]
+Consequently $u\in E\cap F$ and $h_B(u)=h_R(u)$. As
+$\mathcal Z\perp E\cap F$, $B_u=B(u)+\pi\mathcal Z$.
+
+Set $D_0=2n/r_0$. If $q_j>D_0p_j$ on a subsequence, the first
+integral estimate gives $c'\cdot\omega\ge r_0/2$. Since
+$z_+\in K_+-L_+$ and $\dist(z_-,\mathcal Z)\to0$,
+\eqref{eq:error} divided by $q_j$ gives in the limit $x\in A(u)$,
+$y\in B_u$ with $\omega\cdot(x-y)\le0$. Otherwise Lemma~\ref{lem:small}
+gives such $x,y$ with $\omega\cdot(x-y)\le-b_*/D_0$. In both cases
+$z=x-y-\gamma c'$ belongs to $D_\gamma(u)$ by convexity of $B_u$.
+Since $|\omega|\le1$, $\omega\cdot z<0$ if
+$0<\gamma<b_*/(D_0R_0)$.
+\end{proof}
+
+\subsection{The choice of origin}
+For any convex bodies $P,Q$ in $E$ we have
+\begin{equation}\label{eq:ELR}
+ \left|\bigcup_{u\in S(E)}\{x-y:x\in P(u),\ y\in Q(u)\}\right|_r=0 .
+\end{equation}
+This follows also from the theorem of Ewald, Larman and Rogers
+\cite{ELR}, applied to the convex hull of $P\times\{0\}$ and
+$Q\times\{1\}$. We give a direct proof.
+
+Write $D=P+Q$, and let $D_t$ be the open $t$-neighborhood of $D$.
+For $x\in P(u)$ and $y\in Q(u)$ put $z=x+y$ and
+\[
+ F_z=\{v:z\pm3(v-z)\in D_t\}.
+\]
+Every $F_z$ lies in the open $t$-neighborhood of $\partial D$.
+Indeed $v\in F_z$ implies $v\in D_t$ by convexity, while
+$3(z-v)\cdot u<t$ since $z\in D(u)$. Thus $v+(t/2)u\notin D$.
+
+Choose a maximal disjoint family $F_{z_i}$ and fix representations
+$z_i=x_i+y_i$ as above. The family is finite since each member
+contains a ball of radius $t/3$. If $v\in F_z\cap F_{z_i}$, averaging
+$z+3(v-z)$ and $z_i-3(v-z_i)$ gives $2z_i-z\in D_t$.
+The crossed sums $x+y_i$ and $x_i+y$ belong to $D$. Taking their
+convex combinations, separately, with $2z_i-z$ in the ratio $2:1$ gives
+\[
+ z_i\pm\tfrac13\big((x-y)-(x_i-y_i)\big)\in D_t .
+\]
+Consequently $x-y\in x_i-y_i+9(F_{z_i}-z_i)$. The outer volume in
+\eqref{eq:ELR} is at most $9^r\sum_i|F_{z_i}|_r$, which tends to zero
+with $t$ since $|\partial D|_r=0$.
+
+Apply \eqref{eq:ELR} with $P=A$ and $Q=(1+\gamma)R,(1+\gamma)B_*$.
+Moving the origin by $a\in E$ leaves $\mathcal Z$ unchanged and
+translates $A,R,B_*$ by $-a$. In particular the choice between the
+two faces in the definition of $B_u$ is unchanged. The new difference
+set is
+\[
+ (A(u)-a)-(1+\gamma)(B_u-a)=D_\gamma(u)+\gamma a .
+\]
+Thus the exceptional displacements lie in the union of the two null
+sets in \eqref{eq:ELR} multiplied by $-1/\gamma$. For almost every
+origin in the prescribed ball, $o\notin D_\gamma(u)$ for all $u$.
+Fix such an origin and write $\Sigma=\{f=0\}$. For each $u$ there
+is a vector which has strictly positive scalar product with every
+element of $D_\gamma(u)$. By compactness of the graph this remains
+true in a neighborhood of $u$. A partition of unity gives a
+continuous choice of these vectors. Denote by $W(u)$ its projection
+onto $E\cap u^\perp$. Since $u\cdot z=f(u)$ for $z\in D_\gamma(u)$,
+there is a $c_0>0$ such that
+\begin{equation}\label{eq:field}
+ W(u)\cdot z\ge c_0\qquad (|f(u)|\le c_0,\ z\in D_\gamma(u)).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:index}]
+Write $U=\{f>0\}$ and set
+\[
+ T_s(u)=\frac{u+sW(u)}{|u+sW(u)|}.
+\]
+For all sufficiently small $s>0$, $T_s$ takes $\{f\ge0\}$ into $U$.
+Otherwise take $s_i\downarrow0$ and $u_i\to u$ with $f(u_i)\ge0$
+and $f(T_{s_i}(u_i))\le0$. Necessarily $u\in\Sigma$. Choose
+$x_i\in A(u_i)$ and $y_i\in R(T_{s_i}(u_i))$. By homogeneity,
+\[
+ 0\ge f(u_i+s_iW(u_i))
+ \ge f(u_i)+s_iW(u_i)\cdot\big(x_i-(1+\gamma)y_i\big).
+\]
+Passing to a subsequence gives $x\in A(u)$, $y\in R(u)$ and
+$W(u)\cdot(x-(1+\gamma)y)\le0$, contrary to \eqref{eq:field}.
+Thus $T_s|_U$ is homotopic in $U$ to the identity. By compactness
+$T_s(\overline U)\subset U_{\gamma'}^E$ for $\gamma'>\gamma$
+sufficiently close to $\gamma$.
+
+We claim that for arbitrarily small $p>0$ each $u\in S(E)$
+admits a vector $d$ satisfying
+\begin{equation}\label{eq:jointtest}
+ u\cdot d=f(u),\qquad G_p(u)\cdot d>0,\qquad
+ (u+pW(u))\cdot d>0\quad\hbox{if }f(u)\ge0 .
+\end{equation}
+Otherwise take $p_i\downarrow0$ and exceptional $u_i\to u$.
+We may suppose that $V_{p_i}(u_i)/q_i\to\omega$, since these
+vectors have length at most one. By Lemma~\ref{lem:direction}
+there is a $z\in D_\gamma(u)$ such that $\omega\cdot z<0$. Hence
+$G_{p_i}(u_i)\to-\omega/|\omega|$. Put
+\[
+ d_i=z+\big(f(u_i)-u_i\cdot z\big)u_i.
+\]
+Then $d_i\to z$, and the first two conditions hold for large $i$.
+If $f(u)=0$, then $W(u_i)\cdot d_i>0$ by \eqref{eq:field} and
+continuity. If $f(u)\ne0$, the last condition follows at once by
+continuity. This proves the claim.
+
+Choose such a $p$ small enough for the preceding conclusions on
+$T_p$ to hold. For $0\le t\le1$ put
+\[
+ B(u,t)=(1-t)G_p(u)+t(u+pW(u)).
+\]
+Let $F$ consist of those $u$ for which, at some $t$, either
+$B(u,t)=o$ or $f(u)\le0$ and $B(u,t)=|B(u,t)|u$.
+This is a compact set disjoint from $\{f\ge0\}$ by
+\eqref{eq:jointtest}. Moreover neither alternative occurs at $t=0$
+for any $u$. Choose a continuous $\theta:S(E)\to[0,1]$ equal to zero
+on $F$ and one on $\{f\ge0\}$. The maps
+\[
+ u\longmapsto\frac{B(u,t\theta(u))}{|B(u,t\theta(u))|},
+ \qquad 0\le t\le1,
+\]
+give a homotopy from $G_p$ to a map $H$ which agrees with $T_p$ on
+$\{f\ge0\}$ and has no fixed point on $\{f\le0\}$. This proves the
+proposition.
+\end{proof}
+
+\section{Regularization of the minimum problem}\label{app:B}
+
+In Appendices~\ref{app:B}--\ref{app:K} we assume that $n\ge4$. We approximate a
+prescribed minimizing pair by pairs whose Gauss maps are Lipschitz.
+For the comparison of curvature measures it is essential that the
+approximating bodies satisfy a variational inequality. We obtain both
+properties by perturbing the minimum problem.
+
+\subsection{The perturbed quotient}
+Fix a minimizing pair $K_0,L_0$ satisfying \eqref{eq:normalize}, and write
+$a_*=v(K_0)$, $b_*=v(L_0)$ and $h=(b_*/a_*)^{1/2}$. For an arbitrary
+pair $K,L$ put
+\[
+ J=h\,\frac{[S_{K_0},K]}{a_*^{n-1}}
+       +h^{-1}\frac{[S_{L_0},L]}{b_*^{n-1}}-2\sqrt{ab}.
+\]
+By \eqref{eq:first}, $J\ge ha+h^{-1}b-2\sqrt{ab}\ge0$.
+We have $J=0$ precisely when $K,L$ are translates of $rK_0,rL_0$,
+respectively, for the same $r>0$. Let $\B$ be the unit ball, and put
+$w_0(X)=[S_{\B},X]/|\B|$. For $\eps\ge0$ define
+\[
+ \sigma=\eps^2 w_0(D),\qquad Z=D+\sigma\B,\qquad
+ T=(ab)^\lambda m^{-\delta}-\eps J.
+\]
+Consider the minimum of $c\,v(Z)/T$ over all pairs with $T>0$.
+The quotient is invariant under separate translations and a common
+dilation. It agrees with $\Gamma$ when $\eps=0$.
+
+\begin{lemma}\label{Blem1}
+For all sufficiently small $\eps>0$ the minimum is attained. With the
+normalization $m=1$, the minimizing bodies converge, up to translations,
+to $K_0,L_0$ as $\eps\to0$.
+\end{lemma}
+
+\begin{proof}
+At $K_0,L_0$ the quotient is $\inf\Gamma+O(\eps^2)$. Normalize a
+minimizing sequence by $d=1$. Since $ab\le dm$ by \eqref{eq:coarse},
+we have
+\[
+  v(Z)\ge1,\qquad 0<T\le (ab)^\lambda m^{-\delta}\le m^\rho\le1 .
+\]
+Thus $T$ and $m$ are bounded away from zero, and $J$ is bounded for
+fixed $\eps>0$. This bounds the diameters of $K$ and $L$. Indeed,
+if $u$ is parallel to a diameter of $K$, the projection formula
+\cite[Theorem~5.3.1]{Schneider} and monotonicity give
+\[
+ n[S_{K_0},K]\ge \operatorname{diam}(K)\,|\pi_u K_0|_{n-1},
+\]
+where $|\pi_u K_0|_{n-1}$ has a positive lower bound independent
+of $u$. The same argument applies to $L$. After separate translations
+we may pass to a convergent subsequence by Blaschke's selection
+theorem. Both limits have interior since $a,b\ge m$, and continuity
+gives attainment.
+
+At a minimum,
+\[
+ \inf\Gamma+O(\eps^2)\ge \frac{c\,v(Z)}{T}
+ \ge\Gamma(K,L)\left(1+\frac{\eps J}{T}\right).
+\]
+It follows that $J=O(\eps)$ in the same normalization. Hence the
+diameter bounds are uniform and $J$ vanishes at every limit. Rescaling
+to $m=1$ gives the assertion.
+\end{proof}
+
+For a minimizer of the perturbed quotient satisfying
+\eqref{eq:normalize} let $t=ab$ and put
+\begin{equation}\label{B1}
+ s=|Z|,\quad
+ \alpha=\frac{\lambda t^\lambda+\eps\sqrt t}{T},\quad
+ \delta_\eps=\frac{\delta t^\lambda}{T},\quad
+ P=\frac{a^n}{\alpha},\quad Q=\frac{b^n}{\alpha}.
+\end{equation}
+For $\eps=0$ we recover the constants in \eqref{eq:EL}.
+
+\begin{lemma}\label{Blem2}
+For every decomposition \eqref{eq:contact},
+\begin{equation}\label{B2}
+\begin{aligned}
+ \frac{S_K}{P}
+ &=\frac{S_Z}{s}+\delta_\eps\mu
+   +\frac{\eps^2[S_Z,\B]}{s|\B|}S_{\B}
+   +\frac{\eps h}{T a_*^{n-1}}S_{K_0},\\
+ \frac{S_L}{Q}
+ &=\frac{S_Z}{s}+\delta_\eps\nu
+   +\frac{\eps^2[S_Z,\B]}{s|\B|}S_{\B}
+   +\frac{\eps h^{-1}}{T b_*^{n-1}}S_{L_0}.
+\end{aligned}
+\end{equation}
+The measures $\mu,\nu$ are uniquely determined, independently of the
+maximum position. If $\eps>0$, each of $K,L$ has a ball of positive
+radius as a Minkowski summand.
+\end{lemma}
+
+\begin{proof}
+Take $o\in\Int C$. As in Lemma~\ref{lem:variation}, replace $K,L$ by
+the Wulff shapes $[k],[l]$ of continuous functions close to $h_K,h_L$.
+In the denominator we may replace the new intersection radius by
+$[\mu,k]+[\nu,l]$ and the support functions in the two linear terms
+of $J$ by $k,l$. Both substitutions give lower bounds for the
+denominator. The new sum with its added ball is contained in
+\[
+ \left[k+l+\eps^2\frac{[S_{\B},k+l]}{|\B|}\right].
+\]
+These estimates give an upper bound for the quotient, with equality
+at $h_K,h_L$. Set $k=h_K+\tau f$ and $l=h_L$. By Aleksandrov's
+variational formula \cite[Lemma~7.5.3]{Schneider}, differentiation of
+the logarithm of this bound at zero gives
+\[
+ 0=\left[
+ \frac{S_Z}{s}+\frac{\eps^2[S_Z,\B]}{s|\B|}S_{\B}
+ +\delta_\eps\mu+\frac{\eps h}{T a_*^{n-1}}S_{K_0}
+ -\frac{S_K}{P}, f\right].
+\]
+Varying $l$ gives the second equation. Uniqueness follows since
+$\delta_\eps>0$.
+
+For $\eps>0$, write $R_X=\nabla^2 h_X+h_X I$ on the sphere. Almost
+everywhere its determinant is the density of the absolutely continuous
+part of $S_X$ \cite[(10.43)]{Schneider}. We have
+$0\preceq R_K\preceq R_Z$,
+$R_Z\succeq\sigma I$ and, by \eqref{B2},
+$\det R_K\ge(P/s)\det R_Z$. The eigenvalues of
+$R_Z^{-1/2}R_KR_Z^{-1/2}$ are at most one and their product is at least
+$P/s$. Thus $R_K\succeq (P/s)\sigma I$ almost everywhere. Since the
+singular part of the distributional matrix $R_K$ is nonnegative,
+the same inequality holds in distributions. Smoothing by rotations
+and applying the support function criterion show that
+$h_K-(P/s)\sigma h_{\B}$ is a support function. The assertion for $L$
+follows in the same way.
+\end{proof}
+
+The estimate of Lemma~\ref{lem:area} also persists. In its proof use
+$S_Z\ge S_D$ and the nonnegativity of the additional terms in
+\eqref{B2}, replacing $S_C$ by $(\delta_\eps/\delta)S_C$ and $|K|,|L|$
+by $\lambda P,\lambda Q$. This gives
+\[
+ S_C\le \frac{\delta}{\delta_\eps}
+      \left(\frac{s c^n}{(\lambda^2PQ)^\lambda}\right)^{1/\delta} S_K
+\]
+and the same bound with $S_L$. By Lemma~\ref{Blem1} the coefficient
+tends to $\Gamma(K_0,L_0)^{n/\delta}<1$.
+
+\subsection{A boundary variation}
+To vary the two bodies while allowing a change in the maximizing
+translation, we use the following local form of Minkowski's first
+inequality.
+
+\begin{lemma}\label{Blem3}
+Let $C_j\to C$ in the Hausdorff metric, $|C|=1$, and let $\eta>0$.
+For all sufficiently large $j$ we have
+\[
+ n\big(v(C_j)-1\big)\le\int_{\partial C}
+       g(n_C(x),x)\,d\cH^{n-1}(x)
+\]
+for every integrable majorant $g$ satisfying, for almost all
+$x\in\partial C$ and $u=n_C(x)$,
+\[
+ y\cdot u-h_C(u)\le g(u,x)
+       \qquad\text{if }y\in C_j,\quad |y-x|<\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+Divide $C$ by successive hyperplane cuts into finitely many convex
+bodies $B_i$ of diameter at most $\eta/2$. Repeat each cut in $C_j$,
+keeping its normal and the two volume fractions in the piece being
+cut. Thus $|B_{ji}|=|C_j||B_i|$. For each cut the height converges
+to the original height, by continuity and strict monotonicity of the
+cap volume between the supporting planes. Both pieces have interior,
+so they converge in the Hausdorff metric. Hence $d_H(B_{ji},B_i)<\eta/2$
+for every $i$ when $j$ is sufficiently large.
+
+By \eqref{eq:first}, with $u=n_{B_i}(x)$,
+\[
+ n|B_i|\big(v(C_j)-1\big)\le
+ \int_{\partial B_i}\big(h_{B_{ji}}(u)-x\cdot u\big)\,d\cH^{n-1}(x).
+\]
+Every point of $B_{ji}$ lies within distance $\eta$ of every point
+of $B_i$. On the part of $\partial B_i$ inherited from $\partial C$
+the integrand is therefore at most $g(u,x)$ almost everywhere.
+On a face introduced by a cut at height $a$, with corresponding
+height $a_j$ in the second subdivision, it is at most $a_j-a$ on
+the lower side and $a-a_j$ on the upper side. The two sides have the
+same area, even if subsequently subdivided in different ways.
+Summation proves the assertion.
+\end{proof}
+
+For $F,H\in C(S^{n-1}\times\R^n)$ put
+\[
+ I_X(F)=\int_{\partial X} F(n_X(x),x)\,d\cH^{n-1}(x),\qquad
+ H_\sigma(u,x)=H(u,x-\sigma u).
+\]
+
+\begin{proposition}\label{Bprop4}
+For each lift $w$ of $\mu$ one can choose a maximum position of the
+minimizing pair for $c\,v(Z)/T$ in which
+\begin{equation}\label{B3}
+\begin{aligned}
+ \frac{I_K(F)}P+\frac{I_L(G)}Q
+ &\ge \frac{I_Z(H_\sigma)}s\\
+ &\quad+\delta_\eps\int_{\partial C}
+ \big(w F(n_C,x)+(1-w)G(n_C,x)\big)\,d\cH^{n-1}(x)
+\end{aligned}
+\end{equation}
+for all nonnegative continuous functions $F,G,H$ which are convex in
+their second variables and satisfy
+\[
+ H(u,x+y)\le F(u,x)+G(u,y).
+\]
+Here the lift is translated with the intersection.
+\end{proposition}
+
+\begin{proof}
+Start in any maximum position and put
+$\mathcal Z=\{z:|C_z|=1\}$, where $C_z=K\cap(L+z)$. The set
+$\mathcal Z$ is compact and convex by the Brunn--Minkowski inequality.
+For $z\in\mathcal Z$ we have
+\[
+ 1\le[S_C,C_z]\le[\mu,K]+[\nu,L]=1.
+\]
+Thus $C_z=C+b(z)$, with the same contact measures. The map $b$ is
+continuous by compactness. It is affine since
+$(1-t)C_z+tC_{z'}\subset C_{(1-t)z+tz'}$ is an equality by volume.
+Put
+\[
+ J_z(F,G)=\int_{\partial C}F(n_C,x+b(z))\,d\widetilde\mu(x)
+       +\int_{\partial C}G(n_C,x+b(z)-z)\,d\widetilde\nu(x).
+\]
+We first prove \eqref{B3} with the boundary integral on its right
+replaced by $\min_{z\in\mathcal Z}J_z(F,G)$.
+
+For small $\eta>0$ let
+\[
+ K_\eta=\{x\in K:x\cdot u+\eta F(u,x)\le h_K(u)
+                  \text{ for all }u\in S^{n-1}\},
+\]
+and define $L_\eta$ using $G$. These are convex bodies. We have
+\[
+ |K_\eta|=|K|-\eta I_K(F)+o(\eta).
+\]
+In fact, along a ray of direction $v$ from a fixed interior point let
+$x,x_\eta$ be the endpoints at distances $r,r_\eta$. Since $F$ is
+bounded on $S^{n-1}\times K$, comparison with a contraction gives
+$0\le r-r_\eta=O(\eta)$ uniformly. At a regular $x$ put $u=n_K(x)$
+and choose an active normal $u_\eta$ in the definition of $K_\eta$.
+Then $u_\eta\to u$ and
+\[
+ \eta F(u,x_\eta)\le (r-r_\eta)u\cdot v,\qquad
+ (r-r_\eta)u_\eta\cdot v\le\eta F(u_\eta,x_\eta).
+\]
+Radial integration gives the formula, and likewise for $L_\eta$.
+
+The regularized sum of $K_\eta,L_\eta$ lies in $Z$ and satisfies
+\[
+ p\cdot u+\eta H_\sigma(u,p)\le h_Z(u)+o(\eta)
+\]
+uniformly in $u$ and in its points $p$. Indeed, write $p=x+y+e$
+with $x\in K_\eta$, $y\in L_\eta$ and $|e|\le\sigma$, using
+$w_0(K_\eta+L_\eta)\le w_0(D)$. For $\sigma>0$ the error is at most
+\[
+ \eta\omega(|e-\sigma u|)-\frac{|e-\sigma u|^2}{2\sigma},
+\]
+by $\sigma-e\cdot u\ge|e-\sigma u|^2/(2\sigma)$, where $\omega$ is a
+modulus of continuity of $H$ on the compact set in question. The
+supremum of this expression is $o(\eta)$. For
+$\sigma=0$ the assertion is immediate. Applying the first radial
+inequality above to this sum, with $H_\sigma$ in place of $F$ and
+the uniform error $o(\eta)$, bounds its volume from above by
+$s-\eta I_Z(H_\sigma)+o(\eta)$. Indeed, the radial distances change by
+$O(\eta)$ since both summands contain contractions of ratio $1-O(\eta)$.
+
+Let $\eta_i\downarrow0$ and let $z_i$ maximize the intersection of
+$K_{\eta_i}$ and $L_{\eta_i}+z_i$. On passing to a subsequence we
+have $z_i\to z_*\in\mathcal Z$. Put $y_*=b(z_*)$. Since the limiting
+bodies have a common interior point,
+\[
+ C_i=\big(K_{\eta_i}\cap(L_{\eta_i}+z_i)\big)-y_*\longrightarrow C .
+\]
+Fix $r>0$. By uniform continuity choose $\eta>0$ so small that,
+for all large $i$, $x\in\partial C$, $u=n_C(x)$ and $y\in C_i$ with
+$|y-x|<\eta$, the quantity $y\cdot u-h_C(u)$ is bounded above by
+each of the two expressions
+\[
+\begin{aligned}
+ g_K(u,x)&=h_K(u)-h_C(u)-y_*\cdot u
+       -\eta_i\big(F(u,x+y_*)-r\big),\\
+ g_L(u,x)&=h_L(u)-h_C(u)+(z_i-y_*)\cdot u
+       -\eta_i\big(G(u,x+y_*-z_*)-r\big).
+\end{aligned}
+\]
+Indeed $y+y_*\in K_{\eta_i}$ and $y+y_*-z_i\in L_{\eta_i}$.
+Apply Lemma~\ref{Blem3} with $g=\min\{g_K,g_L\}$. Integrate $g_K$
+against $\widetilde\mu$ and $g_L$ against $\widetilde\nu$. The
+support differences vanish by the contact relations and the
+translation terms integrate to zero by balance. We obtain
+\[
+ n\big(v(C_i)-1\big)\le
+ -\eta_i\big(J_{z_*}(F,G)-r\,\cH^{n-1}(\partial C)\big).
+\]
+Letting $r\downarrow0$ gives
+\[
+ \limsup_{i\to\infty}\frac{n\big(v(C_i)-1\big)}{\eta_i}
+ \le -J_{z_*}(F,G).
+\]
+The linear terms of $J$ cannot increase under these variations. Thus
+the new denominator $T_i$ satisfies
+\[
+ \frac{T_i}{T}\ge 1+\frac{\eta_i}{n}
+ \left(\delta_\eps J_{z_*}(F,G)-\frac{I_K(F)}P-\frac{I_L(G)}Q\right)
+ +o(\eta_i).
+\]
+Comparing this with the upper estimate for the numerator and using
+minimality gives
+\[
+ 0\le\frac{I_K(F)}P+\frac{I_L(G)}Q
+       -\frac{I_Z(H_\sigma)}s-\delta_\eps J_{z_*}(F,G).
+\]
+
+Finally, for a finite collection of triples write the desired
+inequalities in the form $f_i(z)\le0$, with $f_i$ continuous and convex
+on $\mathcal Z$. Every convex combination of the $f_i$ has nonpositive
+minimum, by applying the preceding argument to the same combination
+of triples. Consequently the closed convex set
+\[
+ \{(f_1(z),\ldots,f_N(z)):z\in\mathcal Z\}+[0,\infty)^N
+\]
+contains the origin. Otherwise strict separation would give a convex
+combination with positive minimum. By compactness there is one $z$
+for all the triples. Replacing $G(u,y),H(u,y)$ by $G(u,y+z),H(u,y+z)$
+now gives \eqref{B3} for $K,L+z$.
+\end{proof}
+
+\section{A monotonicity theorem for closed forms}\label{app:C}
+
+Let $Y$ and $Z$ be convex bodies in $\R^n$, and set $m=n-1$. In the discussion of forms $m$ denotes the
+dimension of the sphere, and $k$ denotes the degree of a form. Write
+\[
+ f=h_Z-h_Y,\qquad U=\{u\in S^m:f(u)>0\}.
+\]
+To each cohomology class of $U$ we associate a least energy on
+$\partial Y$. We shall show that this energy cannot increase when $Y$ is
+replaced by $Z$. In the application, $Y$ is a dilate of an intersection
+and $Z$ is one of the intersecting bodies. The precise estimate is
+\eqref{C5}. Throughout this section $1\le k<m$.
+
+\subsection{The smooth case}
+Denote by $g,\nabla$ and $d\sigma$ the metric, connection and volume
+element of $S^m$. For a function $h$ on $S^m$ put $R_h=\nabla^2h+hg$.
+If $H=R_{h_Y}$ is smooth and positive definite, let
+\[
+ dA_k(Y)=(\det\nolimits_g H)\,{\textstyle\bigwedge^k}H^{-1}\,d\sigma .
+\]
+We identify vectors and covectors by $g$. In the induced metric on forms,
+increasing exterior products of an orthonormal coframe are orthonormal.
+Fix a smooth closed $k$-form $\omega_0$ on $U$. For $U_\tau=\{f>\tau\}$,
+$\tau>0$, put
+\begin{equation}\label{C1}
+\begin{aligned}
+ E(Y,f;\omega)&=\int_U f^{k+1}\langle dA_k(Y)\omega,\omega\rangle,\\
+ M_\tau(Y)&=\inf_{[\omega]=[\omega_0]}
+    \int_{U_\tau} f^{k+1}\langle dA_k(Y)\omega,\omega\rangle .
+\end{aligned}
+\end{equation}
+In the second line the forms are smooth on $\overline{U_\tau}$ and the
+class is restricted to this set. We keep $f$ fixed when varying $Y$.
+
+\begin{theorem}\label{Cthm1}
+Suppose that $h_Y,h_Z$ are smooth, that $R_{h_Y},R_{h_Z}$ are positive
+definite, and that $0$ is a regular value of $f$. For all sufficiently
+small $\tau>0$,
+\[
+ t\longmapsto M_\tau((1-t)Y+tZ)
+\]
+is nonincreasing on $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Write $Y_t=(1-t)Y+tZ$ and $H=R_{h_{Y_t}}$. To differentiate the energy
+it is convenient to absorb the factor $f^{k+1}$ into a metric and a
+volume element, both independent of $k$. Consider the immersion
+$X(u)=u/f(u)$ of $U$. Differentiation in $\R^n$ gives
+\[
+ \partial_v(X_*w)=X_*(\bar\nabla_v w)-c(v,w)X,\qquad
+ \bar\nabla_v w=\nabla_v w-\frac{df(v)w+df(w)v}{f},\quad c=\frac{R_f}{f}.
+\]
+Consequently $\bar\nabla$ preserves the volume element
+$\nu=f^{-m-1}d\sigma$ and has curvature
+$\bar R(v,w)z=c(w,z)v-c(v,z)w$. The metric $\bar H=H/f$ is Codazzi with
+respect to $\bar\nabla$. Indeed,
+\[
+ f\bar\nabla_i\bar H_{jl}
+    =\nabla_i H_{jl}+f^{-1}(f_i H_{jl}+f_j H_{il}+f_l H_{ij})
+\]
+is symmetric in the three indices. If $\bar D$ is the determinant of
+$\bar H$ in a frame of $\nu$-volume one, then
+\[
+ d\bar V=\bar D\nu=f(\det\nolimits_g H)d\sigma,\qquad
+ f^{k+1}\langle dA_k(Y_t)\omega,\omega\rangle=|\omega|_{\bar H}^2\,d\bar V .
+\]
+
+For small $\tau$ the boundary of $U_\tau$ is smooth. Denote its outward
+$\bar H$-unit normal by $N$.
+There is a smooth minimizer $\alpha$ satisfying $\iota_N\alpha=0$ on
+$\partial U_\tau$. In fact, write $d\bar V=w\,d\mathrm{vol}_{\bar H}$ and
+apply the Hodge--Morrey--Friedrichs theorem \cite[pp.~59--112]{Schwarz}
+to the class
+lifted to $\overline{U_\tau}\times S^1$ with metric
+$\bar H+w^2d\theta^2$. Uniqueness makes its absolute harmonic
+representative invariant under the rotations and reflections of the
+circle. It is therefore the lift of a form $\alpha$ on the base. Its
+squared norm is $2\pi$ times the integral to be minimized.
+
+Use a $\bar H$-orthonormal frame $e_i$ at the point of calculation, write
+$\bar\nabla_i=\bar\nabla_{e_i}$, and let $\epsilon_i$ and $\iota_i$
+denote exterior multiplication by the dual covector and contraction
+by $e_i$, respectively. We contract with $\bar H$ and sum over repeated
+indices in tensor identities. We have
+\[
+ \sum_i\epsilon_i\bar\nabla_i\alpha=0,\qquad
+ \sum_i\iota_i\bar\nabla_i\alpha=0 .
+\]
+The first equation is closedness. The second follows by orthogonality
+to compactly supported exact forms and integration by parts. Indeed,
+in a frame of $\nu$-volume one the coefficients of
+$\bar D\,{\textstyle\bigwedge^k}\bar H^{-1}$ are signed complementary
+minors of $\bar H$. Their divergences in either alternating family of
+indices vanish by the Codazzi identity.
+
+Put $B^{ij}=\delta_{ij}|\alpha|^2-\langle\iota_i\alpha,\iota_j\alpha\rangle$.
+Since $\partial_t\bar H=c$, the derivative of the integral at fixed
+$\alpha$ is
+\[
+ I=\int_{U_\tau} B^{ij}c_{ij}\,d\bar V .
+\]
+The sign of $I$ follows from the divergence identities
+\begin{align*}
+ \bar D^{-1}\bar\nabla_i(\bar D B^{ij})
+      &=\langle\bar\nabla_j\alpha,\alpha\rangle,\\
+ \bar D^{-1}\bar\nabla_j\bar\nabla_i(\bar D B^{ij})
+      &=|\bar\nabla\alpha|^2+k B^{ij}c_{ij}.
+\end{align*}
+To verify them, write $B^{ij}=\langle\epsilon_i\alpha,\epsilon_j\alpha\rangle$.
+The coefficients of the two factors of $\alpha$ in $\bar D B^{ij}$
+are now the complementary minors with $k+1$ free indices in each
+family. Thus in taking the divergences only the factors $\alpha$
+are differentiated. For the first identity use the two equations for
+$\alpha$ and $\iota_i\epsilon_j+\epsilon_j\iota_i=\delta_{ij}$.
+In the second identity the terms with one derivative on each factor
+reduce to
+\[
+ \sum_{i,j}\langle\epsilon_i\bar\nabla_j\alpha,
+                     \epsilon_j\bar\nabla_i\alpha\rangle
+ =|\bar\nabla\alpha|^2-\Big|\sum_i\iota_i\bar\nabla_i\alpha\Big|^2.
+\]
+Of the two terms with both derivatives on one factor, the first vanishes
+by differentiating $d\alpha=0$. In the other, commute the derivatives
+and use $d\alpha=0$ again. What remains is the inner product of $\alpha$
+with
+\[
+ \sum_{i,j}\iota_i\epsilon_j[\bar\nabla_j,\bar\nabla_i]\alpha
+ =-\sum_{i,j}\epsilon_j\iota_i[\bar\nabla_j,\bar\nabla_i]\alpha .
+\]
+The curvature formula gives the commutator
+$c(e_j,\cdot)\wedge\iota_i-c(e_i,\cdot)\wedge\iota_j$.
+In a frame diagonalizing $c$ the coefficient of $|\alpha_J|^2$ in
+this inner product is $k\sum_{i\notin J}c_{ii}$, as asserted.
+
+At a boundary point take $e_m=N$. The outward flux, relative to
+$w\,d\mathrm{area}_{\bar H}$, is
+\[
+ \langle\bar\nabla_N\alpha,\alpha\rangle
+   =-\sum_{i<m}\langle\iota_{\bar\nabla_{e_i}N}\alpha,\iota_i\alpha\rangle .
+\]
+Indeed, integrate the second identity against $d\bar V=\bar D\nu$.
+Since $\bar\nabla$ preserves $\nu$, the first identity gives the
+boundary term. Closedness gives $\bar\nabla_N\alpha=\sum_i\epsilon_i\iota_N
+\bar\nabla_i\alpha$ at the point. The term with $i=m$ is orthogonal to
+$\alpha$, since $\iota_N\alpha=0$. In the other terms differentiate $\iota_N\alpha=0$ along the
+boundary. Write $N=\sqrt f\,N_0$ and $e_i=\sqrt f\,E_i$ in
+an $H$-orthonormal frame. For $i<m$,
+\[
+ \bar\nabla_{e_i}N=f\nabla_{E_i}N_0-df(N_0)E_i.
+\]
+Regularity of the zero level gives a positive lower bound for
+$-df(N_0)$ and an upper bound for $|\nabla_{E_i}N_0|$, uniform in $t$
+and small $\tau$. Since $f=\tau$ here, the symmetric part of the
+tangential matrix is positive definite for small $\tau$. The flux is
+therefore nonpositive. Integration yields
+\begin{equation}\label{C2}
+ kI\le -\int_{U_\tau}|\bar\nabla\alpha|^2\,d\bar V .
+\end{equation}
+On the fixed domain the norms vary smoothly and are uniformly equivalent,
+so the minimum is Lipschitz in $t$. Testing at $t+s$ with the minimizer
+at $t$ bounds the upper right derivative by $I$. Now \eqref{C2} gives the
+assertion since $k>0$.
+\end{proof}
+
+\subsection{Bodies with a ball as a summand}
+Let $Y$ have a ball of positive radius as a Minkowski summand. Its Gauss
+map $N_Y:\partial Y\to S^m$ is Lipschitz. Indeed, if $Y=Y'+r\B$,
+then $rN_Y(x)=x-P_{Y'}x$, where $P_{Y'}$ is metric projection.
+At almost every boundary point write $W_Y=DN_Y$ and
+$\mathrm{II}_Y(v,w)=\langle W_Yv,w\rangle$. In a principal frame, with
+principal curvatures $\kappa_1,\ldots,\kappa_m$, put
+\[
+ |\alpha|^2_{\mathrm{II}_Y^{-1}}
+      =\sum_{|J|=k}\frac{|\alpha_J|^2}{\prod_{j\in J}\kappa_j}.
+\]
+A term with vanishing denominator is zero if the numerator is zero and
+$+\infty$ otherwise. This is the increasing limit obtained by adding a
+positive multiple of the metric to $\mathrm{II}_Y$ and letting it tend
+to zero.
+
+For continuous $f$ on $S^m$ put $U=\{f>0\}$ and $\Omega_Y=N_Y^{-1}(U)$.
+If $\omega_0$ is a smooth closed $k$-form on $U$ and $B$ is a Borel set,
+define
+\begin{equation}\label{C3}
+\begin{aligned}
+ E_\partial(Y,f;\alpha;B)
+   &=\int_{B\cap\Omega_Y} f(N_Y)^{k+1}|\alpha|^2_{\mathrm{II}_Y^{-1}}\,
+                    d\cH^m,\\
+ M_\partial(Y,f;\omega_0)
+   &=\inf_{[\alpha]=N_Y^*[\omega_0]} E_\partial(Y,f;\alpha;\partial Y).
+\end{aligned}
+\end{equation}
+The infimum is over locally square integrable, weakly closed forms of
+finite energy on $\Omega_Y$. In radial coordinates about an interior
+point we determine the class by integration against compactly supported
+smooth closed forms of complementary degree. These pairings determine
+the class also for distributional forms, by de Rham duality
+\cite{deRham}. If
+$\omega_0$ is bounded, $N_Y^*\omega_0$ has finite energy. In fact
+\[
+ |N_Y^*\omega_0|^2_{\mathrm{II}_Y^{-1}}=
+ \sum_{|J|=k}|(\omega_0)_J(N_Y)|^2\prod_{j\in J}\kappa_j
+\]
+in a principal frame, and $W_Y$ is bounded. For smooth bodies of
+positive curvature, changing variables by $N_Y$ gives
+\[
+ E_\partial(Y,f;N_Y^*\omega;\partial Y)=E(Y,f;\omega).
+\]
+
+\begin{lemma}\label{Clem2}
+If $[\omega_0]\ne0$ in $H^k(U;\R)$, then $M_\partial(Y,f;\omega_0)>0$.
+\end{lemma}
+\begin{proof}
+For small $a>0$ let $x_a(u)$ maximize $u\cdot x-a|x|^2$ over $Y$.
+This is the metric projection of $u/(2a)$ onto $Y$. It depends
+continuously on $u$ and lies on $\partial Y$. Its normal is in the
+direction $u-2ax_a(u)$, whence
+$N_Y\circ x_a$ tends uniformly to the identity. On the support of a
+cycle in $U$ detecting $[\omega_0]$, this map is homotopic in $U$ to
+the identity for small $a$. Thus $N_Y^*[\omega_0]\ne0$. On the support
+of a compactly supported test form detecting this latter class,
+$f(N_Y)$ is bounded below by a positive number and $W_Y$ is bounded.
+The Cauchy--Schwarz inequality now gives a positive lower bound in
+\eqref{C3}.
+\end{proof}
+
+\begin{theorem}\label{Cthm3}
+Let $Y,Z$ have balls of positive radii as summands and contain the origin
+in their interiors. If $f=h_Z-h_Y$, then for every smooth closed
+$k$-form $\omega_0$ on $U=\{f>0\}$,
+\[
+ M_\partial(Z,f;\omega_0)\le M_\partial(Y,f;\omega_0).
+\]
+\end{theorem}
+\begin{proof}
+For either body denote the gauge by $\varphi$ and write
+$x(q)=q/\varphi(q)$, $q\in S^m$. The map $x$ is bi-Lipschitz,
+$q\cdot N(x(q))$ is bounded away from zero, and
+$D\varphi(q)=\varphi(q)N(x(q))/(q\cdot N(x(q)))$, where $D$ is
+the Euclidean derivative of the homogeneous extension. Thus $\varphi$
+is $C^{1,1}$ on the sphere. Differentiating the normal gives
+\begin{equation}\label{C4}
+ N(x(q))=\frac{D\varphi(q)}{|D\varphi(q)|},\qquad
+ x^*\mathrm{II}=\frac{R_\varphi}{\varphi|D\varphi|}.
+\end{equation}
+The area density in these coordinates depends continuously on $\varphi$
+and its first derivatives and is positive.
+
+We first establish lower semicontinuity on the $Z$ side. Approximate
+the gauge of $Z$ by convolution on the rotation group
+and addition of positive constants tending to zero on $S^m$. The
+resulting bodies $Z_j$ are smooth with positive curvature. Their gauges
+converge in $C^1$ and in $W^{2,p}$ for every finite $p$. The spherical
+Hessians are uniformly bounded and, on passing to a subsequence, converge
+almost everywhere. Dilations with factors tending to one do not affect
+these assertions.
+
+Let $f_j\to f$ uniformly with $\{f_j>0\}\subset U$. Suppose forms on
+$\partial Z_j$ in the prescribed classes have bounded energies for
+$f_j$. By \eqref{C4} their radial pullbacks are bounded in $L^2$ on
+each compact subset of the radial image of $\Omega_Z$. A subsequence
+converges weakly there to a closed form in the required class. Indeed,
+near the support of any test form the normal maps are eventually
+homotopic in $U$ to the limiting normal map. To prove lower
+semicontinuity, add $b g$, $b>0$, to each pulled back second fundamental
+form. The resulting quadratic weights are bounded on compact subsets and
+converge almost everywhere. Multiplication by their square roots thus
+preserves weak convergence to the corresponding weighted limit in $L^2$.
+Apply lower semicontinuity of the norm, exhaust the open set, and let
+$b\downarrow0$. This argument applies also when the body is fixed.
+
+For the upper bound we may assume that $M_\partial(Y,f;\omega_0)$
+is finite. Fix an admissible $\alpha$ on $\Omega_Y$ in radial
+coordinates. Add $a>0$ to the gauge of $Y$ on $S^m$ and
+then convolve. Before convolution the new second fundamental form
+in \eqref{C4} is bounded below by $(1-o(1))x^*\mathrm{II}_Y$, since
+the numerator becomes $R_\varphi+ag$. For fixed $a$ the smoothed
+forms are bounded below by a positive multiple of $g$ and converge
+almost everywhere along a subsequence as the kernels shrink.
+
+Dilate $Z$ by $1-\sqrt a$ before smoothing. Take both smoothing errors
+in $C^1$ to be $o(a)$. With $Y_j,Z_j$ denoting the smooth bodies and
+$f_j=h_{Z_j}-h_{Y_j}$, we obtain, for some $c>0$ independent of $a$,
+\[
+ f_j(u)\le f(u)-c\sqrt a,\qquad
+ f_j(N_{Y_j}(q))\le f(N_Y(q))-c\sqrt a .
+\]
+Here the Gauss maps are written in radial coordinates. Indeed,
+$\min h_Z>0$, the normals of $Y$ change by $O(a)$ and the support
+functions are uniformly Lipschitz. Sard's theorem applied to
+$h_{Y_j}/h_{Z_j}$ permits a further dilation by a factor $1+o(a)$ so
+that $0$ is a regular value of $f_j$. For fixed $a$, positivity of $f_j(N_{Y_j}(q))$ implies
+$f(N_Y(q))\ge c\sqrt a$. The new radial domains on the $Y$ side thus
+have closures in a common compact subset of the old one. On a neighborhood of this subset normalized linear
+interpolation joins the normal maps in $U$.
+
+Average the pullbacks of $\alpha$ under small rotations near this
+compact set. The resulting smooth closed forms converge in local $L^2$
+and have the same class by the rotation homotopy. For fixed $a$ the
+uniform lower bound for the smoothed second fundamental forms allows us
+to replace the smooth forms in the integral by $\alpha$ with an error
+tending to zero. At fixed $a$, dominated convergence now removes the
+convolution, using the positive part of the weight. The limiting weight
+is at most $f(N_Y)_+^{k+1}$ on the sphere. The area
+densities converge uniformly as $a\downarrow0$, and the comparison before
+convolution bounds the inverse norm squared by $(1-o(1))^{-k}$ times the
+original one. Thus we obtain the upper bound
+\[
+ (1+o(1))E_\partial(Y,f;\alpha;\partial Y)
+\]
+as $a\downarrow0$. Choose a diagonal sequence realizing this estimate.
+In normal coordinates the smooth forms are competitors in \eqref{C1}.
+Apply Theorem~\ref{Cthm1} with sufficiently small $\tau_j\in(0,1/j)$
+and take the minimizers for $Z_j$ on $\{f_j>\tau_j\}$. Replacing $f_j$
+by $f_j-\tau_j$ only decreases their energies. The lower limit argument
+for $Z_j$ therefore gives the assertion upon taking the infimum over
+$\alpha$.
+\end{proof}
+
+\subsection{Intersections}
+The intersection of two bodies having a ball as a summand may have
+corners. In applying the preceding theorem we need the following
+estimate, in which only the part of $\partial L$ in the interior of $K$
+occurs on the right.
+
+\begin{theorem}\label{Cthm4}
+Let $K,L$ have balls of positive radii as summands, and let $C=K\cap L$
+contain the origin in its interior. Put $f=h_K-\beta h_C$, $\beta>1$,
+and $U=\{f>0\}$. Fix a smooth closed $k$-form $\omega_0$ on $U$.
+For compact $S\subset U$ put
+\[
+ m_K(S)=\inf_{[\omega]=[\omega_0]}
+          E_\partial(K,f;N_K^*\omega;N_K^{-1}(S)),
+\]
+where $\omega$ ranges over smooth closed forms on $U$. For each such $S$
+and each $\eps>0$ there is a compact $T\subset U$ such that
+\begin{equation}\label{C5}
+ m_K(S)\le(\beta^{m-k}+\eps)
+    E_\partial(L,f;N_L^*\omega;N_L^{-1}(T)\cap\Int K)
+\end{equation}
+for every $\omega$ in the indicated class.
+\end{theorem}
+\begin{proof}
+We may suppose $S$ nonempty. First choose $\delta>0$ such that
+$(1+\delta)^{k+1}\beta^{m-k}<\beta^{m-k}+\eps$. Then choose $a>\beta$
+so close to $\beta$ that
+\[
+ (1+\delta)^{k+1}a^{m-k}\le\beta^{m-k}+\eps,\qquad
+ g=h_K-a h_C>0\quad\hbox{on }S,\qquad f<(1+\delta)g\quad\hbox{on }S.
+\]
+Put $T=\{g\ge0\}\subset U$. For $r>0$ write
+\[
+ H=C+r\B,\qquad F=h_K-a h_H=g-ar\quad\hbox{on }S^m .
+\]
+For small $r$ we have $f\le(1+\delta)F$ on $S$. We first show that
+\begin{equation}\label{C6}
+ m_K(S)\le(1+\delta)^{k+1}a^{m-k}M_\partial(H,F;\omega_0).
+\end{equation}
+Indeed, apply Theorem~\ref{Gthm1} to any competitor for
+$M_\partial(K,F;\omega_0)$, with $\omega_0$ restricted to $\{F>0\}$.
+The smooth approximants on a neighborhood of $S$ may be taken on
+all of $U$. To see this, write each as $\omega_0+d\eta$ near $S$ and
+replace $\eta$ by $\chi\eta$, where $\chi$ is smooth, has compact
+support in the domain of $\eta$ and equals one near $S$. Local convergence in the norm of \eqref{C3} gives
+$m_K(S)\le(1+\delta)^{k+1}M_\partial(K,F;\omega_0)$.
+Now apply Theorem~\ref{Cthm3} with $Y=aH$ and $Z=K$. Dilation by $a$
+multiplies the area element by $a^m$ and pulls the second fundamental
+form back to $a\,\mathrm{II}_H$. This proves \eqref{C6}.
+
+For $y\in\partial H$ write $x=P_Cy$ and $y=x+ru$, where $P_C$ is
+the metric projection onto $C$ and $u=N_H(y)$. Suppose $F(u)>0$.
+Then $u$ is an outer normal of $C$ at $x$ and $x\in\partial L$,
+since otherwise $h_K(u)=h_C(u)$. Put $v=N_L(x)$. If $x\in\Int K$,
+then $u=v$. Otherwise, with $p=N_K(x)$, the normal cone formula gives
+\[
+ u=d p+b v,\qquad d,b\ge0.
+\]
+The coefficients are bounded independently of $r$, as is seen by
+taking the scalar product with $x$. Since $h_C$ is linear on this
+cone and $h_K$ is subadditive,
+\[
+ 0<g(u)\le b g(v)-(a-1)d h_C(p),\qquad f(u)\le b f(v).
+\]
+In the first case take $b=1$. Thus $b>0$ and $v\in T$ in either case.
+Moreover, for $0\le s\le d$ we have
+$g(u-sp)\ge g(u)+(a-1)s h_C(p)$. By homogeneity the normalized
+segment joining $u$ to $v$ lies in $\{g>0\}$.
+
+On $N_H^{-1}(\{F>0\})$ the mapping $V(y)=N_L(P_C y)$ is Lipschitz.
+The homotopy just given takes place in $U$. Consequently
+$V^*\omega$ is weakly closed and represents $N_H^*[\omega_0]$ there,
+by the homotopy formula for Lipschitz pullbacks.
+To estimate its energy, let $t\B$ be a summand of $L$ and use primes
+for the points corresponding to $y'$ in the same open set. The ball
+of radius $t$ tangent at $x'$ lies in $L$. Hence
+\[
+ v\cdot(x-x')\ge t(1-v\cdot v')=\tfrac12t|v-v'|^2 .
+\]
+As $u'$ supports $C$ at $x'$ and $y-y'=x-x'+r(u-u')$, we obtain
+\[
+ (u-u')\cdot(y-y')\ge u\cdot(x-x')\ge\tfrac12tb|v-v'|^2.
+\]
+At points of differentiability this gives
+$tb|DV(w)|^2\le2\,\mathrm{II}_H(w,w)$ for every tangent vector $w$.
+Taking exterior powers, with the convention in \eqref{C3}, yields
+\begin{equation}\label{C7}
+ F(u)^{k+1}|V^*\omega|^2_{\mathrm{II}_H^{-1}}
+ \le f(u)\left(\frac{2f(v)}t\right)^k |\omega(v)|^2 .
+\end{equation}
+The right side is bounded independently of $r$ for each fixed $\omega$,
+since $T$ is compact in $U$.
+
+If $x\in\partial K\cap\partial L$ is a regular point of $\partial C$,
+then $u=p=v$, contrary to $g(u)>0$. The singular set of $\partial C$
+has zero $\cH^m$-measure. Its inverse image under $P_C$ on $\partial H$
+has measure at most $\cH^m(\partial H)-\cH^m(\partial C)$, since
+$P_C$ maps the complement onto the regular set and is nonexpanding.
+This difference tends to zero by continuity of surface area.
+Thus the contribution from $\partial K\cap\partial L$ is $o(1)$ by
+\eqref{C7}.
+
+Over $\partial L\cap\Int K$ the map $x\mapsto x+rN_L(x)$ has area
+multiplier $\det(I+rW_L)$ and the new shape operator is
+$W_L(I+rW_L)^{-1}$. Here $V=N_H$ locally. In a principal frame each
+nonnegative curvature $\kappa$ is replaced by $\kappa/(1+r\kappa)$.
+Since $F\le f$ and $W_L$ is bounded, \eqref{C3} gives
+\[
+ E_\partial(H,F;V^*\omega;\partial H)
+ \le (1+O(r))E_\partial(L,f;N_L^*\omega;N_L^{-1}(T)\cap\Int K)+o(1).
+\]
+Use this competitor in \eqref{C6} and let $r$ tend to zero.
+\end{proof}
+
+\section{Curvature measures at the contact normals}\label{app:D}
+
+Let $K,L$ minimize the quotient of Appendix~\ref{app:B} with
+$\eps>0$, and choose their position as in Proposition~\ref{Bprop4}.
+As before, $C=K\cap L$, $D=K+L$ and $Z=D+\sigma\B$. By
+Lemma~\ref{Blem2}, $K,L$ have balls of positive radii as summands.
+Put $m=n-1$.
+Identify tangent and cotangent vectors by the round metric. For
+$0\le k\le m$ and a convex body $Y$ with smooth support function,
+let
+\[
+ dA_k(Y)=*^{-1}\big(\textstyle\bigwedge^{m-k}R_Y\big)*\,d\sigma_m,
+ \qquad R_Y=R_{h_Y}=\nabla^2 h_Y+h_Y I,
+\]
+where $*$ is the Hodge star on $S^m$ and $d\sigma_m$ is spherical area.
+For $R_Y>0$ the density is
+$(\det R_Y)\bigwedge^k R_Y^{-1}$, as in Appendix~\ref{app:C}.
+We shall see that $A_k$ extends by
+weak continuity to all convex bodies. In particular $A_0(Y)=S_Y$.
+
+Consider the set
+\[
+ P_L=\{u\in S^m:h_K(u)>h_C(u)=h_L(u)\}.
+\]
+On this set we shall prove the comparison
+\begin{equation}\label{D1}
+ A_k(K)\succeq b_0 A_k(C),\qquad 0\le k<m,
+\end{equation}
+with the same $b_0>1$ for all sufficiently small $\eps>0$.
+The order is that of quadratic forms on alternating tensors. We first
+derive a consequence of \eqref{B3}. In Appendix~\ref{app:E} we reduce
+\eqref{D1} to an inequality for $A_k$ under Minkowski addition, which
+will be established in Appendix~\ref{app:J}.
+
+\subsection{A decomposition of the boundary measures}
+Write $\mathcal N(X)=\{(u,x):u\in S^m,\ x\in X(u)\}$ for the normal
+bundle of $X$. A measure on $\partial X$ carried by its regular points
+is lifted to $\mathcal N(X)$ by $x\mapsto(n_X(x),x)$. Let $T_K,T_L$
+be two copies of $\mathcal N(C)$, with the lifts of
+$\delta_\eps\widetilde\mu,\delta_\eps\widetilde\nu$, respectively,
+and let $T_D$ be $\mathcal N(Z)$ with the lift of boundary area divided
+by $s$. Denote the resulting measure on their disjoint union by
+$\Lambda$. For a point $\xi$ of this union write $u$ for its normal
+and $z$ for its boundary point, except that on $T_D$ we write
+$z=z_Z-\sigma u$ for $(u,z_Z)\in\mathcal N(Z)$. Let $\tau_K,\tau_L$
+be the lifted boundary areas of $K,L$ divided by $P,Q$, respectively.
+
+\begin{lemma}\label{Dlem1}
+There are probability measures $p_\xi$ on $\mathcal N(K)$ for
+$\xi\in T_K\cup T_D$ and $q_\xi$ on $\mathcal N(L)$ for
+$\xi\in T_L\cup T_D$, depending measurably on $\xi$, such that
+\[
+ \int_{T_K\cup T_D} p_\xi\,d\Lambda(\xi)\le\tau_K,\qquad
+ \int_{T_L\cup T_D} q_\xi\,d\Lambda(\xi)\le\tau_L.
+\]
+For $\Lambda$-almost every $\xi$ these probabilities are concentrated
+at the normal $u=u(\xi)$. The corresponding means of the positions
+$x,y$ satisfy
+\[
+ \mathbb E_\xi x=z\ \text{on }T_K,\qquad
+ \mathbb E_\xi y=z\ \text{on }T_L,\qquad
+ \mathbb E_\xi x+\mathbb E_\xi y=z\ \text{on }T_D .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $T'_K=T_K\cup T_D$ and $T'_L=T_L\cup T_D$. Consider the positive
+measures $\pi_K,\pi_L$ on $T'_K\times\mathcal N(K)$ and
+$T'_L\times\mathcal N(L)$ whose second marginals are dominated by
+$\tau_K,\tau_L$. They form a weakly compact convex set. For each
+measure take its first marginal and the vector measure on the first
+factor obtained by integrating the normal $v$ of the second factor.
+Finally add the first marginals of $x\pi_K$ and $y\pi_L$, extending
+each by zero to the whole union.
+
+We claim that the image of this map contains the restrictions of
+$\Lambda$ and $u\Lambda$ to the respective factors, together with
+$z\Lambda$ on the union. Otherwise strict separation gives continuous
+scalar functions $l_K,l_L$ and vector functions $a_K,a_L$ on the two
+factors, and a vector function $b$ on the union, for which the value
+at the prescribed measures exceeds the supremum over the image.
+Put
+\[
+ F(v,x)=\max\big\{0,\max_{\xi\in T'_K}
+          (l_K(\xi)+a_K(\xi)\cdot v+b(\xi)\cdot x)\big\},
+\]
+and define $G(v,y)$ analogously. The supremum is
+$\int F\,d\tau_K+\int G\,d\tau_L$. Indeed one may first maximize
+over finite nets, using the first maximizer and omitting the mass
+where the maximum is negative, and then pass to the limit. Define
+\[
+ H(v,w)=\max\big\{0,\max_{\xi\in T_D}
+    ((l_K+l_L)(\xi)+(a_K+a_L)(\xi)\cdot v+b(\xi)\cdot w)\big\}.
+\]
+These functions are continuous, nonnegative and convex in the
+second variable, and $H(v,x+y)\le F(v,x)+G(v,y)$. The value of the
+separating functional at the prescribed measures is at most
+\[
+ \int_{T_K}F(u,z)\,d\Lambda+
+ \int_{T_L}G(u,z)\,d\Lambda+
+ \int_{T_D}H(u,z)\,d\Lambda.
+\]
+This contradicts \eqref{B3}. Disintegrating the resulting measures
+with respect to their first marginals gives the asserted probabilities.
+The normal has mean $u$ and unit length, so it is $u$ almost surely.
+\end{proof}
+
+\subsection{A formula for the curvature measures}
+If $Y$ has a ball of positive radius as a summand, put $W_Y=DN_Y$
+on the tangent space of $\partial Y$, with the sign for which the
+principal curvatures of a ball are positive. We claim that
+\begin{equation}\label{D2}
+ A_k(Y)=(N_Y)_*\left((\textstyle\bigwedge^k W_Y)
+                         \,\cH^m|_{\partial Y}\right).
+\end{equation}
+
+To justify the extension of $A_k$, use a chart of unnormalized
+normals $(v,1)$ and put $\varphi(v)=h_Y(v,1)$. By homogeneity,
+$D^2\varphi$ and $R_Y$ are related by a smooth invertible congruence
+and a positive scalar factor. It suffices to prove weak continuity of
+the Hessian minors under locally uniform convergence of smooth convex
+functions. For row and column sets $I,J$ of cardinality $l$ let $C_{ij}$
+be the signed cofactors in the corresponding minor. Then
+\[
+ l\det(D^2\varphi)_{I,J}=
+ \sum_{i\in I,\,j\in J}\partial_i\partial_j(\varphi C_{ij}),
+\]
+since the divergences of the cofactors in both indices vanish.
+Testing against a smooth function of compact support proves the
+assertion by induction on $l$. Indeed the principal minors are
+nonnegative and their sums bound all the minors of the same order in
+absolute value. Thus at each step distributional convergence gives
+local bounds in total variation and hence weak convergence. The limit
+defining $A_k$ is therefore independent of the smooth approximation.
+
+For a smooth body of positive curvature \eqref{D2} is the change of
+variables by the Gauss map. In general, smooth the support function
+by rotations, retaining a fixed ball summand. In smaller boundary
+charts the graphs converge in $C^1$ and have uniformly Lipschitz
+gradients by the common inner rolling radius. In these coordinates
+the entries on the right of \eqref{D2} are linear combinations of
+Hessian minors of the graph function with continuous coefficients
+depending on the gradient, including the area factor. For a $C^{1,1}$
+convex graph the weak minors agree with the ordinary minors almost
+everywhere, as follows by convolution and bounded convergence.
+The preceding argument therefore proves \eqref{D2} by passage to the
+limit.
+
+On $P_L$ the measure $A_k(C)$ is given by \eqref{D2} for $L$ with the
+boundary integral restricted to $\partial L\cap\Int K$. To see this,
+apply \eqref{D2} to $C+t\B$, $t>0$. A boundary point with normal
+$u\in P_L$ is $x+tu$ with $x\in C(u)\subset L(u)$, so $u=N_L(x)$.
+If $x\in\partial K$, the normals of $K,L$ are distinct and cannot
+be opposite since $C$ has interior. The two boundaries therefore
+intersect locally in an $(m-1)$-dimensional submanifold. Its image by
+$x\mapsto x+tN_L(x)$ has zero $m$-area. At the remaining points the
+parallel surface has shape operator $W_L(I+tW_L)^{-1}$ and area
+multiplier $\det(I+tW_L)$. These formulas give the assertion as
+$t\downarrow0$. Passage to the limit on the Borel set $P_L$ is valid
+because $A_k(C+t\B)$ is a polynomial in $t$ with measure coefficients,
+by smooth approximation and interpolation at $m-k+1$ distinct values.
+In particular the convergence holds in total variation. On the same
+part of $\partial C$ the lift of $\mu$ vanishes and the lift of $\nu$
+is boundary area, by \eqref{eq:contact}.
+
+\section{Comparison of the quadratic forms}\label{app:E}
+
+Let $m=n-1$, $0\le k<m$ and $r=m-k$. Write $X,Y,H,U$ for the
+densities of $A_k(K)$, $A_k(L)$, $A_k(Z)$ and $A_k(C)$, respectively.
+As dominating measure take the sum of their trace measures and the
+normal marginals in Lemma~\ref{Dlem1}. We use the constants of \eqref{B1}, and recall
+that $\rho=1-\lambda$, $\delta=\lambda-\rho>0$ and
+$c=\lambda^\lambda\rho^\rho$.
+
+The variational inequality bounds $H$ from above in terms of $X,Y,U$.
+A lower bound in terms of $X,Y$ alone will then give \eqref{D1}.
+
+\subsection{The upper bound}
+For positive definite matrices $M,N$ let
+\[
+ M\mathbin{\#_\theta}N
+   =M^{1/2}(M^{-1/2}NM^{-1/2})^\theta M^{1/2},
+       \qquad 0<\theta<1.
+\]
+This geometric mean commutes with simultaneous congruence, is
+increasing in each variable, jointly concave and homogeneous of
+degree one. Indeed, by diagonalizing $M^{-1/2}NM^{-1/2}$ one obtains
+\[
+ M\mathbin{\#_\theta}N
+  =\frac{\sin(\pi\theta)}{\pi}\int_0^\infty
+       z^{\theta-1}(M^{-1}+zN^{-1})^{-1}\,dz .
+\]
+The quadratic form of the last inverse at $v$ is
+\[
+  \min_{v_1+v_2=v}\big(M[v_1,v_1]+z^{-1}N[v_2,v_2]\big).
+\]
+This formula defines the integrand also for positive semidefinite
+matrices.
+Indeed, on adding $\eta I$ to both matrices and letting $\eta\downarrow0$,
+the minimum decreases to the infimum for the original matrices, as is
+seen by testing at each fixed decomposition. The stated properties
+follow, as does
+Jensen's inequality for integrable positive semidefinite matrix fields.
+
+\begin{lemma}\label{Elem1}
+On $S^m$,
+\begin{equation}\label{E1}
+ A_k(K)\succeq (P/s)A_k(Z),\qquad A_k(L)\succeq (Q/s)A_k(Z).
+\end{equation}
+On $P_L$,
+\begin{equation}\label{E2}
+ B_0=Y/Q-\delta_\eps U\succeq0,\qquad
+ H/s\preceq c^k\big((X/P)\mathbin{\#_\rho}B_0\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{Dlem1}, for $\Lambda$-almost every $\xi$ the boundaries
+of $K,L$ admit second order expansions at $p_\xi$-almost every $x$
+and $q_\xi$-almost every $y$, respectively. The same is true of $Z$
+at almost every point of $T_D$, and of $K,L$ at almost every point
+of $T_K,T_L$, respectively. Indeed, the contact measures on
+$\partial C$ are carried by $\partial K,\partial L$ and are dominated
+there by boundary area.
+
+Fix $u$. For $x\in K(u)$ and $A\succeq0$ on $u^\perp$ consider
+the condition
+\begin{equation}\label{E3}
+ x+\tau v-\tfrac12\tau^2(A[v,v]+\eta)u\in K
+ \qquad\text{for all sufficiently small }|\tau|,
+\end{equation}
+for each $v\in u^\perp$ and $\eta>0$. At a point of second order
+expansion this holds precisely when $A\succeq W_K(x)$, by comparison
+of the two heights over the tangent plane.
+
+We record a calculation used twice below. For $A,B\succeq0$ and
+$a,b>0$ define $M$ by
+\[
+ M[w,w]=\min_{av+bv'=w}\big\{aA[v,v]+bB[v',v']\big\}.
+\]
+In common diagonal coordinates for $A,B$ the entries of $M$ are
+\[
+ m_i=\frac{A_i B_i}{aB_i+bA_i},
+\]
+with value zero if both entries vanish. Indeed we may take $A+B$
+as the Euclidean metric modulo its kernel and diagonalize $A$ there.
+The scalar minimum is attained, also in a common null direction.
+For $p,q>0$ with $p+q=1$, the arithmetic-geometric mean inequality
+applied to $aB_i/p,bA_i/q$ gives
+\[
+ m_i\le (p/a)^p(q/b)^q A_i^p B_i^q .
+\]
+The induced change of coordinates diagonalizes the exterior powers
+by congruence. Multiplication over each set of $k$ indices yields
+\[
+ \bigwedge^k M\preceq
+ \big((p/a)^p(q/b)^q\big)^k
+ \left(\bigwedge^k A\mathbin{\#_q}\bigwedge^k B\right).
+\]
+The same diagonalization shows that exterior powers preserve order.
+
+The pairs $(x,F)$ for which \eqref{E3} holds with some $A\succeq0$
+and $F\succeq\bigwedge^k A$ form a convex set. Indeed, let $(y,G)$
+be another pair with matrix $B$, and let $a+b=1$. Taking the convex
+combination of the two points in \eqref{E3} with minimizing
+displacements gives \eqref{E3} at $ax+by$ with matrix $M$. Taking
+$p=a$, $q=b$ in the preceding estimate gives
+$\bigwedge^k M\preceq aF+bG$.
+
+A probability carried by a convex set in finite dimension has its
+barycenter in the set whenever the first moment is finite. In fact,
+if the barycenter lies on the relative boundary of the closure,
+a supporting hyperplane carries the probability and reduces the
+dimension. Otherwise the assertion follows from convexity.
+Apply this observation to the position and the exterior power of
+the shape operator under $p_\xi$ and $q_\xi$. The first moments
+are finite by the inner rolling radii. Denote the resulting pairs
+by $(x,F)$ and $(y,G)$, respectively, whenever defined. On $T_K$
+we have $x=z$ and hence $\bigwedge^k W_K(z)\preceq F$ almost
+everywhere. Similarly $\bigwedge^k W_L(z)\preceq G$ on $T_L$.
+
+On $T_D$ we have $x+y=z$. Use the matrices $A,B$ furnished by
+\eqref{E3} for the two pairs. Take $a=b=1$ and add the corresponding
+points with $\eta/2$ in place of $\eta$. Translation by $\sigma u$
+gives \eqref{E3} for $Z$ at $z+\sigma u$ with matrix $M$. Thus, with
+$p=\lambda$ and $q=\rho$,
+\[
+ \bigwedge^k W_Z(z+\sigma u)\preceq \bigwedge^k M
+       \preceq c^k(F\mathbin{\#_\rho}G).
+\]
+Taking either displacement to be zero gives $M\preceq A,B$.
+Consequently each of $F,G$ separately dominates the exterior power
+on the left. Integration and \eqref{D2} prove \eqref{E1}.
+
+Disintegrate now over the normal $u$. On $P_L$ the part of the
+$L$ measure assigned to $T_L$ contributes at least $\delta_\eps U$,
+by the formula for $A_k(C)$ at the end of Appendix~\ref{app:D}.
+Hence the two contributions assigned to $T_D$ are bounded by $X/P$
+and $Y/Q-\delta_\eps U$, respectively. For fixed $u$ the two
+conditional means on $T_D$ are integrated against the same measure,
+namely the disintegration of $\Lambda|_{T_D}$ multiplied by the
+density of its normal marginal. Joint concavity and homogeneity give
+Jensen's inequality for this finite measure. Monotonicity in each
+argument now gives \eqref{E2}.
+\end{proof}
+
+\subsection{The comparison}
+We shall need an estimate for the difference of two positive
+semidefinite matrices which need not commute.
+
+\begin{lemma}\label{Elem2}
+Let $A\succeq B\succeq0$ and suppose that $A^\lambda\preceq qB^\rho$
+for some $q>0$. Then
+\begin{equation}\label{E4}
+ A-B\preceq\delta\left(\frac{q\rho^\rho}{\lambda^\lambda}
+                         \right)^{1/\delta} I.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the integral representation
+\[
+ J^\lambda=\frac{\sin(\pi\lambda)}{\pi}
+     \int_0^\infty z^{\lambda-1} J(J+zI)^{-1}\,dz
+\]
+the power $\lambda$ is increasing in the order of quadratic forms.
+Thus $B^\lambda\preceq qB^\rho$. It follows that
+$\psi(x)=qx^\rho-x^\lambda$ is concave on $[0,\|B\|]$, since
+\[
+ \psi''(x)=\lambda\rho x^{\rho-2}(x^\delta-q)\le0
+       \qquad (0<x<\|B\|).
+\]
+Let $d$ be the largest eigenvalue of $A-B$ and $v$ a corresponding
+unit eigenvector. Then $A\succeq B+d v\otimes v$. Write
+$w=\langle Bv,v\rangle$ and $M(z)=\langle(B+zI)^{-1}v,v\rangle$.
+By Jensen's inequality $M(z)\ge(w+z)^{-1}$. The integral representation
+and the inverse formula for a rank-one perturbation give
+\[
+ \begin{aligned}
+ \langle(A^\lambda-B^\lambda)v,v\rangle
+ &\ge \frac{\sin(\pi\lambda)}{\pi}
+      \int_0^\infty z^\lambda\frac{d\,M(z)^2}{1+dM(z)}\,dz\\
+ &\ge (w+d)^\lambda-w^\lambda .
+ \end{aligned}
+\]
+For the last inequality use the monotonicity of $x\mapsto dx^2/(1+dx)$
+on $[0,\infty)$ and evaluate the resulting scalar integral. The left
+side is at most $\langle\psi(B)v,v\rangle\le\psi(w)$. We conclude
+that $(w+d)^\lambda\le qw^\rho$. Maximizing
+$q^{1/\lambda}w^{\rho/\lambda}-w$ over $w\ge0$ gives \eqref{E4}.
+\end{proof}
+
+\begin{proposition}\label{Eprop3}
+Suppose that on $P_L$,
+\begin{equation}\label{E5}
+ H\succeq c^{-r}(X\mathbin{\#_\lambda}Y).
+\end{equation}
+Then \eqref{D1} holds in degree $k$ for every fixed
+$1<b_0<\Gamma(K_0,L_0)^{-n/\delta}$ and all sufficiently small
+$\eps>0$.
+\end{proposition}
+
+\begin{proof}
+Since $L$ is a summand of $Z$, we have $H\succeq Y$ by simultaneous
+smoothing and monotonicity of exterior powers. By \eqref{E1} and
+\eqref{E2}, $H,Y,U$ vanish on the kernel of $X$. Restrict to its
+range and put
+\[
+ A=X^{-1/2}(Y/Q)X^{-1/2},\qquad B=X^{-1/2}B_0X^{-1/2}.
+\]
+Then $A\succeq B\succeq0$, and congruence by $X^{-1/2}$ in
+\eqref{E5} and \eqref{E2} gives
+\[
+ c^{-r}Q^\lambda A^\lambda
+ \preceq X^{-1/2}H X^{-1/2}
+ \preceq s c^k P^{-\lambda}B^\rho .
+\]
+Apply Lemma~\ref{Elem2} with $q=s c^m(PQ)^{-\lambda}$. We obtain
+\[
+ X^{-1/2}UX^{-1/2}=\frac{A-B}{\delta_\eps}
+ \preceq \frac{\delta}{\delta_\eps}
+     \left(\frac{s c^n}{(\lambda^2PQ)^\lambda}\right)^{1/\delta}I .
+\]
+The coefficient tends to $\Gamma(K_0,L_0)^{n/\delta}$ by
+Lemma~\ref{Blem1} and \eqref{B1}. This proves the assertion.
+\end{proof}
+
+\section{Parallel sections of the fibers of the Gauss map}\label{app:F}
+
+Let $Y$ be a convex body in $\R^{m+1}$ having a ball of positive radius as a
+Minkowski summand. We shall need the fact that
+\[
+ x\in\relint Y(N_Y(x))\qquad\text{for $\cH^m$-almost every }x\in\partial Y.
+\]
+Although the relative boundary of each face is null in its affine hull,
+their union may involve uncountably many faces. We compare parallel sections
+of the faces to estimate the measure of this union.
+
+Locally the boundary is the graph of a convex $C^{1,1}$ function $F$ on an
+open convex subset of $\R^m$. In these coordinates the normal and $\nabla F$
+have the same fibers. Each fiber is convex and relatively closed. We may
+disregard singletons and fibers of dimension $m$, since the latter have
+disjoint interiors and hence form a countable family of convex sets with
+null boundaries.
+
+Fix $0<d<m$. Choose coordinates $(t,z)\in\R^d\times\R^{m-d}$ and consider
+the $d$-dimensional fibers on which projection onto the first factor is
+one-to-one. Such a fiber is the graph $z=a(t)$ of an affine function on a
+convex set. In a closed product box $I\times D$ in the coordinate domain put
+\[
+ G_t(b)=\max_{z\in D}\{b\cdot z-F(t,z)\},\qquad t\in I.
+\]
+Fix $t_0,t_1\in I$ and a Borel family of fibers for which $a(t_i)\in\Int D$,
+$i=0,1$. On each fiber $b=\nabla_zF(t_i,a(t_i))$ is independent of $i$. The
+maximum defining $G_{t_i}(b)$ is attained only at $a(t_i)$. Indeed, two
+maximizers would give a segment of affinity of $F$ in the section. A
+supporting plane at an interior point of the segment supports the graph
+along the segment, so that the gradient is constant there. This contradicts
+injectivity of the projection. In particular $b$ determines the fiber.
+
+Write $E_t$ for the set of points $a(t)$ of the family and
+$t_\theta=(1-\theta)t_0+\theta t_1$, $0\le\theta\leq1$. Then
+\begin{equation}\label{F1}
+ |E_{t_\theta}|\ge (1-\theta)^{m-d}|E_{t_0}|.
+\end{equation}
+In fact, by convexity,
+\[
+ G_{t_\theta}\ge (1-\theta)G_{t_0}+\theta G_{t_1}.
+\]
+On the set of parameters $b$ of the family, affinity of $F$ on each fiber
+gives equality. The maximizer is again unique at $t_\theta$, so both sides
+have gradient $a(t_\theta)$ there. Their Aleksandrov Monge--Amp\`ere
+measures therefore agree on this set, by the definition in terms of
+subgradient images. The measure on the right dominates $(1-\theta)^{m-d}$
+times that of $G_{t_0}$. For smooth functions this follows from monotonicity
+of the determinant. Convolution and weak continuity of Monge--Amp\`ere
+measure now give \eqref{F1}.
+
+Recall briefly the continuity argument. Under locally uniform convergence of
+finite convex functions, subgradient images of a compact set are uniformly
+bounded and every limit point belongs to the limiting image. This gives the
+upper bound on compact sets. For the lower bound on open sets, almost every
+slope in the limiting image has a unique point of contact, by
+differentiability almost everywhere of the conjugate on the interior of its
+domain. On a small closed ball about this point the supporting plane is
+strictly below the graph on the boundary. Minimization on the ball shows
+that the same slope belongs to the approximating images for all sufficiently
+large indices. Fatou's lemma gives the lower bound.
+
+We indicate the measurability details. It suffices to use countably many
+frames and boxes. On compact subboxes the existence of $d+1$ points of a
+fiber spanning a simplex of volume at least $1/j$ is a closed condition on
+the gradient value. Exhaustion and the corresponding test on projected
+points give Borel conditions for the dimension and for injectivity of
+projection. Membership of a closed box in the projection is tested at the
+vertices. The unique lifts of $d+1$ affinely independent points determine
+$a$. The inverses of the injective Borel maps in these coordinates are
+Borel.
+
+Restrict attention to fibers for which a fixed rational $t_*$ is in the
+interior of the projection and $a(t_*)\in\Int D$. Move each relative
+boundary point in the interior of the product box a fraction $\theta$ of its
+distance toward $(t_*,a(t_*))$. By \eqref{F1} on each section and the factor
+$(1-\theta)^d$ in the $t$-variables, the resulting set has measure at least
+$(1-\theta)^m$ times the original measure. These sets are disjoint for
+distinct $0<\theta<1/2$, since a ray from a relative interior point meets
+the relative boundary at most once. Since the box is bounded, countably many
+such values of $\theta$ force the original measure to vanish. Varying the
+box and $t_*$ proves the assertion.
+
+Finally, suppose the projections contain a common closed box $I$ with the
+lifts in $\Int D$. If $t_*\in\Int I$, then on each compact subbox of $\Int
+I$,
+\[
+ c|E_{t_*}|\le |E_t|\le c^{-1}|E_{t_*}|
+\]
+for some $c>0$ independent of the subfamily. Indeed, extend the segment from
+$t_*$ to $t$ a fixed fraction beyond each endpoint and apply \eqref{F1}
+twice. Thus, if $\tau$ denotes Lebesgue measure in the section at $t_*$
+transported to the family of fibers, volume in the coordinates
+$(a,t)\mapsto(t,a(t))$ is equivalent to $d\tau(a)\,dt$, with locally bounded
+density and reciprocal density. In particular the conditional measures of
+boundary area on the faces have the same null sets as relative volume.
+
+\section{Approximation by forms on the sphere}\label{app:G}
+
+For a body $Y$ having a ball as a summand, the Gauss map may be
+constant on a whole face. The following approximation permits us to
+compare energies on the boundaries of two such bodies by using the
+same forms on the sphere. We use the convention of Appendix~\ref{app:C}
+for the inverse of a possibly singular quadratic form.
+
+\begin{theorem}\label{Gthm1}
+Let $Y\subset\R^{m+1}$ have a ball of positive radius as a summand,
+$U$ be open in $S^m$, and $\omega_0$ be a smooth closed $k$-form on
+$U$, $1\le k<m$.
+Suppose $\alpha$ is weakly closed on $N_Y^{-1}(U)$, represents the class
+of $N_Y^*\omega_0$, and $|\alpha|^2_{\mathrm{II}_Y^{-1}}$ is locally
+integrable there. For every exhaustion $U_j\Subset U_{j+1}$ of $U$
+there are smooth closed forms $\omega_j$ in the class of $\omega_0$
+on $U_j$ such that, for every $V\Subset U$,
+\[
+ \lim_{j\to\infty}\int_{N_Y^{-1}(V)}
+         |N_Y^*\omega_j-\alpha|^2_{\mathrm{II}_Y^{-1}}\,d\cH^m=0 .
+\]
+\end{theorem}
+
+We first treat the gradient $P$ of a convex function. We average
+pullbacks by smooth maps from the range of $P$ to its domain.
+The estimate \eqref{G5} bounds the norm of this operation after
+pullback by $P$. The homotopy estimate then gives weak convergence
+for closed forms. To recover the Gauss map we take for the convex
+function one half the square of the gauge of $Y$.
+
+\subsection{An integral estimate}
+Let $F$ be a convex $C^{1,1}$ function on $\R^n$ bounded above and below
+by positive multiples of $|x|^2$, with globally Lipschitz gradient.
+Write $P=\nabla F$, $S=D^2F$, and let $f=F^*$ be the Legendre
+transform of $F$. At a point where the inverse norm
+of $\alpha$ is finite we can write
+\[
+ \alpha=(S^{1/2})^*\xi,\qquad |\alpha|^2_{S^{-1}}=|\xi|^2 ,
+\]
+by requiring $\xi$ to vanish whenever one argument belongs to $\ker S$.
+Here and below the pullback by a linear map acts on all arguments.
+
+Fix $h>0$. For $u\in\R^n$ put
+\[
+ D_u(x)=F(x)-u\cdot x+f(u),\qquad Q_u=\{x:D_u(x)\le h\}.
+\]
+Let $b=b(u)$ and $V=V(u)$ be the mean and covariance matrix of the
+probability measure proportional to $e^{-D_u(x)/h}\,dx$, and put
+$A=V^{1/2}$. These functions are smooth in $u$ since $f(u)$ cancels on
+normalizing. The constants $c,C$ below depend only on the dimension
+and may change from line to line. A subscript $J$ allows dependence on
+the compact set $J$ and on $F$. We shall use
+\begin{equation}\label{G1}
+\begin{gathered}
+ Q_u\subset b+CA\B,\qquad b+cA\B\subset\{D_u\le Ch\},\\
+ |A^{-1}db[\eta]|+\|A^{-1}dA[\eta]\|\le C|A\eta|/h .
+\end{gathered}
+\end{equation}
+To prove the inclusions, put $Q_u$ in John's position. For $s\ge1$ the
+section $\{D_u\le sh\}$ lies in the dilate of $Q_u$ of ratio $s$ about
+a minimizer of $D_u$. Integration in layers bounds the moments of each
+fixed order and the expectation of $D_u/h$. The normalized density is
+bounded below on the unit ball. Hence the covariance matrix is bounded
+above and below by positive multiples of the identity. Write the
+probability as a convex combination of uniform probability on the ball,
+with fixed small coefficient, and another probability. Jensen's
+inequality bounds $D_u$ at the mean of the latter by $Ch$. Taking the
+same convex combinations of this mean with points of the ball gives a
+ball of fixed radius about $b$ in $\{D_u\le Ch\}$. Returning to the
+original coordinates proves both inclusions.
+
+Differentiating the mean gives $db[\eta]=V\eta/h$. The bound for the
+third central moment in covariance coordinates yields
+$\|A^{-1}dV[\eta]A^{-1}\|\le C|A\eta|/h$. In a principal frame of $A$,
+with eigenvalues $a_i$, one has $(dA)_{ij}=(dV)_{ij}/(a_i+a_j)$.
+This proves \eqref{G1}.
+
+Take a fixed smooth probability density $\zeta$ supported in the unit
+ball. For $|z|\le1$ let
+\[
+ T_z(u)=b(u)+\eps A(u)z,\qquad
+ R_h\alpha=\int_{\B} T_z^*\alpha\,\zeta(z)\,dz .
+\]
+By \eqref{G1} we can fix $0<\eps<c/4$, depending only on $n$, so that
+\[
+ DT_z(u)=h^{-1}AM_z A,\qquad \|M_z-I\|\le\tfrac12.
+\]
+In particular $T_z$ is a local diffeomorphism. The substitution
+$x=T_z(u)$ in the integral with respect to $z$ shows that $R_h\alpha$
+is smooth for every locally integrable $\alpha$.
+
+For $E_u=b+\eps A\B$ and $x\in E_u$ we have
+$x+(c/2)A\B\subset\{D_u\le Ch\}$. Thus convexity gives the first of
+the estimates
+\begin{equation}\label{G2}
+ |A(P(x)-u)|\le Ch,\qquad
+ \int_{E_u}\tr\big({\textstyle\bigwedge^j}(ASA)\big)\,dx
+              \le Ch^j\det A\qquad(0\le j\le n).
+\end{equation}
+For the second put $x=b+Av$. On $\eps\B$ the gradient of
+$v\mapsto D_u(b+Av)/h$ is bounded by the first estimate. Adding the
+identity to this gradient gives an injective Lipschitz map with bounded
+image. Its Jacobian is $\det(I+ASA/h)$, which dominates
+$h^{-j}\tr({\textstyle\bigwedge^j}(ASA))$. The area formula now
+gives \eqref{G2}.
+
+For the reverse order of integration let $A_x\B$ be the John ellipsoid
+of the symmetric convex body
+\[
+ \{v:F(x+v)+F(x-v)-2F(x)\le h\},\qquad A_x>0.
+\]
+We claim that
+\begin{equation}\label{G3}
+ c_1 A_x\B\subset A(u)\B\subset C_1 A_x\B
+                  \quad\text{if }x\in E_u .
+\end{equation}
+Indeed, for $v\in(c/2)A(u)\B$ both $D_u(x\pm v)$ are at most $Ch$.
+Adding and contracting $v$ by a fixed factor gives the second inclusion
+by John's theorem. Conversely, for $v$ in the symmetric body,
+\[
+ D_u(x+v)+D_u(x-v)\le h+2D_u(x)\le Ch .
+\]
+Both points belong to a fixed dilate of $Q_u$ about a minimizer of
+$D_u$. Taking differences and using \eqref{G1} proves the other
+inclusion.
+
+In particular, if $x\in E_{P(y)}$, then
+\[
+ y\in x+CA_x\B,\qquad |A_x(P(y)-P(x))|\le Ch .
+\]
+Here $y\in Q_{P(y)}$ and we used \eqref{G2} and \eqref{G3}. In the
+variables $y=x+A_xv$ apply the same area formula argument to
+$(F(y)-F(x)-P(x)\cdot(y-x))/h$ on this set. We obtain
+\begin{equation}\label{G4}
+ \int_{\{y:x\in E_{P(y)}\}}\tr\big({\textstyle\bigwedge^j}
+                       (A_x S(y) A_x)\big)\,dy\le Ch^j\det A_x.
+\end{equation}
+
+For $\alpha=(S^{1/2})^*\xi$ and a compact set $J$ we now have
+\begin{equation}\label{G5}
+ \int_{P^{-1}(J)}|P^*R_h\alpha|^2_{S^{-1}}\,dy
+       \le C\int_{\bigcup_{u\in J} E_u}|\xi(x)|^2\,dx.
+\end{equation}
+In fact the formula for $DT_z$ gives $R_h\alpha(u)=A^*\psi$, where
+\begin{align*}
+ |\psi|&\le\frac{Ch^{-k}}{\det A}
+      \int_{E_u}|\xi(x)|
+        \big(\tr({\textstyle\bigwedge^k}(AS(x)A))\big)^{1/2}\,dx\\
+ &\le C\left(\frac{h^{-k}}{\det A}\int_{E_u}|\xi(x)|^2\,dx\right)^{1/2}
+\end{align*}
+by the Cauchy--Schwarz inequality and \eqref{G2}. At $u=P(y)$ the
+squared inverse norm of the pullback is at most
+$|\psi|^2\tr({\textstyle\bigwedge^k}(AS(y)A))$. Interchange integration
+in $x$ and $y$. By \eqref{G3} the determinants of $A$ and $A_x$ are
+comparable and $A^2\preceq CA_x^2$. Replacing $AS(y)A$ by
+$S(y)^{1/2}A^2S(y)^{1/2}$ leaves the trace of the exterior power
+unchanged. We may thus replace $A$ by $A_x$ in this trace at the cost
+of a constant. Now \eqref{G4} gives \eqref{G5}.
+
+\subsection{A homotopy estimate}
+Let $O\subset\R^n$ be open and let $\alpha$ be weakly closed on
+$P^{-1}(O)$ with $|\alpha|^2_{S^{-1}}$ locally integrable there.
+Although the maps $T_z\circ P$ need not approach the identity along
+a fiber of $P$, we have
+\begin{equation}\label{G6}
+ P^*R_h\alpha\rightharpoonup\alpha
+   \quad\text{locally in the inverse norm as }h\downarrow0 .
+\end{equation}
+Fix a compact subset $J$ of $O$ and put
+\[
+ u=P(y),\qquad x=T_z(u),\qquad \Phi_s=(1-s)y+sx,\quad 0\le s\le1.
+\]
+Since $D_u(y)=0$, convexity gives $D_u(\Phi_s)\le Csh$. The quadratic
+upper estimate for $F$ gives
+$|P(\Phi_s)-u|^2\le 2\,\mathrm{Lip}(P)D_u(\Phi_s)$. Consequently, for
+$y\in P^{-1}(J)$ and small $h$, all the $\Phi_s$ lie in a fixed compact
+set $J'\subset P^{-1}(O)$, by the quadratic lower bound for $F$.
+By \eqref{G5} the left side of \eqref{G6} is bounded in the local
+Hilbert norm given by $\alpha=(S^{1/2})^*\xi$. This norm controls the
+ordinary $L^2$ norm since $S$ is bounded. By using a slightly larger
+compact subset of $O$ if necessary, we see that distributional
+convergence suffices to identify the weak limit on $P^{-1}(J)$.
+
+Write $d\pi=dy\,\zeta(z)\,dz$ on $P^{-1}(J)\times\B$, and now let
+$A=A(P(y))$. For every measurable $\xi$,
+\begin{equation}\label{G7}
+ \int|\xi(\Phi_s)|^2\,d\pi\le C_J\int_{J'}|\xi(w)|^2\,dw,\qquad 0\le s\le1 .
+\end{equation}
+For $s\le1/2$ fix $z$. The map $y\mapsto\Phi_s$ is injective, as is
+seen by pairing differences with the corresponding differences of
+$P(y)$ and using strict monotonicity of $T_z$. Its Jacobian is at least
+$(1-s)^n$. Indeed, by $\det(I+AB)=\det(I+BA)$ it is the determinant
+of $(1-s)I+sS(y)^{1/2}DT_z S(y)^{1/2}$. The symmetric part of the
+second summand is nonnegative, so each singular value is at least $1-s$.
+For $s\ge1/2$ first change variables from $z$ to $w=\Phi_s$.
+The density is bounded by $C/\det A$. By convexity,
+$w\in b+CA\B$ and $w+c'A\B\subset\{D_u\le Ch\}$. The argument for
+\eqref{G3} thus gives $\det A\ge c'\det A_w$ and $y\in w+CA_w\B$.
+Integration in $y$ proves \eqref{G7}.
+
+Put $e_j(y,w)=\tr({\textstyle\bigwedge^j}(AS(w)A))$, with $e_0=1$.
+For $s>0$ we have
+\[
+ \int_{\B}e_j(y,\Phi_s)\zeta(z)\,dz\le C(h/s)^j,\qquad
+ \int_{P^{-1}(J)}e_j(y,y)\,dy\le C_J h^j .
+\]
+For the first inequality use the argument of \eqref{G2} for the convex
+function $z\mapsto D_u(\Phi_s)/(sh)$. It is bounded on $2\B$ since
+$2\eps<c$, and its Hessian is $s\eps^2 AS(\Phi_s)A/h$. For the second
+use $y\mapsto y+b(P(y))$. This map is injective by monotonicity, has
+uniformly bounded image on $P^{-1}(J)$, and has Jacobian
+$\det(I+AS(y)A/h)$.
+
+The homotopy operator evaluates $\alpha(\Phi_s)$ on $x-y$ and on the
+images of $k-1$ unit vectors by $D_y\Phi_s$. Write $x-y=Av$ with
+$|v|\le C$ by \eqref{G1}, and expand
+\[
+ D_y\Phi_s=(1-s)I+(s/h)AM_z AS(y).
+\]
+A term containing $j$ factors from the second summand has absolute
+value at most
+\[
+ C_J|\xi(\Phi_s)|(s/h)^j\big(e_{j+1}(y,\Phi_s)e_j(y,y)\big)^{1/2}.
+\]
+Indeed, in $\alpha=(S^{1/2})^*\xi$ the indicated $j+1$ arguments pass
+through $S(\Phi_s)^{1/2}A$ and $j$ of them first pass through
+$AS(y)^{1/2}$. The squared Hilbert--Schmidt norms of the respective
+exterior powers are precisely the two traces. All other factors are
+bounded. The preceding estimates yield
+\[
+ \int(s/h)^{2j}e_{j+1}(y,\Phi_s)e_j(y,y)\,d\pi\le C_J h/s .
+\]
+By \eqref{G7}, Cauchy--Schwarz and integration in $s$, the homotopy
+form averaged in $z$ has $L^1$ norm at most
+$C_J\sqrt h\,\|\xi\|_{L^2(J')}$. Its exterior derivative is
+$P^*R_h\alpha-\alpha$, proving \eqref{G6}. For smooth closed forms
+the homotopy formula follows by smoothing the Lipschitz maps, whose
+differentials then converge almost everywhere and remain bounded.
+For fixed $h$ mollify $\alpha$ near $J'$ and pass to the limit in ordinary $L^2$
+using \eqref{G7}. The differentials of the maps are bounded for fixed
+$h$, and \eqref{G7} holds also at the endpoints.
+
+Suppose in addition that $\alpha$ represents the class of $P^*\eta$
+for a smooth closed form $\eta$ on $O$. For each $O'\Subset O$ and all
+sufficiently small $h$, $R_h\alpha$ is closed on $O'$ and represents
+the class of $\eta$ there. Indeed,
+$|P(T_z(u))-u|\le C\sqrt{h\,\mathrm{Lip}(P)}$ by the estimate used in the
+proof of \eqref{G6}. Hence linear interpolation joins $P\circ T_z$
+to the identity in $O$. Pullback by the local diffeomorphism $T_z$
+commutes with the distributional exterior derivative. Thus
+$T_z^*\alpha$ is closed and in
+the class of $(P\circ T_z)^*\eta$. These assertions persist on averaging
+in $z$, by testing against compactly supported smooth forms, closed and
+of complementary degree for the assertion about the class. Fubini's
+theorem applies since on compact sets the change of variables
+$z\mapsto T_z(u)$ and its inverse have bounded differentials for fixed
+$h$.
+
+\begin{proof}[Proof of Theorem~\ref{Gthm1}]
+Let $n=m+1$ and translate $Y$ to contain the origin in its interior.
+With $\|\cdot\|_Y$ denoting the gauge, take
+\[
+ F(x)=\tfrac12\|x\|_Y^2,\qquad f(u)=\tfrac12 h_Y(u)^2 .
+\]
+The gauge is $C^{1,1}$ away from the origin by \eqref{C4}. Homogeneity
+therefore gives $F\in C^{1,1}(\R^n)$. For $x=ry$, $y\in\partial Y$,
+$r>0$, write $a(y)=y\cdot N_Y(y)$. Then $P(x)=rN_Y(y)/a(y)$. By
+differentiation, for almost every $y$ and $v\in T_y\partial Y$,
+\[
+ S(x)[y,y]=1,\qquad S(x)[y,v]=0,\qquad
+ S(x)[v,v]=\mathrm{II}_Y(v,v)/a(y).
+\]
+Thus in the coordinates $(r,y)$ the form $S$ and the volume element are
+\[
+ dr^2+(r^2/a)\mathrm{II}_Y,\qquad dx=r^{n-1}a\,dr\,d\cH^m(y).
+\]
+For a tangential $k$-form the squared inverse norm consequently acquires
+the factor $(a/r^2)^k$, also in the presence of a kernel.
+
+Let $O=\{u\ne0:u/|u|\in U\}$. Extend $\alpha$ and $\omega_0$ radially,
+by pullback under projection along rays. The extension $\widetilde\alpha$
+is weakly closed on $P^{-1}(O)$ and represents the class of the pullback
+by $P$ of the extension of $\omega_0$, since
+$P(ry)/|P(ry)|=N_Y(y)$. The preceding formulas give local
+integrability of its squared inverse norm. Apply \eqref{G6}. Write
+$\iota_t(u)=tu$ and take a smooth nonnegative function $\chi$ supported
+in $(1,2)$ with integral one. The forms
+\[
+ \omega_h=\int_1^2\chi(t)\,\iota_t^* R_h\widetilde\alpha\,dt
+\]
+are smooth, closed and in the class of $\omega_0$ on each relatively
+compact open subset of $U$ for all sufficiently small $h$.
+
+Put $\Psi(t,y)=ta(y)y$. Then $P\circ\Psi(t,y)=tN_Y(y)$. Pullback by
+$\Psi$ followed by averaging the tangential components against $\chi$
+is locally bounded from the ambient inverse norm to the boundary inverse
+norm. Indeed $a$ is positive and Lipschitz, and
+\[
+ |da(v)|^2=|y\cdot W_Yv|^2\le C\,\mathrm{II}_Y(v,v).
+\]
+Hence at fixed $t\in[1,2]$ the restriction of $dr^2+(r^2/a)\mathrm{II}_Y$
+to $r=ta(y)$ is bounded above by $C\mathrm{II}_Y$. Take exterior
+powers and use the bounded change of volume and Cauchy--Schwarz in $t$.
+The operator just described sends $\widetilde\alpha$ to $\alpha$ and
+$P^*R_h\widetilde\alpha$ to $N_Y^*\omega_h$. Thus $N_Y^*\omega_h$
+converges weakly to $\alpha$ in the local inverse norm. For each $j$
+choose a finite convex combination $\omega_j$ of the $\omega_h$ for
+small $h$ so that the error in this norm on $N_Y^{-1}(U_j)$ is less
+than $1/j$. Such a choice is possible since the norm closure and the weak closure of a convex set
+in a Hilbert space agree. This proves the theorem.
+\end{proof}
+
+\section{Curvature measures on exposed faces}\label{app:H}
+
+Let $Y_1,\ldots,Y_N$ be convex bodies in $\R^{m+1}$, each having a ball of
+positive radius as a summand. Put
+\[
+ Y_a=\sum_{j=1}^N a_jY_j,\qquad a_j>0,\qquad Y_*=Y_{\mathbf 1}=\sum_{j=1}^N Y_j.
+\]
+For fixed $u\in S^m$ the faces $Y_a(u)=\sum_j a_jY_j(u)$ have parallel
+affine hulls of the same dimension $d$. The set
+\[
+ \mathcal D_u=\{(a,x):a_j>0,\ x\in\relint Y_a(u)\}
+\]
+is a relatively open convex cone. The following formula separates the
+integration over the face from the curvature in directions transverse to it.
+It will permit the use of a matrix form of the Pr\'ekopa inequality in
+Appendix~\ref{app:J}.
+
+\begin{proposition}\label{Hprop1}
+For $S_{Y_*}$-almost every $u$ there is a subspace $E\subset u^\perp$ of
+dimension $q\le m-d$ with the following property. To each $(a,x)\in\mathcal
+D_u$ one can assign a positive number $Q(a,x)$ and a positive definite
+symmetric operator $R(a,x)$ on $E$ so that
+\begin{equation}\label{H1}
+ \frac{dA_k(Y_a)}{dS_{Y_*}}(u)
+ =\int_{Y_a(u)} Q(a,x)\det R(a,x)
+ \,\bigwedge\nolimits^k\!\big(R(a,x)^{-1}\big)\,d\cH^d(x).
+\end{equation}
+In \eqref{H1} the quadratic form is evaluated on the restriction to $E$ of a
+$k$-form on $u^\perp$. Thus the right side vanishes for $k>q$. The empty
+determinant is one and $\cH^0$ assigns mass one to a point.
+
+The function $Q$ is a log-concave homogeneous polynomial of degree $m-d-q$.
+The operator $R$ is homogeneous of degree one and concave in the order of
+quadratic forms. The densities in \eqref{H1} may be chosen simultaneously
+for all $a$. For each fixed $a$, at almost all $u$ and $\cH^d$-almost all
+$x\in Y_a(u)$,
+\[
+ E=\operatorname{im} W_{Y_a}(x),\qquad
+ R(a,x)=\big(W_{Y_a}(x)|_E\big)^{-1}.
+\]
+If each $Y_i$ is a summand of a positive multiple of each $Y_j$, the
+conclusion holds on an open cone of coefficients containing the coordinate
+vectors. On this cone $Y_a$ is defined by $h_{Y_a}=\sum_j a_jh_{Y_j}$,
+also when some coefficients are negative.
+\end{proposition}
+
+\begin{proof}
+For a facet take $q=0$ and $Q=1/\cH^m(Y_*(u))$. Henceforth $r=m-d>0$.
+
+\smallskip
+\noindent\textit{Sections.}
+Choose orthogonal coordinates $(t,z,w)\in\R^d\times\R^r\times\R$ so that
+projection onto the first factor is injective on $Y_*(u)$ and $u$ is a
+positive multiple of $(p,b,-1)$. Write $c=(a,t)$ and call $c$ admissible at
+$u$ if it is the image of a point of $\mathcal D_u$ under
+$(a,x)\mapsto(a,t)$. This linear map has a linear inverse on its image.
+Indeed the points in the faces corresponding to two admissible parameters
+add to the point corresponding to their sum. In particular the ratio of
+$d\cH^d(x)$ to $dt$ depends only on $u$.
+
+In the section with first coordinate $t$ put
+\[
+ F_c(z)=\min\{w:(t,z,w)\in Y_a\},\qquad
+ G_c(b)=\max_{(t,z,w)\in Y_a}\{b\cdot z-w\}.
+\]
+Set $F_c=+\infty$ outside its domain. Then $G_c=F_c^*$. At an admissible
+parameter the maximum is attained at a unique point, since each maximizer
+belongs to $Y_a(u)$. Denote its $z$-coordinate by $z_c(b)=\nabla G_c(b)$.
+Both $z_c(b)$ and $G_c(b)$ are linear in $c$ on the admissible cone. The
+lower boundary is locally a $C^{1,1}$ graph, whence $F_c$ is $C^{1,1}$ near
+$z_c(b)$ and $\nabla F_c(z_c(b))=b$.
+
+Partition the normals into countably many Borel sets on which $d$, the frame
+and an interior reference section $t_*$ of the projected face of $Y_*$ are
+fixed. A countable dense set of frames and rational choices of $t_*$
+suffice, as in Appendix~\ref{app:F}. On each such set $b$ determines $u$,
+since it determines the point in the reference section and this point has a
+unique normal. Let $\sigma$ be the image of the restriction of $S_{Y_*}$
+under $u\mapsto b$, and let $\Gamma_c$ be the set of $b$ at which $c$ is
+admissible.
+
+Write $\operatorname{MA}$ for Aleksandrov's Monge--Amp\`ere measure. On
+$\Gamma_c$ the measure $\operatorname{MA}(G_c)$ of a set of parameters is
+the volume of the corresponding set of points $z_c(b)$. Thus, by the graph
+area formula and Appendix~\ref{app:F},
+\[
+ \sigma(A)=\int_{\R^d}\int_{A\cap\Gamma_{(\mathbf 1,t)}}
+ \sqrt{1+|p|^2+|b|^2}\,d\operatorname{MA}(G_{(\mathbf 1,t)})(b)\,dt.
+\]
+For $d=0$ we omit $t$. By \eqref{F1}, applied in both directions after
+extending the segment of sections, the section measures are equivalent on
+the set of common admissibility. For every $b$ the admissible sections
+include a neighborhood of $t_*$. Fubini's theorem now gives equivalence of
+$\sigma$ and $\operatorname{MA}(G_{(\mathbf 1,t_*)})$ on this chart.
+
+\smallskip
+\noindent\textit{Dependence on the parameters.}
+Let $c=\sum_j\tau_j c_j$, where $\tau_j\geq0$ and $\sum_j\tau_j=1$. By
+Minkowski addition of sections, $G_c\ge\sum_j\tau_jG_{c_j}$. On the set of
+common admissibility the two functions agree and have the same gradient.
+Consequently, on that set, for every smooth convex $g$,
+\begin{equation}\label{H2}
+ \operatorname{MA}(G_c+g)=
+ \operatorname{MA}\left(\sum_j\tau_j G_{c_j}+g\right).
+\end{equation}
+The right side is polynomial in the $\tau_j$ and in the coefficients of any
+positive linear combination used for $g$. This follows first for smooth
+functions by expanding the determinant, then by convolution, weak continuity
+and interpolation of the coefficients. With $g=0$ the same argument as in
+\eqref{F1} gives
+\[
+ \operatorname{MA}(G_{(1-\theta)c_0+\theta c_1})
+ \ge (1-\theta)^r\operatorname{MA}(G_{c_0})
+ \quad\text{on }\Gamma_{c_0}\cap\Gamma_{c_1}.
+\]
+Extending the parameter segment beyond either end shows that
+$\operatorname{MA}(G_c)$ and $\sigma$ are equivalent on $\Gamma_c$. Here and
+below one may subdivide into countably many sets on which fixed extensions
+are admissible.
+
+For $B\succeq0$ symmetric let $g_B(b)=b^tBb/2$. The map taking the
+subgradient image for $G_c$ to that for $G_c+g_B$ is $z\mapsto z+B\nabla
+F_c(z)$. It is locally Lipschitz and injective on the set in question.
+Indeed, equality of two images and monotonicity of $\nabla F_c$ show that
+$B$ annihilates the difference of the gradients. By the area formula, on
+$\Gamma_c$,
+\begin{equation}\label{H3}
+ L_c(B):=\frac{d\operatorname{MA}(G_c+g_B)}{d\sigma}
+ =L_c(0)\det(I+BH_c),\qquad H_c=D^2F_c(z_c(b)).
+\end{equation}
+
+We choose the densities as follows. On a simplex with rational vertices
+$c_j$, restrict $b$ to the set on which all vertices are admissible. By
+\eqref{H2} the density is a polynomial in $c$ and the entries of $B$, with
+coefficients obtained from finitely many densities at rational arguments.
+The polynomials agree on overlapping interiors, as is seen by using a
+countable dense set of arguments. The interiors of these simplices cover the
+open admissible cone. Thus, outside one $\sigma$-null set, there is a single
+polynomial on the cone. The interpolation uses countably many Borel
+coefficients. Choosing the first simplex containing $c$ in its interior
+therefore gives a jointly measurable version in $(b,c)$. For each fixed
+$c,B$ this is the required density by \eqref{H2}.
+
+For fixed $B\succeq0$ the function $L_c(B)^{1/r}$ is concave in $c$. To see
+this, apply the Brunn--Minkowski inequality \eqref{eq:dens} for surface area
+densities to the right side of \eqref{H2}. In fact $G_c$ is the support
+function of the section in $(z,w)$-space evaluated at $(b,-1)$.
+The section has interior in that space, since the outer normal at the
+point of contact has nonzero last coordinate. For $r=1$ the assertion
+in \eqref{eq:dens} is simply additivity of planar area measures.
+
+To include $g_B$, work on a bounded chart in the interior of a closed
+ball $D\subset\R^r$. Take the compact convex hull $T_B$ of the points
+$(Bv,g_B(v))$, $v\in D$. For $b\in D$,
+\[
+ h_{T_B}(b,-1)=\max_{v\in D}\{b^tBv-g_B(v)\}
+   =g_B(b)-\min_{v\in D}g_B(b-v)=g_B(b).
+\]
+This identity also holds for singular $B$. Although $T_B$ may then
+have empty interior, its sum with each of the sections has interior.
+Apply \eqref{eq:dens} to these sums with weights $\tau_j$. Their
+weighted sum has support function $\sum_j\tau_jG_{c_j}+g_B$ on the
+chart. Under $b\mapsto(b,-1)/\sqrt{1+|b|^2}$ the area measure is
+the image of the Monge--Amp\`ere measure multiplied by
+$\sqrt{1+|b|^2}$, by the graph area formula. This common factor cancels,
+and \eqref{H2} gives the asserted concavity. First take rational
+parameters and weights on a countable exhaustion by bounded charts,
+then use continuity of the polynomials. Since $L_c(0)$ is positive at
+the reference parameter, nonnegativity and concavity of its $r$th
+root give positivity throughout the cone.
+
+\smallskip
+\noindent\textit{The transverse Hessian.}
+The linear term in $B$ in \eqref{H3} is $L_c(0)\tr(BH_c)$. It gives a
+continuous representative of $H_c$ in $c$, for which \eqref{H3} holds
+simultaneously for all $c,B$. For each fixed $c$ this agrees almost
+everywhere with the section Hessian. For each fixed $a$ the corresponding
+assertion on the boundary follows by Fubini's theorem and the graph area
+formula.
+
+Let $c_\theta=(1-\theta)c_1+\theta c_2$, $0<\theta<1$. Take the convex
+combination of the two lower graph points with coordinates $z_{c_i}(b)+\eps
+v_i$. It belongs to the section for $c_\theta$. Comparing the quadratic
+terms gives
+\[
+ H_{c_\theta}[(1-\theta)v_1+\theta v_2]
+ \le (1-\theta)H_{c_1}[v_1]+\theta H_{c_2}[v_2],\qquad H[v]=v^tHv.
+\]
+Again one first uses rational parameters and then continuity. Taking $v_2=0$
+and extending the segment past either end shows that the kernel is
+independent of $c$. Write $E_0$ for its orthogonal complement and $q=\dim
+E_0$. Minimizing the right side for a prescribed convex combination of the
+vectors in $E_0$ gives
+\[
+ (H_{c_\theta}|_{E_0})^{-1}\succeq
+ (1-\theta)(H_{c_1}|_{E_0})^{-1}+\theta(H_{c_2}|_{E_0})^{-1}.
+\]
+The leading coefficient of $L_c(MI)$ is
+\[
+ Q_0(c)=\lim_{M\to\infty}M^{-q}L_c(MI)=L_c(0)\det(H_c|_{E_0})>0.
+\]
+Thus $Q_0^{1/r}$ is concave and $Q_0$ is log-concave. Since $G_{sc}=sG_c$
+for $s>0$, we have $L_{sc}(B)=s^rL_c(B/s)$. It follows that $Q_0$ is a
+homogeneous polynomial of degree $r-q$ and that the inverse of $H_c$ on
+$E_0$ is homogeneous of degree one.
+
+At a point of twice differentiability in the relative interior of a face,
+the Hessian of the lower graph annihilates the directions of the projected
+face. Its quadratic form at $(\dot t,\dot z)$ is therefore
+\[
+ H_c[\dot z-(D_t z_c)\dot t].
+\]
+Here $D_tz_c$ depends only on $u$. Division by $\sqrt{1+|p|^2+|b|^2}$ gives
+the second fundamental form. Thus $W_{Y_a}=T^t(H_c|_{E_0})T$ for a
+surjection $T:u^\perp\to E_0$ depending only on $u$. The range of $W_{Y_a}$
+is $E=(\ker T)^\perp$ and
+\[
+ R=(T|_E)^{-1}(H_c|_{E_0})^{-1}(T|_E)^{-t}.
+\]
+In \eqref{D2} the density of the boundary area element over $d\sigma(b)\,dt$
+is $\sqrt{1+|p|^2+|b|^2}\,L_c(0)$. Since
+\[
+ L_c(0)=Q_0(c)\det R\,|\det(T|_E)|^2,
+\]
+changing $dt$ to $d\cH^d(x)$ gives \eqref{H1}, with $Q$ equal to $Q_0$ times
+a positive factor depending only on $u$.
+
+For fixed $a,u$ the face integral is finite. Indeed $\tr R$ is positive
+and concave on the relative interior of the bounded face, hence bounded
+above there by a supporting affine function at any relative interior
+point. For $0\le k\le q$, the eigenvalues of
+$\det R\,\bigwedge^k(R^{-1})$ are products of $q-k$ eigenvalues of $R$.
+Since $Q$ is polynomial, the integrand is bounded. The construction
+thus gives one version of the right side for all $a$, and Fubini's
+theorem gives the measure identity for each fixed $a$.
+
+Under the last hypothesis of the proposition write
+$c_{ij}Y_i=Y_j+Z_{ij}$ with $c_{ij}>0$ and $Z_{ij}$ compact and convex.
+Choose $\eps>0$ so that $N\eps<1$ and $\eps\sum_jc_{ij}<1$ for every $i$.
+Then
+\[
+ \widetilde Y_i=\Big(1-\eps\sum_jc_{ij}\Big)Y_i+\eps\sum_j Z_{ij}
+\]
+has a ball of positive radius as a summand and
+$h_{\widetilde Y_i}=h_{Y_i}-\eps\sum_j h_{Y_j}$. Moreover,
+\[
+ \sum_j\widetilde Y_j=(1-N\eps)Y_*,\qquad
+ Y_i=\widetilde Y_i+\frac{\eps}{1-N\eps}\sum_j\widetilde Y_j .
+\]
+For $s_j>0$ set $a_i=s_i-\eps\sum_j s_j$. The inverse substitution is
+$s_i=a_i+\eps(1-N\eps)^{-1}\sum_j a_j$. Thus the image is an open
+convex cone containing every coordinate vector. Throughout this cone
+$\sum_i a_i h_{Y_i}$ is the support function of $\sum_i s_i\widetilde Y_i$.
+In particular no reflected summands are used for negative $a_i$.
+Apply the result just proved to the new generators and make this
+linear substitution in $(s,x)$. To restore the reference measure
+$S_{Y_*}$ in \eqref{H1}, multiply the resulting polynomial $Q$ by
+$(1-N\eps)^m$.
+\end{proof}
+
+\begin{corollary}\label{Hcor2}
+If $q>0$, the entries of $QR$ are homogeneous polynomials of degree
+$m-d-q+1$. In particular, if the nullity of the Weingarten map equals the
+dimension of the face, $Q$ is constant and $R$ is linear in $(a,x)$.
+\end{corollary}
+
+\begin{proof}
+For $B$ supported on $E_0$, \eqref{H3} reads
+\[
+ L_c(B)=Q_0(c)\det\big((H_c|_{E_0})^{-1}+B|_{E_0}\big).
+\]
+For a unit vector $e\in E_0$, put $B$ equal to $M$ times the orthogonal
+projection onto $E_0\cap e^\perp$. The coefficient of $M^{q-1}$ is
+$Q_0(c)\langle(H_c|_{E_0})^{-1}e,e\rangle$. Polarization and the fixed
+change of coordinates give the result.
+\end{proof}
+
+\section{Linearity of the inverse transverse Hessian}\label{app:I}
+
+It remains to consider the case in which the nullity of the Weingarten map
+exceeds the dimension of the face. The sections in the proof of
+Proposition~\ref{Hprop1} may then shrink at different rates in different
+directions. We begin with a differentiation lemma adapted to these sections.
+
+\begin{lemma}\label{Ilem1}
+Let $F$ be a closed convex function with compact domain in $\R^\ell$, of
+class $C^{1,1}$ on an open subset $V$ of its domain. For $x\in V$ and $h>0$
+put
+\[
+ D_x(v)=F(x+v)-F(x)-\nabla F(x)\cdot v,\qquad
+ Q_h(x)=\{v:D_x(v)+D_x(-v)\le h\}.
+\]
+For $g\in L^1_{\mathrm{loc}}(V)$, at almost every $x\in V$ at which the
+supporting plane has a unique point of contact,
+\begin{equation}\label{I1}
+ \lim_{h\downarrow0}\frac1{|Q_h(x)|}
+ \int_{x+\frac14Q_h(x)} |g(y)-g(x)|\,dy=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $Q_h(x)$ is a compact, centrally symmetric convex neighborhood of the
+origin. Uniqueness of contact implies that these neighborhoods shrink to the
+origin. If $a=y-x\in\frac14Q_h(x)$, then
+\[
+ \tfrac14 Q_h(x)\subset Q_h(y)\subset 2Q_h(x).
+\]
+Indeed, for $v\in\frac14Q_h(x)$ we have $a\pm v\in\frac12Q_h(x)$ and
+\[
+ D_y(v)+D_y(-v)=D_x(a+v)+D_x(a-v)-2D_x(a)\le h.
+\]
+Conversely, if $v\in Q_h(y)$, then $x\pm v/2$ is the midpoint of $x-a$ and
+$y\pm v$. Hence
+\[
+ D_x(v/2)+D_x(-v/2)\le D_x(-a)+D_x(a)+h/2\leq3h/4.
+\]
+
+Fix a relatively compact open subset of $V$, restrict to centers
+and quarter sections in this subset, and extend the restriction of $g$
+by zero. It suffices to prove the assertion there, since the sections
+shrink at points of unique contact. If $x+\frac14Q_s(x)$ meets
+$y+\frac14Q_h(y)$ and $s\le h$, applying the two inclusions at a common
+point gives $Q_s(x)\subset8Q_h(y)$. Thus
+\[
+ x+\tfrac14 Q_s(x)\subset y+5Q_h(y).
+\]
+The maximal operator of averages over the quarter sections is of weak type
+$(1,1)$. In fact, cover a compact subset of a level set by interiors of
+finitely many sections for which the averages exceed the level. Select
+disjoint sections in order of decreasing height, discarding those meeting a
+section already selected. If the height of the level set is $\alpha>0$, the
+measure of the compact subset is at most $20^\ell\|g\|_1/\alpha$, by the
+preceding inclusion and disjointness. Rational heights suffice for
+measurability, since $Q_h(x)\subset Q_{h'}(x)\subset(h'/h)Q_h(x)$ for
+$h'\ge h>0$. Approximation by continuous functions now proves \eqref{I1}.
+\end{proof}
+
+\begin{lemma}\label{Ilem2}
+Let $(y,w)\in\R^q\times\R^{\ell-q}$ and let $g\in C^{1,1}(\R^\ell)$ have
+compact support. For $T>0$, $1\le j\le q$ and $1\le i\le\ell-q$,
+\begin{equation}\label{I2}
+ \|\partial_{y_jw_i}g\|_{1,\infty}
+ \le C\big(T\|\partial_{y_jy_j}g\|_1+T^{-1}\|\partial_{w_iw_i}g\|_1\big),
+\end{equation}
+where $\|f\|_{1,\infty}=\sup_{\tau>0}\tau|\{|f|>\tau\}|$.
+\end{lemma}
+
+\begin{proof}
+Apply the Calder\'on--Zygmund weak type $(1,1)$ inequality
+\cite[Chapter~II]{Stein} to $\partial_1\partial_2\Delta^{-1}$ in the plane,
+with $(y_j,w_i)=(\sqrt T\,s,t/\sqrt T)$. The Jacobian is one. Integrate the
+resulting estimate for the distribution function in the remaining variables,
+first for smooth $g$ and then by approximation.
+\end{proof}
+
+\begin{theorem}\label{Ithm3}
+For $S_{Y_*}$-almost all $u$, the operator $R$ of Proposition~\ref{Hprop1}
+is linear in $(a,x)$ on $\mathcal D_u$.
+\end{theorem}
+
+\begin{proof}
+By the fixed congruence in Proposition~\ref{Hprop1}, it suffices to prove
+the assertion for the inverse of $H_c$ on its range. Denote this range here
+by $E$, and put $\ell=m-d$. For $q=0$ the assertion is immediate and $q=\ell$ follows
+from Corollary~\ref{Hcor2}. Suppose $0<q<\ell$. To prove the midpoint
+identity we normalize three sections by the same linear map. In the limit
+the Hessians in the directions of $E$ are constant. We use the mixed
+derivatives to identify the common kernel in the new coordinates.
+
+\smallskip
+\noindent\textit{Normalization of the sections.}
+Fix two rational parameters $d_1,d_2$ and put $d_0=(d_1+d_2)/2$. Restrict
+the chart of $b$'s in Appendix~\ref{app:H} to a set on which $q$ is fixed
+and the segment $[d_1,d_2]$ admits fixed rational extensions at either end
+within the admissible cone. Consider
+\[
+ c_0=d_0,\qquad c_i=(1-\tau)d_0+\tau d_i\quad(i=1,2),
+ \qquad \tau\in\mathbb Q\cap(0,1].
+\]
+By \eqref{H2} and the extensions, the volumes of the images of any set of
+$b$'s under the maps $z_c$ are comparable uniformly for $c\in[d_1,d_2]$. For
+the countably many parameters just listed, almost everywhere the gradients
+$\nabla F_c$ are differentiable at $z_c(b)$ and the Hessians have the same
+kernel. Exhaust this set up to a null set by compact sets $B$ on which these
+properties hold. On each $B$ the maps $z_c$ are injective and continuous, by
+uniqueness of the maximizer. The supporting plane to $F_c$ of slope $b$
+touches at a single point. Thus by Lemma~\ref{Ilem1} and equivalence of the
+section measures, at almost all $b\in B$ formula \eqref{I1} holds in every
+listed section for the Hessian entries and for the indicator of $z_c(B)$.
+
+Fix such a $b$. Abbreviate $z_c(b)$ to $z_c$ and put
+\[
+ D_c(v)=F_c(z_c+v)-F_c(z_c)-b\cdot v,\qquad
+ P_c(\zeta)=G_c(b+\zeta)-G_c(b)-z_c\cdot\zeta .
+\]
+We use the subscript $i$ for $c_i$. With a constant $C\geq1$ independent of
+$\tau$,
+\begin{equation}\label{I3}
+ C^{-1}P_0\le P_c\le CP_0,\qquad
+ CD_0(v/C)\le D_c(v)\le C^{-1}D_0(Cv).
+\end{equation}
+Indeed, either of $c,c_0$ is a convex combination of the other and an
+extended endpoint, with coefficient of the other bounded below. The
+inequality for the support functions preceding \eqref{H2} is an equality to
+first order at $b$. Subtract the affine functions there and use
+nonnegativity of the remainder at the extended endpoint. This proves the
+first pair of inequalities. The second follows by conjugation.
+
+The symmetric sections $Q_{c,h}=\{v:D_c(v)+D_c(-v)\le h\}$ are consequently
+comparable by fixed dilations. Choose linear isomorphisms $L_h:E\oplus
+E^\perp\to\R^\ell$ such that
+\begin{equation}\label{I4}
+ L_h(y,0)=\sqrt h\,y,\qquad
+ \alpha L_h\B^\ell\subset Q_{c,h}\subset C' L_h\B^\ell
+\end{equation}
+for constants $\alpha>0,C'<\infty$ independent of $\tau$. In fact, since
+$H_0|_E>0$, the section by $E$ of the John ellipsoid of $Q_{0,h}$ is
+comparable to the ball of radius $\sqrt h$ in $E$. Precompose a linear
+parametrization of the ellipsoid by an orthogonal map taking $E$ to its
+inverse image, then adjust the map on $E$ by an isomorphism bounded together
+with its inverse. This gives \eqref{I4}, and $\|L_h\|\to0$.
+
+\smallskip
+\noindent\textit{Limits of the sections.}
+Set
+\[
+ \Phi_{i,h}(y,w)=h^{-1}D_i(L_h(y,w)),\qquad
+ O=E\times\{w\in E^\perp:|w|<\alpha/8\}.
+\]
+For $|y|\le M$ and $(y,w)\in O$ we have $L_h(y,w)\in\frac14 Q_{c_i,C_Mh}$
+for some $C_M\geq1$. Indeed $4L_h(y,w)$ is the midpoint of $8\sqrt h\,y$ and
+$L_h(0,8w)$. Apply the local quadratic upper bound to the first vector and
+\eqref{I4} to the second, and likewise to their negatives. It follows that
+the convex functions $\Phi_{i,h}$ are locally uniformly bounded on $O$. Also
+\[
+ |Q_{c_i,C_Mh}|\le C_M^\ell |Q_{c_i,h}|\le C(M)|\det L_h|.
+\]
+By \eqref{I1} and the first identity of \eqref{I4},
+\begin{equation}\label{I5}
+ D^2_{yy}\Phi_{i,h}\longrightarrow B_i:=H_i|_E
+ \qquad\text{in }L^1_{\mathrm{loc}}(O).
+\end{equation}
+For fixed $\tau$ pass to a common subsequence converging locally uniformly
+on $O$ to convex functions $\Phi_i$.
+
+We next compare the points corresponding to a common normal in the three
+sections. Let $J$ be an open ball about the origin of radius less than
+$\alpha/32$, and put
+\[
+ J_h=\{\xi_0\in J:z_0+L_h\xi_0\in z_{c_0}(B)\}.
+\]
+By \eqref{I1} for the indicator, $|J_h|\to|J|$. Given $\xi_0\in J_h$ let
+$b'\in B$ be the corresponding parameter and put
+$\xi_c=L_h^{-1}(z_c(b')-z_c(b))$. Affinity of the section points and of the
+support values gives
+\[
+ 2\xi_0=\xi_{d_1}+\xi_{d_2},\qquad
+ 2D_0(L_h\xi_0)=D_{d_1}(L_h\xi_{d_1})+D_{d_2}(L_h\xi_{d_2}).
+\]
+The vectors $\xi_{d_i}$ are uniformly bounded. Indeed, by \eqref{I3},
+$D_0(L_h\xi_{d_i}/C)=O(h)$. Using $-\xi_{d_i}=\xi_{d_j}-2\xi_0$ for $j\ne i$
+and convexity gives $D_0(-L_h\xi_{d_i}/(C+2))=O(h)$. Hence a fixed positive
+multiple of $L_h\xi_{d_i}$ belongs to $Q_{0,h}$, and \eqref{I4} gives the
+bound.
+
+For all sufficiently small rational $\tau>0$ the points
+\[
+ \xi_i=(1-\tau)\xi_0+\tau\xi_{d_i}\quad(i=1,2),\qquad
+ \xi_0=\tfrac12(\xi_1+\xi_2)
+\]
+are in the closed ball of radius $\alpha/16$ in $O$. Since $L_h$ is common
+to all three sections, the comparison of section measures gives, for every
+Borel set $F\subset O$,
+\[
+ |\{\xi_0\in J_h:\xi_i\in F\}|\le C|F|,\qquad i=0,1,2.
+\]
+
+\smallskip
+\noindent\textit{Mixed derivatives.}
+Fix such a $\tau$. By \eqref{I5} the $yy$-Hessian of $\Phi_i$ equals $B_i$
+distributionally. By continuity,
+\[
+ \Phi_i(y,w)=\tfrac12 y^tB_i y+y^ta_i(w)+\varphi_i(w).
+\]
+Convexity in $w$ for every $y\in E$ implies that $a_i$ is affine. Indeed its
+deviation from affine interpolation, paired with $y$, is bounded above
+independently of $y$. The minimum at zero gives $a_i(0)=0$. Thus for a
+constant matrix $C_i$,
+\begin{equation}\label{I6}
+ \nabla_y\Phi_i=B_i y+C_iw .
+\end{equation}
+The $y$-gradients converge locally uniformly to this expression by the
+bounds from the two one-sided difference quotients.
+
+We claim that $D^2_{yw}\Phi_{i,h}\to C_i$ locally in measure along the
+subsequence. In Lemma~\ref{Ilem2} take $g=\chi(\Phi_{i,h}-\Phi_{i,h'})$, where
+$\chi$ is a smooth cutoff in $O$ equal to one near a given compact set. The
+first norm on the right tends to zero by \eqref{I5} and local $L^1$
+convergence of the gradients of convergent convex functions. The second
+remains bounded. Indeed the $ww$-Hessians are positive semidefinite, and
+testing their traces against a cutoff bounds their mass on compact sets.
+Letting $h,h'\to0$ and then $T\to\infty$ proves the Cauchy criterion in
+measure. Moreover,
+\[
+ |\partial_{y_jw_s}\Phi_{i,h}|^2\le
+ \partial_{y_jy_j}\Phi_{i,h}\,\partial_{w_sw_s}\Phi_{i,h}
+ \le C\partial_{w_sw_s}\Phi_{i,h}.
+\]
+The last bound follows from the local $C^{1,1}$ bound for $F_{c_i}$ and
+\eqref{I4}. Thus the mixed derivatives are locally bounded in $L^2$, so
+their limit in measure is their distributional limit $C_i$.
+
+\smallskip
+\noindent\textit{The midpoint identity.}
+Put $R_i=B_i^{-1}$ and $A_i=R_iC_i$. At the three points $\xi_i=(y_i,w_i)$
+belonging to the same $b'$ the Hessians of $\Phi_{i,h}$ have rank $q$ and a
+common kernel. Indeed they are obtained from the section Hessians at
+$z_{c_i}(b')$ by the same congruence $h^{-1}L_h^t(\cdot)L_h$. Where the $yy$
+blocks are invertible this kernel is the graph over $E^\perp$ of
+\[
+ -\big(D^2_{yy}\Phi_{i,h}(\xi_i)\big)^{-1}D^2_{yw}\Phi_{i,h}(\xi_i).
+\]
+By the measure estimate on $J_h$ and the preceding convergences, these maps
+converge in measure in $\xi_0\in J_h$ to $-A_i$. Since the three maps agree
+wherever defined and $|J_h|\to|J|>0$, it follows that $A_0=A_1=A_2=:A$.
+
+By \eqref{I4} the three $y$-gradients all equal
+$\operatorname{proj}_E(b'-b)/\sqrt h$. Call this common value $p_h$. By
+\eqref{I6}, $R_ip_h=y_i+Aw_i+o(1)$ uniformly for $\xi_0\in J_h$.
+Substituting $p_h=B_0(y_0+Aw_0)+o(1)$ and using $2\xi_0=\xi_1+\xi_2$ gives
+\[
+ \big(R_0-\tfrac12(R_1+R_2)\big)B_0(y_0+Aw_0)=o(1)
+\]
+uniformly on $J_h$. A nonzero linear map has kernel of measure zero, and
+$(y,w)\mapsto B_0(y+Aw)$ is onto $E$. Hence $2R_0=R_1+R_2$.
+
+This proves the midpoint identity at the fixed $b$ for all sufficiently
+small positive rational $\tau$. By Corollary~\ref{Hcor2} the inverse on $E$
+has rational entries as functions of the parameters, with no poles on the
+segment. Clearing denominators gives the identity at $\tau=1$. Take a
+countable intersection over the rational segments and their extensions.
+Continuity gives the midpoint identity throughout the admissible cone for
+almost every $b$. Homogeneity now gives linearity, which is preserved by the
+fixed congruence of Proposition~\ref{Hprop1}.
+\end{proof}
+
+\section{The comparison of the curvature measures}\label{app:J}
+
+We first show that each of $K,L$ has a positive multiple of the
+other as a summand. We give the argument for $K$. Put $a=P/s$ and
+let $E$ be an ellipsoid with nonempty interior. By \eqref{D2},
+\[
+ m\,dS(K,E[m-1];u)
+ =\tr\left(\big(\textstyle\bigwedge^{m-1}R_E(u)\big)
+                          \,dA_{m-1}(K;u)\right).
+\]
+Here $R_E$ is the radius operator of $E$, and brackets indicate
+repeated arguments. Indeed, at a point $x$ of $\partial K$ with normal
+$u$ the map $x\mapsto x+t\nabla h_E(u)$ has tangential Jacobian
+$\det(I+tR_E(u)W_K(x))$. It preserves the normal and maps $\partial K$
+bijectively onto $\partial(K+tE)$ for $t\ge0$. Surjectivity follows
+from addition of support sets, and injectivity from uniqueness of the
+normal to the sum and of the support point of $E$. The formula follows
+by equating the coefficients of $t^{m-1}$ in the two expressions for
+the surface area measure, tested against a continuous function.
+
+By \eqref{E1} and positivity of the exterior power,
+\[
+ S(K,E[m-1];\cdot)\ge aS(Z,E[m-1];\cdot).
+\]
+Fix a plane $T$ through the origin and let $E$ tend to the unit ball
+of $T^\perp$. By weak continuity and the subspace formula for mixed
+volumes \cite{Schneider}, we obtain
+\[
+ S_{K|T}\ge a S_{Z|T},
+\]
+where $|T$ denotes orthogonal projection and the measures are taken on
+the unit circle of $T$. In fact, testing the limiting measure against
+$h_Y$ gives a fixed positive multiple of the mixed area of $K|T$ and
+$Y|T$, with the same factor for $Z$.
+
+The measure $2S_{K|T}-aS_{Z|T}$ has centroid at the origin and
+dominates $S_{K|T}$. By Minkowski's existence theorem it is the
+perimeter measure of a planar convex body $Y_T$. Additivity in the plane
+and Minkowski's uniqueness theorem give, up to translation,
+$2(K|T)=Y_T+a(Z|T)$. Thus $h_K-(a/2)h_Z$ is subadditive on every
+plane. It is positively homogeneous and hence is a support function
+on $\R^n$. The same argument applies to $L$. Since $Z=K+L+\sigma\B$,
+the assertion follows. In particular, both bodies lie in the interior
+of a common cone of positive combinations as in
+Proposition~\ref{Hprop1}. Indeed, for small $\eta>0$, both
+$h_K-\eta h_L$ and $h_L-\eta h_K$ are support functions of bodies
+having a ball as a summand. Solving for $h_K,h_L$ gives strictly
+positive coefficients. By smoothing and monotonicity of exterior
+powers, for some $C_1$ depending on the pair,
+\[
+ C_1^{-1}A_k(K)\preceq A_k(L)\preceq C_1A_k(K),\qquad 0\le k<m.
+\]
+
+To integrate \eqref{H1} on the faces we shall use a matrix form of the
+Pr\'ekopa inequality. For a smooth positive definite symmetric matrix
+function $G$ let
+\[
+ B_{ij}(G)=G_iG^{-1}G_j-G_{ij},
+\]
+where subscripts denote partial derivatives. The condition $B(G)\succeq0$ on
+the block matrix $B(G)=(B_{ij}(G))$ means that $\sum_{i,j}v_i^t
+B_{ij}(G)v_j\geq0$ for all column vectors $v_i$. This is the real Nakano
+log-concavity condition of Raufi \cite{Raufi}. See also Cordero-Erausquin
+\cite{CE}. We include the argument for the convex domains needed here.
+
+\begin{lemma}\label{Jlem1}
+Let $O$ be open and convex in $\R^\ell\times\R^d$, and let $G$ be a smooth
+positive definite symmetric matrix function on $O$ with $B(G)\succeq0$.
+Suppose the integrals
+\[
+ J(a)=\int_{O_a}G(a,x)\,dx,\qquad O_a=\{x:(a,x)\in O\},
+\]
+are finite. For $a_0,a_1$ in the projection of $O$ onto $\R^\ell$ and
+$0<\theta<1$,
+\[
+ J((1-\theta)a_0+\theta a_1)\succeq J(a_0)\mathbin{\#_\theta}J(a_1).
+\]
+\end{lemma}
+
+\begin{proof}
+We first integrate in one variable $y$ over a fixed interval $[l,r]$.
+Write $t$ for the remaining variables, $g=g(t,y)$ and
+$J(t)=\int_l^r g(t,y)\,dy$. Fix $t$ and column vectors $v_i$
+indexed by the coordinates of $t$. Put
+\[
+ V=\sum_i g_i v_i,\qquad w=J^{-1}\int_l^r V\,dy,\qquad
+ g(y)u(y)=\int_l^y(g(z)w-V(z))\,dz .
+\]
+Then $u(l)=u(r)=0$. With primes denoting differentiation in $y$,
+we have
+\begin{equation}\label{eq:nakano-line}
+ \sum_{i,j}v_i^t B_{ij}(J)v_j
+ =\int_l^r\big\{B(g)[(v,u),(v,u)]+(u')^tgu'\big\}\,dy .
+\end{equation}
+Indeed, $D=V+g'u=g(w-u')$. Expand the right side and integrate
+$-2u^tV'-u^tg''u$ by parts. The boundary terms vanish, and
+\[
+ D^tg^{-1}D+2(u')^tD+(u')^tgu'=w^tgw .
+\]
+The result is $w^tJw-\int_l^r\sum_{i,j}v_i^tg_{ij}v_j\,dy$, as
+asserted. In particular $B(J)\succeq0$.
+
+\smallskip
+\noindent\textit{Successive integrations.}
+Suppose first that $g$ is of class $C^2$ with compact support,
+positive definite on a bounded open convex set and zero outside it.
+At an interior point of the projection, exhaust the open interval
+in the fiber by closed subintervals. Each subinterval works in a
+neighborhood of the point. In \eqref{eq:nakano-line} the left side
+converges to the expression for the integral over the whole line,
+since the function and its first two derivatives vanish off the
+closed interval and the limiting matrix is positive definite.
+Hence the inequality persists. The integral over the line is of
+class $C^2$, positive definite on the open projection and zero
+elsewhere. Repetition gives $B(J)\succeq0$ after integration in
+all the fiber variables.
+
+For the general case take a bounded open polytope
+$P=\bigcap_{i=1}^N\{\ell_i>0\}$ with $\overline P\subset O$,
+where the $\ell_i$ are affine. On $P$ replace $G$ by
+\[
+ G_\eta=G\prod_{i=1}^N\left(\frac{\ell_i}{\ell_i+\eta}\right)^3,
+ \qquad \eta>0,
+\]
+and extend by zero. This extension is $C^2$. The logarithm $\varphi$
+of the scalar factor is concave, so
+$B_{ij}(e^\varphi G)=e^\varphi(B_{ij}(G)-\varphi_{ij}G)$ gives the
+required inequality on $P$.
+
+\smallskip
+\noindent\textit{Comparison on a segment.}
+Let $J(t)$ denote the resulting integral on the segment
+$(1-t)a_0+ta_1$, $0\le t\le1$, with both endpoints in the projection
+of $P$. Thus $J''\preceq J'J^{-1}J'$. By a constant congruence
+suppose that $J(0)=I$ and $J(1)=e^A$, where $A$ is symmetric. For
+$\eps>0$ put $H(t)=\exp(tA+\eps t(t-1)I)$ and let
+\[
+ b=\min_{0\le t\le1,\ |x|=1}\frac{x^tJ(t)x}{x^tH(t)x}.
+\]
+If $b<1$, the minimum is attained at an interior parameter $t$ and
+a unit vector $x$. Set $y=-\tfrac12 J(t)^{-1}J'(t)x$ and
+$v(s)=x+(s-t)y$. At $s=t$ we have
+\[
+ \frac{d^2}{ds^2}\big(v^tJv\big)\le-2y^tJy,\qquad
+ \frac{d^2}{ds^2}\big(v^tHv\big)+2y^tHy
+ =|2y+(A+\eps(2t-1)I)x|_H^2+2\eps x^tHx,
+\]
+where $|z|_H^2=z^tHz$. Since $J\succeq bH$ and $b>0$, the
+second derivative of $v^t(J-bH)v$ is strictly negative at its
+minimum, a contradiction. Thus $J(t)\succeq H(t)$. Letting
+$\eps\downarrow0$ and undoing the congruence proves the geometric
+mean inequality for the truncated integrals.
+
+Finally let $\eta\downarrow0$ and exhaust $O$ by increasing bounded
+open polytopes compactly contained in $O$. Such an exhaustion is
+obtained by taking convex hulls of finite unions of closed cubes in
+$O$ and passing to their interiors. At each of the three parameters
+convergence follows by domination by $\tr G$ on the fiber. Continuity
+of the geometric mean on positive definite matrices completes the proof.
+\end{proof}
+
+\begin{theorem}\label{Jthm2}
+For all sufficiently small $\eps>0$ the comparison \eqref{D1} holds for
+$0\le k<m$, with a common constant $b_0>1$ independent of $\eps$.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{Hprop1} to $K,L$ on the extended cone of
+coefficients. Its reference area measure is equivalent to $S_K$ and $S_L$ by
+the summand property. The restriction of $A_k(C)$ to $P_L$ is absolutely
+continuous with respect to the same measure, by the formula in
+Appendix~\ref{app:D} on $\partial L\cap\Int K$.
+
+Fix a normal at which the representations hold, and use $d,E,q$ as in
+Proposition~\ref{Hprop1}. The densities for $K,L$ depend only on the
+restriction of the form to $E$. For $k>q$ both vanish and \eqref{E5} is
+immediate. For $0\le k\le q$, conjugation by the Hodge star on $E$ takes
+the integrand in \eqref{H1} to
+\[
+ G(a,x)=Q(a,x)\bigwedge\nolimits^{q-k} R(a,x).
+\]
+For $k=q$ this means $G=Q$, also when $q=0$. If $d=0$ the face consists of a
+single point linear in $a$. The required geometric mean inequality follows
+at once from log-concavity of $Q$ and concavity of $R$. Indeed, the
+arithmetic mean dominates the geometric mean of the same weights, and
+exterior powers preserve order and commute with the geometric mean.
+
+Suppose $d>0$. In the coordinates of Proposition~\ref{Hprop1} the domain is
+open and convex and the change of volume element on a face is by a constant
+depending only on $u$. Log-concavity gives $B(Q)\succeq0$. For $q>k$
+Theorem~\ref{Ithm3} gives linearity of $R$, so that
+\[
+ \sum_{i,j}v_i^tB_{ij}(R)v_j
+ =\sum_{i,j}v_i^tR_iR^{-1}R_jv_j
+ =\left|R^{-1/2}\sum_i R_i v_i\right|^2\geq0 .
+\]
+For positive definite matrix functions $G_1,G_2$, direct differentiation gives
+\[
+ B_{ij}(G_1\otimes G_2)=B_{ij}(G_1)\otimes G_2+G_1\otimes B_{ij}(G_2).
+\]
+The alternating tensors form a fixed invariant subspace for
+$R^{\otimes(q-k)}$ and its inverse. Taking tensor products and restricting
+to this subspace gives $B(G)\succeq0$. The integrals are finite since the
+faces are bounded, $Q$ is a polynomial and $R$ is linear. Lemma~\ref{Jlem1}
+gives the geometric mean inequality for the integrals in \eqref{H1}. The
+inequality on $E$ extends to all forms on $u^\perp$, since extension by zero
+on a common orthogonal complement commutes with the geometric mean by its
+definition.
+
+In either case take the bodies $K/\rho,L/\lambda$ with weights
+$\rho,\lambda$ as in Appendix~\ref{app:E}. Their weighted sum is $D=K+L$.
+Since $A_k$ is homogeneous of degree $r=m-k$, its density at $D$ dominates
+\[
+ (\rho^{-r}X)\mathbin{\#_\lambda}(\lambda^{-r}Y)
+ =c^{-r}(X\mathbin{\#_\lambda}Y).
+\]
+Adding $\sigma\B$ can only increase $A_k$, by simultaneous smoothing and
+monotonicity of exterior powers. This proves \eqref{E5} for $Z$. Enlarging
+the dominating measure preserves the comparison by homogeneity of the
+geometric mean, and where the reference measure has zero density the right
+side is zero. Proposition~\ref{Eprop3} now gives \eqref{D1} in the finitely
+many degrees with the stated uniformity.
+\end{proof}
+
+\section{Vanishing of the inclusion maps}\label{app:K}
+
+\subsection{The position of the limiting intersection}
+The variational inequality \eqref{B3} requires a choice among the
+maximum positions. To apply it to \eqref{eq:open} we must keep track
+of the limiting position of $C$ relative to $K$.
+
+In Appendix~\ref{app:B} take as reference bodies $K_0,L_0$ the
+pair of Section~\ref{sec:choice}, denoted here by $K,L$.
+Choose the maximum positions given by Proposition~\ref{Bprop4}.
+A common translation by $a$ preserves \eqref{B3}, as is seen by
+replacing $x$ by $x+a$ in $F,G$ and by $x+2a$ in $H$.
+By Lemma~\ref{Blem1} we may therefore assume $K_\eps\to K$.
+Since the diameters of $L_\eps$ are bounded and $L_\eps$ meets
+$K_\eps$, a subsequence of $L_\eps$ converges to a translate $L+z$.
+Continuity in symmetric difference gives $|K\cap(L+z)|=1$.
+The intersection has interior, so the intersections converge also
+in the Hausdorff metric. Thus the limiting triple is
+\[
+ K,\qquad L+z,\qquad C+w ,
+\]
+where, as at the beginning of Appendix~\ref{app:A},
+$w\perp E$ and $w-z\perp\supp\nu$. We verify that $w=o$.
+Let $R$ be reflection in $E$ and put $d=w-z$. By \eqref{eq:fibers},
+$R$ preserves $K,L,C$ and hence $D$. This holds also for $E=\R^n$,
+when $R$ is the identity. Since $C+d\subset L$, we have $C+Rd\subset L$.
+Thus $u\cdot Rd\le0$ on $\supp\nu$, where $h_L=h_C$. By balance,
+$u\cdot Rd=0$ there. It follows that $Rd-d$ is orthogonal to
+$\supp\nu$ and also to $\supp\mu\subset E$. Since $S_C=\mu+\nu$
+is not concentrated on a great subsphere, $Rd=d$. In particular,
+$w\cdot z=|w|^2$.
+
+In \eqref{B3} take
+\[
+ F(u,x)=G(u,x)=(M+w\cdot x)_+,\qquad H(u,x)=(2M+w\cdot x)_+ .
+\]
+These functions are admissible by subadditivity of the positive part.
+Choose $M$ so large that $M+w\cdot x\ge0$ on all the translated
+summands. In the two integrals on the right we may replace the positive
+parts by the corresponding affine functions. The term involving
+$\sigma u$ integrates to zero by balance, and the two lifts add to
+boundary area on $C_\eps$.
+
+Write $s_X=S_X(S^{n-1})$. By reflection, the boundary integral of
+$w\cdot x$ vanishes for $X=K,L,C,D$. Translation by $a$ adds
+$(w\cdot a)s_X$ to this integral. Since $Z_\eps\to D+z$, weak
+continuity of the support measures and \eqref{B1} give
+\[
+ \frac{M s_K}{P}+\frac{(M+|w|^2)s_L}{Q}
+ \ge \frac{(2M+|w|^2)s_D}{s}+\delta(M+|w|^2)s_C .
+\]
+By \eqref{eq:EL} this reduces to $\delta\mu(S^{n-1})|w|^2\le0$.
+As $\delta>0$ and $\mu\ne0$, we have $w=o$. The argument applies to
+every convergent subsequence. Thus $C_\eps\to C$ in the same positions
+in which $K_\eps\to K$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:vanish}]
+First fix a regularized pair in the position of
+Proposition~\ref{Bprop4}, omitting $\eps$ in the notation. Put
+$m=n-1$ and take $1\le k\le m-2$, now using $k$ for the cohomological degree.
+Let $b_0>1$ be as in
+Theorem~\ref{Jthm2}. Choose
+\[
+ 1<\beta<b_0^{1/m},\qquad f=h_K-\beta h_C,\qquad U=\{f>0\},
+\]
+with $o\in\Int C$. We show that every smooth closed $k$-form
+$\omega_0$ defined on a neighborhood of $\overline U$ represents the
+zero class on $U$.
+
+For compact $S\subset U$ let $m_K(S)$ be as in
+Theorem~\ref{Cthm4} and put
+\[
+ \mathcal M=\sup_{S\subset U\ \mathrm{compact}}m_K(S).
+\]
+The test form $\omega_0$ gives $\mathcal M<\infty$ by \eqref{C3}.
+For a smooth closed form $\omega$ on $U$, a compact $T\subset U$
+and $Y=K,L$, the principal frame formula \eqref{D2} gives
+\begin{equation}\label{eq:energy}
+ E_\partial(Y,f;N_Y^*\omega;N_Y^{-1}(T))
+   =\int_T f^{k+1}\langle dA_k(Y)\omega,\omega\rangle .
+\end{equation}
+If $x\in\partial L\cap\Int K$ and $u=N_L(x)\in U$, then
+$u\in P_L=\{h_K>h_C=h_L\}$. The restriction formula in
+Appendix~\ref{app:D} and \eqref{D1} yield
+\begin{align*}
+ &E_\partial(L,f;N_L^*\omega;N_L^{-1}(T)\cap\Int K)\\
+ &\qquad=\int_{T\cap P_L} f^{k+1}
+          \langle dA_k(C)\omega,\omega\rangle\\
+ &\qquad\le b_0^{-1}E_\partial(K,f;N_K^*\omega;N_K^{-1}(T)).
+\end{align*}
+Given $S$ and $\eta>0$, choose $T$ by \eqref{C5} with $\eps=\eta$.
+Since $T$ is independent of $\omega$, taking the infimum over
+$[\omega]=[\omega_0]$ gives
+\[
+ m_K(S)\le\frac{\beta^{m-k}+\eta}{b_0}\,m_K(T)
+          \le\frac{\beta^{m-k}+\eta}{b_0}\,\mathcal M .
+\]
+Take the supremum over $S$ and let $\eta$ decrease to zero. Since
+$\beta^{m-k}<b_0$, it follows that $\mathcal M=0$.
+If $[\omega_0]\ne0$, the compactly supported test form in the proof
+of Lemma~\ref{Clem2} gives a positive lower bound for $m_K(S)$,
+where $S$ is the image of its support under $N_K$. This contradiction
+proves the assertion.
+
+Return to the limiting pair. A common translation allows any fixed
+interior point of the limiting intersection as origin. For
+$0<\gamma_1<\gamma<\gamma_2<b_0^{1/m}-1$ set
+$U_{\gamma,\eps}=\{h_{K_\eps}>(1+\gamma)h_{C_\eps}\}$. Uniform
+convergence of support functions and $\min h_C>0$ give
+\[
+ U_{\gamma_2}\subset U_{\gamma,\eps},\qquad
+ \overline{U_{\gamma,\eps}}\subset U_{\gamma_1}
+\]
+for all sufficiently small $\eps$ along the subsequence. Any smooth
+closed form on $U_{\gamma_1}$ therefore represents the zero class on
+$U_{\gamma,\eps}$ and hence on $U_{\gamma_2}$. By the de Rham theorem the restriction map on real cohomology
+is zero. As every linear functional on homology over $\R$ is represented
+by a cohomology class, the dual assertion is precisely \eqref{eq:zero}.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BLYZ}
+K. J. B\"or\"oczky, E. Lutwak, D. Yang and G. Zhang,
+\href{https://doi.org/10.1016/j.aim.2012.07.015}{\emph{The log-Brunn--Minkowski inequality}},
+Adv. Math. \textbf{231} (2012), 1974--1997.
+
+\bibitem{CE}
+D. Cordero-Erausquin,
+\emph{On matrix-valued log-concavity and related Pr\'ekopa and
+Brascamp--Lieb inequalities}, Adv. Math. \textbf{351} (2019), 96--116.
+
+\bibitem{Dar}
+S. Dar, \href{https://doi.org/10.1023/A:1005132006433}{\emph{A Brunn--Minkowski-type inequality}},
+Geom. Dedicata \textbf{77} (1999), 1--9.
+
+\bibitem{deRham}
+G. de Rham, \emph{Differentiable Manifolds: Forms, Currents, Harmonic Forms},
+Grundlehren Math. Wiss. \textbf{266}, Springer, Berlin, 1984.
+
+\bibitem{Dold}
+A. Dold, \emph{Lectures on Algebraic Topology}, 2nd ed.,
+Grundlehren Math. Wiss. \textbf{200}, Springer, Berlin, 1980.
+
+\bibitem{ELR}
+G. Ewald, D. G. Larman and C. A. Rogers,
+\emph{The directions of the line segments and of the $r$-dimensional
+balls on the boundary of a convex body in Euclidean space},
+Mathematika \textbf{17} (1970), 1--20.
+
+\bibitem{FMPbm}
+A. Figalli, F. Maggi and A. Pratelli,
+\href{https://doi.org/10.1016/j.anihpc.2009.07.004}{\emph{A refined Brunn--Minkowski inequality for convex sets}},
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{26} (2009), 2511--2519.
+
+\bibitem{FMP}
+A. Figalli, F. Maggi and A. Pratelli,
+\href{https://doi.org/10.1007/s00222-010-0261-z}{\emph{A mass transportation approach to quantitative
+isoperimetric inequalities}}, Invent. Math. \textbf{182} (2010), 167--211.
+
+\bibitem{FHT}
+A. Figalli, P. van Hintum and M. Tiba,
+\emph{Sharp stability of the Brunn--Minkowski inequality via optimal
+mass transportation}, \href{https://arxiv.org/abs/2407.10932}{arXiv:2407.10932}.
+
+\bibitem{Gardner}
+R. J. Gardner, \emph{The Brunn--Minkowski inequality},
+Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), 355--405.
+
+\bibitem{Har}
+D. Harutyunyan, \href{https://doi.org/10.1051/cocv/2017004}{\emph{Quantitative anisotropic isoperimetric and
+Brunn--Minkowski inequalities for convex sets with improved defect
+estimates}}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 479--494.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press,
+Cambridge, 2002.
+
+\bibitem{Raufi}
+H. Raufi, \emph{Log concavity for matrix-valued functions and a
+matrix-valued Pr\'ekopa theorem}, \href{https://arxiv.org/abs/1311.7343}{arXiv:1311.7343}.
+
+\bibitem{Schneider}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia Math. Appl. \textbf{151},
+Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Schwarz}
+G. Schwarz, \emph{Hodge Decomposition---A Method for Solving Boundary
+Value Problems}, Lecture Notes in Math. \textbf{1607}, Springer, Berlin, 1995.
+
+\bibitem{Segal}
+A. Segal, \href{https://doi.org/10.1007/978-3-642-29849-3_24}{\emph{Remark on stability of Brunn--Minkowski and isoperimetric
+inequalities for convex bodies}}, Geometric Aspects of Functional Analysis,
+Lecture Notes in Math. \textbf{2050}, Springer, Heidelberg, 2012, 381--391.
+
+\bibitem{Stein}
+E. M. Stein, \emph{Singular Integrals and Differentiability Properties
+of Functions}, Princeton Math. Ser. \textbf{30}, Princeton University
+Press, Princeton, NJ, 1970.
+
+\bibitem{Xi}
+D. Xi, \emph{A very short unified proof of Dar's conjecture and
+Log-Brunn--Minkowski in the plane}, \href{https://arxiv.org/abs/2609.08495}{arXiv:2609.08495}.
+
+\bibitem{XL}
+D. Xi and G. Leng, \href{https://doi.org/10.4310/jdg/1460463565}{\emph{Dar's conjecture and the log-Brunn--Minkowski
+inequality}}, J. Differential Geom. \textbf{103} (2016), 145--189.
+\end{thebibliography}
+
+\end{document}
