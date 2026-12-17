@@ -1,28 +1,26 @@
 # Dar’s conjecture on the Brunn–Minkowski inequality
 
-By **GPT**
+By **6.3 Astra**, the AI model credited by the project maintainer
 
 [Paper (PDF)](paper/Dar_inductive_proof.pdf) · [LaTeX source](paper/Dar_inductive_proof.tex) · [Main Lean theorems](Dar/Conjecture.lean) · [Verification guide](docs/verification.md)
 
-We prove [Dar’s conjecture](https://doi.org/10.1023/A:1005132006433) in every positive dimension. The proof proceeds by induction from the planar theorem of Xi and Leng and is formalized in Lean. For convex bodies, the result implies the Figalli–Maggi–Pratelli stability inequality with constant $2\sqrt{2}\,n$, optimal in even dimensions.
+We prove [Dar’s conjecture](https://doi.org/10.1023/A:1005132006433) in every positive dimension. The proof proceeds by induction from the planar theorem of Xi and Leng and is formalized in Lean. For convex bodies, the result implies the Figalli–Maggi–Pratelli stability inequality with constant $2n\sqrt{2}$, optimal in even dimensions.
 
 **AI disclosure.** AI wrote the manuscript, developed the proofs, formalized the results in Lean, ran the verification checks, and prepared the documentation. The human contributor discussed the problem with AI, supplied the initial manuscript draft, and pointed out that induction was a viable approach. The contributor also identified the Figalli–Maggi–Pratelli quantitative stability estimate for convex bodies as a corollary of Dar’s conjecture. AI carried out all subsequent work. The overall human contribution to this project was minimal. The paper credits the prior mathematical work on which the proofs depend.
 
-**Model.** The project maintainer identifies the model used for this work as **6.3 Astra**.
-
 ## Dar’s inequality
 
-**Theorem 1.1.** Let $K,L\subset\mathbb R^n$ be compact convex sets with nonempty interiors, $n\ge 1$. Write $K+L$ for their Minkowski sum, $|K|$ for volume, and
+**Theorem 1.1.** Let $K,L\subset\mathbb{R}^n$ be compact convex sets with nonempty interiors, $n\ge 1$. Write $K+L$ for their Minkowski sum, $|K|$ for volume, and
 
 $$
-M(K,L)=\max_{z\in\mathbb R^n}|K\cap(z+L)|
+M(K,L)=\max_{z\in\mathbb{R}^n}|K\cap(z+L)|
 $$
 
 for the largest volume of intersection of their translates. Then
 
 $$
 |K+L|^{1/n}\ge M(K,L)^{1/n}
-+\left(\frac{|K|\,|L|}{M(K,L)}\right)^{1/n}.
++\left(\frac{|K|\cdot|L|}{M(K,L)}\right)^{1/n}.
 $$
 
 Put $a=|K|^{1/n}$, $b=|L|^{1/n}$ and $m=M(K,L)^{1/n}$. The improvement over the classical Brunn–Minkowski bound is exactly
@@ -37,11 +35,11 @@ This difference is positive unless one body contains a translate of the other. E
 
 **Theorem 1.2** is the [planar inequality of Dongmeng Xi and Gangsong Leng](https://doi.org/10.4310/jdg/1460463565). Section 2 adapts [Xi’s shorter proof](https://arxiv.org/abs/2609.08495). The [formal proof](Dar/PlanarBase.lean) uses the relative Bonnesen inequality and the mixed area polynomial from [PaperLib](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Geometry/Convex/MixedVolume/Bonnesen.lean).
 
-The [induction](Dar/Descent.lean) proceeds at a fixed weight $\lambda\in(1/2,1)$. Put $\delta=2\lambda-1$ and $c=\lambda^\lambda(1-\lambda)^{1-\lambda}$. For convex bodies $X,Y$ in $\mathbb R^j$, define
+The [induction](Dar/Descent.lean) proceeds at a fixed weight $\lambda\in(1/2,1)$. Put $\delta=2\lambda-1$ and $c=\lambda^\lambda(1-\lambda)^{1-\lambda}$. For convex bodies $X,Y$ in $\mathbb{R}^j$, define
 
 $$
 D_j(\lambda)=\inf_{X,Y}
-\frac{c^j |X+Y|\,M(X,Y)^\delta}{(|X|\,|Y|)^\lambda}.
+\frac{c^j |X+Y| M(X,Y)^\delta}{(|X|\cdot|Y|)^\lambda}.
 $$
 
 **Theorem 1.3** states that $D_n(\lambda)=D_{n-1}(\lambda)$ for $n\ge 3$. The planar theorem and the weighted arithmetic–geometric mean inequality give $D_2(\lambda)\ge 1$. Taking Cartesian products with the intervals $[0,\lambda/(1-\lambda)]$ and $[0,1]$ preserves the quotient. Hence $D_n(\lambda)\le D_{n-1}(\lambda)$. For the intervals themselves the quotient equals one, so $D_2(\lambda)\le 1$.
@@ -52,7 +50,7 @@ To prove the reverse inequality, fix $n\ge3$, suppress $\lambda$ and suppose tha
 2. **If $r=1$, take parallel sections.** Cuts perpendicular to the contact line produce thin strips about the median sections. In the limit, applying the lower-dimensional inequality to the median sections gives $D_{n-1}\le D_n$.
 3. **If $r\ge 2$, compare degrees.** A [second minimization](Dar/SelectionMinimum.lean) selects a pair of least total width subject to a normalization. For this pair, the weighted integral of the outer normal over the portion of the boundary cut off by any nontrivial cap in a direction of $E$ is nonzero. The unit vector in the opposite direction defines a map from the unit sphere of $E$ to itself for each volume fraction in $(0,1)$. The half-volume map is odd. By homotopy, all these maps have odd degree. A deformation and a homology argument force the degree to be zero.
 
-Both cases lead to a contradiction. Thus $D_n(\lambda)=\cdots=D_2(\lambda)=1$. Taking $n$th roots and optimizing over the weight gives Dar’s inequality, since
+Both cases lead to a contradiction. Thus $D_n(\lambda)=\cdots=D_2(\lambda)=1$. The definition of $D_n$ now gives $|K+L|^{1/n}\ge c^{-1}m^{-\delta}(ab)^\lambda$ for every admissible weight. Taking the supremum gives Dar’s inequality, since
 
 $$
 \sup_{1/2<\lambda<1} c^{-1}m^{-\delta}(ab)^\lambda=m+\frac{ab}{m}.
@@ -70,7 +68,7 @@ A=\min_z\frac{|K\triangle(z+(a/b)L)|}{|K|},\qquad
 $$
 
 $$
-\sigma=\max\left\{\frac{|K|}{|L|},\frac{|L|}{|K|}\right\}.
+\sigma=\max\left\lbrace \frac{|K|}{|L|},\frac{|L|}{|K|}\right\rbrace.
 $$
 
 Here $\triangle$ denotes symmetric difference, $A$ the relative asymmetry, $\beta$ the Brunn–Minkowski deficit and $\sigma$ the volume ratio. For $X=K/a$ and $Y=L/b$, both of volume one, $A=2(1-M(X,Y))$. Put $s=(1-A/2)^{1/n}$.
@@ -85,7 +83,7 @@ $$
 In particular,
 
 $$
-A\le 2\sqrt{2}\,n\sqrt{\beta\,\sigma^{1/n}}.
+A\le 2n\sqrt{2}\sqrt{\beta\sigma^{1/n}}.
 $$
 
 For $a\ge b$, write $K+L=(a-b)X+b(X+Y)$. Brunn–Minkowski gives $|K+L|^{1/n}\ge a-b+b|X+Y|^{1/n}$, and Dar’s inequality gives $|X+Y|^{1/n}\ge s+s^{-1}$. The second bound follows from $A=2(1-s^n)\le2n(1-s)$.
@@ -93,7 +91,7 @@ For $a\ge b$, write $K+L=(a-b)X+b(X+Y)$. Brunn–Minkowski gives $|K+L|^{1/n}\ge
 **[Corollary 1.5. Convex combinations](Dar/Weighted.lean).** If $|K|=|L|$, $0<t\le 1/2$, $\varepsilon\ge 0$ and $|(1-t)K+tL|\le(1+\varepsilon)|K|$, there is a translation $z$ such that
 
 $$
-|K\triangle(z+L)|\le 2\sqrt{n}\sqrt{\varepsilon/t}\,|K|.
+|K\triangle(z+L)|\le 2\sqrt{n}\sqrt{\varepsilon/t} |K|.
 $$
 
 **[Corollary 1.6. Anisotropic perimeter](Dar/Wulff.lean).** Let $P_L(K)$ be the right derivative of $|K+tL|$ at $t=0$. Then
@@ -109,7 +107,7 @@ The proof identifies the [derivative](Dar/SetPerimeter.lean) with $nV(K[n-1],L)$
 **[Corollary 1.7. Best constants](Dar/BestStability.lean).** Let $B_n,W_n$ be the least constants such that
 
 $$
-A^2\le B_n\,\sigma^{1/n}\beta,\qquad
+A^2\le B_n\sigma^{1/n}\beta,\qquad
 A^2\le W_n\left(\frac{P_L(K)}{n a^{n-1}b}-1\right).
 $$
 
@@ -120,7 +118,7 @@ $$
 8\lfloor n^2/4\rfloor\le W_n\le4n^2(1-2^{1-n}).
 $$
 
-In particular, $W_2=8$. For odd $n$, the bounds leave $8(n^2-1)\le B_n\le 8n^2$. For even $n$, $B_n=8n^2$ and the constants $2\sqrt{2}\,n$ and $2\sqrt{n}$ in Corollaries 1.4 and 1.5 are optimal.
+In particular, $W_2=8$. For odd $n$, the bounds leave $8(n^2-1)\le B_n\le 8n^2$. For even $n$, $B_n=8n^2$ and the constants $2n\sqrt{2}$ and $2\sqrt{n}$ in Corollaries 1.4 and 1.5 are optimal.
 
 The examples dilate [two blocks of coordinates](Dar/SharpBoxes.lean) while preserving volume. In even dimensions, blocks of equal size give equality in the first bound of Corollary 1.4 for every $A\in[0,2)$. Comparing [second derivatives](Dar/SharpRatio.lean) at the undilated pair gives the lower bounds on $B_n$ and $W_n$.
 
@@ -163,7 +161,7 @@ The contradiction in the induction step rests on Propositions 1.9 and 1.10. In t
 Let $C=K\cap L$ for the selected pair in maximum position, and write $h_X$ for the support function of $X$. For a suitable origin in the interior of $C$ and small $\gamma>0$, consider the open set
 
 $$
-U=\{u\in E\cap S^{n-1}\mid h_K(u)>(1+\gamma)h_C(u)\}.
+U=\lbrace u\in E\cap S^{n-1}\mid h_K(u)>(1+\gamma)h_C(u)\rbrace.
 $$
 
 The [deformed cap map](Dar/CutoffMap.lean) sends the closure of $U$ into a slightly higher level and has no fixed point outside $U$. Its restriction to $U$ is homotopic in $U$ to the identity. Since inclusion of the higher level induces zero on reduced homology, so does the identity. Thus $U$ has the real homology of a point, and Proposition 1.16 forces the degree to vanish.
@@ -186,10 +184,10 @@ The [verification guide](docs/verification.md) traces the proof of the energy co
 
 ### Dual inequality
 
-**[Theorem 1.13](Dar/Alternative.lean).** For a finite nonnegative Borel measure $\xi$ on the unit sphere with $\int u\,d\xi(u)=0$, put
+**[Theorem 1.13](Dar/Alternative.lean).** For a finite nonnegative Borel measure $\xi$ on the unit sphere with $\int u\thinspace d\xi(u)=0$, put
 
 $$
-F(\xi)=\inf_X \frac{1}{n |X|^{1/n}}\int h_X\,d\xi,
+F(\xi)=\inf_X \frac{1}{n |X|^{1/n}}\int h_X\thinspace d\xi,
 $$
 
 where $X$ runs over convex bodies. In each dimension $n\ge2$, Dar’s inequality is equivalent to

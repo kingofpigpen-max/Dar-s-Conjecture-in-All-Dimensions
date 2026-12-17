@@ -21,12 +21,12 @@ structure Remaining : Prop where
     0 < s → P.K = A+s • unitBall n → 0 < t → P.L = B+t • unitBall n → P.LocalMonotonicity A B
 ```
 
-Lean proves [the geometric mean bound](../Dar/SumComparison.lean) for curvature densities in every dimension $n\ge 2$ and at every weight $0<w<1$. The statement [CommonMean](../Dar/CommonMean.lean) specifies the ball and mutual summand hypotheses. The [degree $n-2$ estimates](../Dar/MutualSummands.lean) give the required mutual summands by comparison of planar projections. [SummandOrder](../Dar/SummandOrder.lean) and [ParallelOrder](../Dar/ParallelOrder.lean) give the order for each summand and for enlargement by a ball. The theorem `Dar.Boundary.sum_lower` supplies both inequalities of [SumLower](../Dar/CurvatureLower.lean).
+Lean proves [the geometric mean bound](../Dar/SumComparison.lean) for curvature densities in every dimension $n\ge 2$ and at every weight $0<w<1$. The statement [CommonMean](../Dar/CommonMean.lean) specifies the ball and mutual summand hypotheses. The [curvature estimates](../Dar/MutualSummands.lean) in degree $n-2$ give the required mutual summands by comparison of planar projections. [SummandOrder](../Dar/SummandOrder.lean) and [ParallelOrder](../Dar/ParallelOrder.lean) give the order for each summand and for enlargement by a ball. The theorem `Dar.Boundary.sum_lower` supplies both inequalities of [SumLower](../Dar/CurvatureLower.lean).
 
 The sole field [`LocalMonotonicity`](../Dar/SmoothComparison.lean) asks for a local upper estimate for the energies of smooth closed forms. Fix an interior origin, a degree $1\le k\le n-3$ and a level $\gamma>0$. Suppose the stated curvature control holds. Given a compact subset $S$ of the open level, a period functional $\varphi$ and $\eta>0$, find a compact subset $T$ of the same level such that every representative $\omega$ of $\varphi$ satisfies
 
 $$
-\inf_{\omega'\,\mathrm{representing}\,\varphi} E_K(S,\omega')
+\inf_{\omega'\text{ representing }\varphi} E_K(S,\omega')
 \le ((1+\gamma)^{n-1-k}+\eta) E_L(T,\omega).
 $$
 

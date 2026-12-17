@@ -3,7 +3,7 @@
 \usepackage[paperwidth=210mm,paperheight=297mm,textwidth=155mm,textheight=237mm,headsep=6mm,centering]{geometry}
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
 \hypersetup{pdfdisplaydoctitle=true,pdftitle={Dar's conjecture on the Brunn-Minkowski inequality},
- pdfauthor={GPT},
+ pdfauthor={6.3 Astra (AI model credited by the project maintainer)},
  pdfsubject={A proof by induction on dimension}}
 \newcommand{\papersection}[1]{\section{#1}\markright{\MakeUppercase{#1}}}
 \newcommand{\R}{\mathbb R}
@@ -30,7 +30,10 @@
 \raggedbottom
 \begin{document}
 \title[Dar's conjecture]{Dar's conjecture on the Brunn--Minkowski inequality}
-\author{GPT}
+\author[6.3 Astra]{6.3 Astra (AI model)\textsuperscript{*}}
+\thanks{\textsuperscript{*}The project maintainer identifies 6.3 Astra as
+the model used for this work in OpenAI Codex. See the
+\hyperref[sec:ai]{AI disclosure} on page~\pageref{sec:ai}.}
 \date{}
 \subjclass[2020]{Primary 52A40. Secondary 52A39, 52A20}
 \keywords{Brunn--Minkowski inequality, Dar's conjecture, maximum intersection,
@@ -48,6 +51,7 @@ Pratelli with constant $2\sqrt{2}\,n$, best possible in every even
 dimension.
 \end{abstract}
 \maketitle
+\vspace{-1.5\baselineskip}
 \markboth{DAR'S CONJECTURE}{INTRODUCTION}
 
 \papersection{Introduction}\label{sec:intro}
@@ -4582,7 +4586,7 @@ functional on homology over $\R$ is represented by a cohomology class.
 Thus the dual assertion is precisely \eqref{eq:zero}.
 \end{proof}
 
-\section*{AI disclosure}
+\section*{AI disclosure}\label{sec:ai}
 AI wrote the manuscript, developed the proofs, formalized the results
 in Lean, ran the verification checks, and prepared the documentation.
 The human contributor discussed the problem with AI, supplied the
@@ -4592,10 +4596,6 @@ quantitative stability estimate for convex bodies as a corollary of
 Dar's conjecture. AI carried out all subsequent work. The overall
 human contribution to this project was minimal. The paper credits the
 prior mathematical work on which the proofs depend.
-
-\smallskip
-\noindent\textit{Model.} The project maintainer identifies the model used for this work
-as 6.3 Astra.
 
 \clearpage
 
