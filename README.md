@@ -4,6 +4,8 @@
 
 We prove [Dar’s conjecture](https://doi.org/10.1023/A:1005132006433) in every positive dimension. The proof proceeds by induction from the planar theorem of Xi and Leng and is formalized in Lean. For convex bodies, the result implies the Figalli–Maggi–Pratelli stability inequality with constant $2\sqrt{2}\,n$, optimal in even dimensions.
 
+**AI disclosure.** AI wrote the manuscript, developed the proofs, formalized the results in Lean, ran the verification checks, and prepared the documentation. The human contributor discussed the problem with AI, supplied the initial manuscript draft, and pointed out that induction was a viable approach. The contributor also identified the Figalli–Maggi–Pratelli quantitative stability estimate for convex bodies as a corollary of Dar’s conjecture. AI carried out all subsequent work. The overall human contribution to this project was minimal. The paper credits the prior mathematical work on which the proofs depend.
+
 ## Dar’s inequality
 
 **Theorem 1.1.** Let $K,L\subset\mathbb R^n$ be compact convex sets with nonempty interiors, $n\ge 1$. Write $K+L$ for their Minkowski sum, $|K|$ for volume, and
@@ -26,8 +28,6 @@ m+\frac{ab}{m}-(a+b)=\frac{(a-m)(b-m)}{m}.
 $$
 
 This difference is positive unless one body contains a translate of the other. Equality in Dar’s inequality does not imply homothety. For instance, the rectangles $[0,t]\times[0,1]$ and $[0,1]\times[0,t]$ with $t>1$ have maximum overlap one. Their sum is a square of side $1+t$. The [crossed boxes](Dar/Boxes.lean) give examples in every dimension $n\ge 2$.
-
-**AI disclosure.** AI developed the proofs, wrote the final manuscript, formalized the results in Lean, ran the verification checks and prepared the documentation. The human contribution was minimal. The contributor discussed the problem with AI, supplied the initial manuscript draft and pointed out that induction from the planar case was feasible. The contributor also identified the Figalli–Maggi–Pratelli stability estimate for convex bodies as a corollary of Dar’s conjecture.
 
 ## Induction from the plane
 
